@@ -1,0 +1,247 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GHPS KARLAKOPPA</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f8f5;
+    color: #263238;
+}
+
+/* SCHOOL HEADER */
+.header {
+    background: #087a43;
+    color: white;
+    padding: 25px 15px;
+    text-align: center;
+}
+
+.header h1 {
+    font-size: 32px;
+    letter-spacing: 1px;
+}
+
+.header p {
+    margin-top: 5px;
+}
+
+/* NAVIGATION */
+.navbar {
+    background: #064e32;
+    padding: 15px;
+    text-align: center;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    margin: 10px 15px;
+    font-weight: bold;
+}
+
+.navbar a:hover {
+    color: #ffdf70;
+}
+
+/* HERO SECTION */
+.hero {
+    min-height: 350px;
+    background: linear-gradient(
+        120deg,
+        #c8f0d5,
+        #ffffff
+    );
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.hero h2 {
+    color: #087a43;
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 19px;
+    margin-bottom: 8px;
+}
+
+.btn {
+    background: #087a43;
+    color: white;
+    padding: 13px 25px;
+    border-radius: 6px;
+    text-decoration: none;
+    margin-top: 20px;
+}
+
+/* CONTENT */
+.container {
+    max-width: 1150px;
+    margin: auto;
+    padding: 40px 20px;
+}
+
+.section-title {
+    text-align: center;
+    color: #087a43;
+    margin-bottom: 25px;
+}
+
+/* CARDS */
+.cards {
+    display: grid;
+    grid-template-columns:
+    repeat(auto-fit, minmax(220px, 1fr));
+    gap: 22px;
+}
+
+.card {
+    background: white;
+    padding: 30px 20px;
+    text-align: center;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #00000015;
+    border-bottom: 4px solid #087a43;
+}
+
+.card h3 {
+    color: #087a43;
+    margin-bottom: 12px;
+}
+
+/* FOOTER */
+.footer {
+    background: #064e32;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 30px;
+}
+
+/* MOBILE DESIGN */
+@media(max-width: 600px) {
+
+    .header h1 {
+        font-size: 23px;
+    }
+
+    .navbar a {
+        display: inline-block;
+        margin: 7px;
+        font-size: 14px;
+    }
+
+    .hero h2 {
+        font-size: 26px;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+    <h1>GHPS KARLAKOPPA</h1>
+    <p>ಸರಕಾರಿ ಹಿರಿಯ ಪ್ರಾಥಮಿಕ ಶಾಲೆ ಕರ್ಲಕೊಪ್ಪ</p>
+    <p>Taluk: Badami | District: Bagalkot</p>
+</header>
+
+<nav class="navbar">
+    <a href="#home">Home</a>
+    <a href="#about">About Us</a>
+    <a href="#facilities">Facilities</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<section class="hero" id="home">
+    <h2>Welcome to GHPS KARLAKOPPA</h2>
+    <p>ಗುಣಮಟ್ಟದ ಶಿಕ್ಷಣವೇ ನಮ್ಮ ಗುರಿ</p>
+    <p>Quality Education is Our Goal</p>
+    <a href="#about" class="btn">Explore Our School</a>
+</section>
+
+<section class="container" id="about">
+    <h2 class="section-title">
+        About Our School | ನಮ್ಮ ಶಾಲೆಯ ಬಗ್ಗೆ
+    </h2>
+    <p style="text-align:center;">
+        We provide quality education and encourage
+        students to develop knowledge, creativity,
+        discipline and confidence.
+    </p>
+</section>
+
+<section class="container" id="facilities">
+    <h2 class="section-title">
+        Our Facilities | ನಮ್ಮ ಸೌಲಭ್ಯಗಳು
+    </h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>📚 Quality Education</h3>
+            <p>ಗುಣಮಟ್ಟದ ಶಿಕ್ಷಣ</p>
+        </div>
+
+        <div class="card">
+            <h3>💻 Computer Education</h3>
+            <p>ಕಂಪ್ಯೂಟರ್ ಶಿಕ್ಷಣ</p>
+        </div>
+
+        <div class="card">
+            <h3>⚽ Sports Activities</h3>
+            <p>ಕ್ರೀಡಾ ಚಟುವಟಿಕೆಗಳು</p>
+        </div>
+
+        <div class="card">
+            <h3>👩‍🏫 Experienced Teachers</h3>
+            <p>ಅನುಭವಿ ಶಿಕ್ಷಕರು</p>
+        </div>
+
+    </div>
+</section>
+
+<section class="container" id="gallery">
+    <h2 class="section-title">School Gallery | ಶಾಲಾ ಚಿತ್ರಗಳು</h2>
+    <p style="text-align:center;">
+        School photos will be added in the next lesson.
+    </p>
+</section>
+
+<section class="container" id="contact">
+    <h2 class="section-title">Contact Us | ಸಂಪರ್ಕಿಸಿ</h2>
+    <p style="text-align:center;">
+        GHPS KARLAKOPPA<br>
+        Badami Taluk, Bagalkot District, Karnataka
+    </p>
+</section>
+
+<footer class="footer">
+    <p>© 2026 GHPS KARLAKOPPA</p>
+    <p>Quality Education is Our Goal</p>
+</footer>
+
+</body>
+</html>
