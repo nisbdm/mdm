@@ -1,587 +1,2875 @@
+```html
 <!DOCTYPE html>
 <html lang="kn">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ಅಕ್ಷರ ದಾಸೋಹ (ಬಿಸಿ ಊಟ) ಲೆಕ್ಕಾಚಾರ</title>
-    <style>
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #f4f7f6;
-            color: #333;
-            margin: 0;
-            padding: 20px;
-        }
-        .container {
-            max-width: 950px;
-            margin: auto;
-            background: #fff;
-            padding: 30px;
-            border-radius: 8px;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-        }
-        h1, p {
-            color: #2c3e50;
-            text-align: center;
-        }
-        .input-section {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 20px;
-            margin-bottom: 20px;
-            background: #eef2f3;
-            padding: 20px;
-            border-radius: 8px;
-        }
-        .input-group {
-            flex: 1;
-            min-width: 200px;
-        }
-        label {
-            font-weight: bold;
-            display: block;
-            margin-bottom: 8px;
-        }
-        input[type="number"] {
-            width: 100%;
-            padding: 10px;
-            border: 1px solid #ccc;
-            border-radius: 4px;
-            font-size: 16px;
-        }
-        .results-section {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
-        }
-        @media (max-width: 768px) {
-            .results-section {
-                grid-template-columns: 1fr;
-            }
-        }
-        .card {
-            background: #fafafa;
-            border: 1px solid #ddd;
-            padding: 15px;
-            border-radius: 8px;
-            margin-bottom: 20px;
-        }
-        .card.full-width {
-            grid-column: span 2;
-        }
-        @media (max-width: 768px) {
-            .card.full-width {
-                grid-column: span 1;
-            }
-        }
-        .card h3 {
-            margin-top: 0;
-            border-bottom: 2px solid #3498db;
-            padding-bottom: 5px;
-        }
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 10px;
-        }
-        th, td {
-            border: 1px solid #ddd;
-            padding: 8px;
-            text-align: left;
-        }
-        th {
-            background-color: #f2f2f2;
-        }
-        .total-highlight {
-            font-weight: bold;
-            color: #d35400;
-            background-color: #fdf2e9;
-        }
-        .sub-header {
-            background-color: #e9ecef;
-            font-weight: bold;
-        }
-        
-        /* Styles for Sadilvaru Table */
-        .sadilvaru-table th, .sadilvaru-table td {
-            border: 1px solid black;
-            text-align: center;
-        }
-        .sadilvaru-header {
-            background-color: #0000ff;
-            color: white;
-            font-weight: bold;
-            padding: 10px;
-            text-align: center;
-            font-size: 1.1em;
-        }
-        .sadilvaru-sub-header {
-            background-color: #f9f9d6; 
-        }
-        .sadilvaru-total-row {
-            background-color: #fdf5e6;
-            font-weight: bold;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PM POSHAN Karnataka - GHPS KARLAKOPPA | ಬಿಸಿಯೂಟ ಯೋಜನೆ</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans Kannada -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Kannada:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    body {
+      font-family: 'Noto Sans Kannada', 'Inter', sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
 
-        /* Menu Chart Styles */
-        .menu-chart-table th, .menu-chart-table td {
-            border: 2px solid #000;
-            padding: 12px;
-            color: #000;
-        }
-        .menu-chart-table th {
-            background-color: #f9f9d6;
-            font-size: 1.1em;
-        }
-        .menu-chart-table td {
-            background-color: #fcfce3;
-            font-weight: bold;
-        }
-    
-/* Responsive enhancements */
-*{box-sizing:border-box}
-img,table{max-width:100%}
-table{display:block;overflow-x:auto;white-space:nowrap}
-input[type=number]{font-size:16px}
-.container{width:min(100%,1200px);padding:20px}
-@media(max-width:768px){
- body{padding:10px}
- .container{padding:12px;border-radius:12px}
- .input-section{gap:12px}
- .input-group{min-width:100%}
- h1{font-size:1.4rem}
- h2{font-size:1.2rem}
- h3{font-size:1.05rem}
- th,td{padding:6px;font-size:14px}
- button{width:100%}
-}
+    /* Language display logic */
+    body.lang-en .kn-only { display: none !important; }
+    body.lang-kn .en-only { display: none !important; }
+    body.lang-bi .kn-only, body.lang-bi .en-only { display: inline; }
 
-</style>
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #e2e8f0; }
+    ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 9999px; }
+
+    /* Consistent Active/Inactive Tab Styling */
+    .nav-tab {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.65rem 0.9rem;
+      border-radius: 0.75rem;
+      font-size: 0.875rem;
+      font-weight: 700;
+      line-height: 1.25;
+      transition: all 0.15s ease;
+    }
+    .nav-tab.is-active {
+      background-color: #1e1b4b;
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(30, 27, 75, 0.22);
+    }
+    .nav-tab:not(.is-active) {
+      color: #475569;
+      background-color: transparent;
+    }
+    .nav-tab:not(.is-active):hover {
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+
+    /* Official Print Styling */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 10mm;
+      }
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        font-size: 10.5pt !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only {
+        display: block !important;
+      }
+      .report-paper {
+        box-shadow: none !important;
+        border: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+      }
+      .table-scroll-wrap {
+        overflow: visible !important;
+      }
+      table.official-table {
+        width: 100%;
+        border-collapse: collapse !important;
+        font-size: 9pt !important;
+      }
+      table.official-table th,
+      table.official-table td {
+        border: 1px solid #000000 !important;
+        padding: 4px 6px !important;
+        color: #000000 !important;
+      }
+      table.official-table th {
+        background-color: #f1f5f9 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+
+    table.official-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    table.official-table th,
+    table.official-table td {
+      border: 1px solid #cbd5e1;
+      padding: 6px 8px;
+    }
+    table.official-table th {
+      background-color: #f8fafc;
+      font-weight: 700;
+    }
+  </style>
 </head>
-<body>
+<body class="lang-bi min-h-screen flex flex-col">
 
-<div class="container">
-    <h1>ಪ್ರಧಾನ ಮಂತ್ರಿ ಪೋಷಣ್‌ ಶಕ್ತಿ ನಿರ್ಮಾಣ (ಅಕ್ಷರ ದಾಸೋಹ)</h1>
-    <p>ದೈನಂದಿನ ಆಹಾರ ಮತ್ತು ವೆಚ್ಚದ ಸ್ವಯಂಚಾಲಿತ ಲೆಕ್ಕಾಚಾರ ವ್ಯವಸ್ಥೆ <br> ರಚನೆ: ಮನೋಹರ್‌ ಆರ್‌ ಕೆ.ಜಿ.ಎಫ್‌ </p>
+  <!-- Toast Notification Banner -->
+  <div id="toast" class="no-print fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300 bg-slate-900 text-white px-5 py-3 rounded-xl shadow-2xl flex items-center gap-3 border border-slate-700">
+    <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400"></i>
+    <span id="toast-msg" class="text-sm font-medium">Saved successfully</span>
+  </div>
 
-    <div class="input-section">
-        <div class="input-group">
-            <label>1 ರಿಂದ 5ನೇ ತರಗತಿ ಹಾಜರಾತಿ:</label>
-            <input type="number" id="class1to5" placeholder="ವಿದ್ಯಾರ್ಥಿಗಳ ಸಂಖ್ಯೆ" oninput="calculateMidDayMeal()">
-        </div>
-        <div class="input-group">
-            <label>6 ರಿಂದ 10ನೇ ತರಗತಿ ಹಾಜರಾತಿ:</label>
-            <input type="number" id="class6to10" placeholder="ವಿದ್ಯಾರ್ಥಿಗಳ ಸಂಖ್ಯೆ" oninput="calculateMidDayMeal()">
-        </div>
-        <div class="input-group">
-            <label>ಮೊಟ್ಟೆ ಸ್ವೀಕರಿಸುವವರು:</label>
-            <input type="number" id="eggCount" placeholder="ಸಂಖ್ಯೆ" oninput="calculateMidDayMeal()">
-        </div>
-        <div class="input-group">
-            <label>ಬಾಳೆಹಣ್ಣು ಸ್ವೀಕರಿಸುವವರು:</label>
-            <input type="number" id="bananaCount" placeholder="ಸಂಖ್ಯೆ" oninput="calculateMidDayMeal()">
-        </div>
+  <!-- Confirmation Modal (Custom replacement for confirm()) -->
+  <div id="confirm-modal" class="no-print fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
+      <div class="flex items-center gap-3 text-amber-600 mb-3">
+        <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+        <h3 id="confirm-title" class="text-lg font-bold text-slate-900">Confirm Action</h3>
+      </div>
+      <p id="confirm-text" class="text-sm text-slate-600 mb-6">Are you sure you want to proceed?</p>
+      <div class="flex justify-end gap-3">
+        <button onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-50">
+          <span class="kn-only">ರದ್ದುಮಾಡಿ</span> <span class="en-only">Cancel</span>
+        </button>
+        <button id="confirm-yes-btn" class="px-4 py-2 rounded-xl bg-red-600 text-white text-sm font-semibold hover:bg-red-700">
+          <span class="kn-only">ಖಚಿತಪಡಿಸಿ</span> <span class="en-only">Confirm</span>
+        </button>
+      </div>
     </div>
+  </div>
 
-    <div class="results-section">
-        <div class="card">
-            <h3>1 ರಿಂದ 5ನೇ ತರಗತಿ ವಿವರ</h3>
-            <table>
-                <tr><th>ವಸ್ತು</th><th>ಪ್ರಮಾಣ  (ಗ್ರಾಂ ಗಳಲ್ಲಿ)</th><th>ವೆಚ್ಚ (ರೂ.)</th></tr>
-                <tr><td>ಅಕ್ಕಿ/ಗೋಧಿ (100g)</td><td><span id="r_rice1">0</span> ಗ್ರಾಂ</td><td>-</td></tr>
-                <tr><td>ಬೇಳೆ (20g)</td><td><span id="r_dal1">0</span> ಗ್ರಾಂ</td><td id="c_dal1">0.00</td></tr>
-                <tr><td>ಅಡುಗೆ ಎಣ್ಣೆ (5g)</td><td><span id="r_oil1">0</span> ಗ್ರಾಂ</td><td id="c_oil1">0.00</td></tr>
-                <tr><td>ಇಂಧನ</td><td>-</td><td id="c_fuel1">0.00</td></tr>
-                <tr class="total-highlight"><td>ಒಟ್ಟು ಆಹಾರ ವೆಚ್ಚ (ಬೇಳೆ, ಎಣ್ಣೆ, ಇಂಧನ)</td><td>-</td><td id="total_cost_partial1">0.00</td></tr>
-            </table>
-        </div>
-
-        <div class="card">
-            <h3>6 ರಿಂದ 10ನೇ ತರಗತಿ ವಿವರ</h3>
-            <table>
-                <tr><th>ವಸ್ತು</th><th>ಪ್ರಮಾಣ  (ಗ್ರಾಂ ಗಳಲ್ಲಿ)</th><th>ವೆಚ್ಚ (ರೂ.)</th></tr>
-                <tr><td>ಅಕ್ಕಿ/ಗೋಧಿ (150g)</td><td><span id="r_rice2">0</span> ಗ್ರಾಂ</td><td>-</td></tr>
-                <tr><td>ಬೇಳೆ (30g)</td><td><span id="r_dal2">0</span> ಗ್ರಾಂ</td><td id="c_dal2">0.00</td></tr>
-                <tr><td>ಅಡುಗೆ ಎಣ್ಣೆ (7.5g)</td><td><span id="r_oil2">0</span> ಗ್ರಾಂ</td><td id="c_oil2">0.00</td></tr>
-                <tr><td>ಇಂಧನ</td><td>-</td><td id="c_fuel2">0.00</td></tr>
-                <tr class="total-highlight"><td>ಒಟ್ಟು ಆಹಾರ ವೆಚ್ಚ (ಬೇಳೆ, ಎಣ್ಣೆ, ಇಂಧನ)</td><td>-</td><td id="total_cost_partial2">0.00</td></tr>
-            </table>
-        </div>
-
-        <div class="card full-width" style="padding: 0; border: 2px solid #000;">
-            <div class="sadilvaru-header">
-                ಪ್ರತಿ ದಿನ ಖರ್ಚು ಮಾಡುವ ಸಾದಿಲ್ವಾರು ಪರಿವರ್ತನಾ ವೆಚ್ಚದ ವಿವರ
+  <!-- TOP GOVERNMENT HEADER -->
+  <header class="no-print bg-gradient-to-r from-indigo-950 via-blue-900 to-indigo-900 text-white shadow-lg border-b-4 border-amber-500">
+    <div class="max-w-7xl mx-auto px-4 py-3.5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <!-- Left: Emblem & Department Title -->
+        <div class="flex items-center gap-3.5">
+          <div class="w-14 h-14 rounded-2xl bg-white/10 backdrop-blur border border-white/20 flex items-center justify-center shrink-0 shadow-inner">
+            <!-- Custom SVG Emblem / Meal Bowl Icon -->
+            <svg class="w-9 h-9 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M12 2L14.5 7H9.5L12 2Z" fill="currentColor" opacity="0.3"/>
+              <path d="M3 12h18a9 9 0 0 1-18 0Z" />
+              <path d="M7 12c0-2 1.5-3 5-3s5 1 5 3" />
+              <path d="M8 21h8" />
+              <path d="M12 19v2" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2 text-xs font-semibold text-amber-300 tracking-wide uppercase">
+              <span class="kn-only">ಕರ್ನಾಟಕ ಸರ್ಕಾರ • ಶಾಲಾ ಶಿಕ್ಷಣ ಮತ್ತು ಸಾಕ್ಷರತಾ ಇಲಾಖೆ</span>
+              <span class="en-only">Govt. of Karnataka • Dept. of School Education & Literacy</span>
             </div>
-            <table class="sadilvaru-table" style="margin-top: 0; border: none;">
-                <tr class="sadilvaru-sub-header">
-                    <th colspan="3">1 ರಿಂದ 5ನೇ ತರಗತಿ</th>
-                    <th colspan="3">6 ರಿಂದ 10ನೇ ತರಗತಿ</th>
-                </tr>
-                <tr class="sadilvaru-sub-header">
-                    <th>ಆಹಾರ ಪದಾರ್ಥ</th>
-                    <th>ಒಟ್ಟು ಪ್ರಮಾಣ</th>
-                    <th>ಒಟ್ಟು ಪರಿವರ್ತನಾ ವೆಚ್ಚ</th>
-                    <th>ಆಹಾರ ಪದಾರ್ಥ</th>
-                    <th>ಒಟ್ಟು ಪ್ರಮಾಣ</th>
-                    <th>ಒಟ್ಟು ಪರಿವರ್ತನಾ ವೆಚ್ಚ</th>
-                </tr>
-                <tr>
-                    <td>ತರಕಾರಿ</td>
-                    <td><span id="sa_veg_q1">0</span> ಗ್ರಾಂ.</td>
-                    <td><span id="sa_veg_c1">0.00</span> ಪೈಸೆ</td>
-                    <td>ತರಕಾರಿ</td>
-                    <td><span id="sa_veg_q2">0</span> ಗ್ರಾಂ.</td>
-                    <td><span id="sa_veg_c2">0.00</span> ಪೈಸೆ</td>
-                </tr>
-                <tr>
-                    <td>ಸಾಂಬಾರು ಪದಾರ್ಥ</td>
-                    <td>-</td>
-                    <td><span id="sa_sam_c1">0.00</span> ಪೈಸೆ</td>
-                    <td>ಸಾಂಬಾರು ಪದಾರ್ಥ</td>
-                    <td>-</td>
-                    <td><span id="sa_sam_c2">0.00</span> ಪೈಸೆ</td>
-                </tr>
-                <tr>
-                    <td>ಉಪ್ಪು</td>
-                    <td><span id="sa_salt_q1">0</span> ಗ್ರಾಂ.</td>
-                    <td><span id="sa_salt_c1">0.00</span> ಪೈಸೆ</td>
-                    <td>ಉಪ್ಪು</td>
-                    <td><span id="sa_salt_q2">0</span> ಗ್ರಾಂ.</td>
-                    <td><span id="sa_salt_c2">0.00</span> ಪೈಸೆ</td>
-                </tr>
-                <tr class="sadilvaru-total-row">
-                    <td colspan="2">ಒಟ್ಟು</td>
-                    <td><span id="sa_sub1">0.00</span> ಪೈಸೆ</td>
-                    <td colspan="2">ಒಟ್ಟು</td>
-                    <td><span id="sa_sub2">0.00</span> ಪೈಸೆ</td>
-                </tr>
-                <tr>
-                    <td>ಕ್ಷೀರಭಾಗ್ಯ ಯೋಜನೆ<br>ಸಕ್ಕರೆಯ ಖರ್ಚು</td>
-                    <td>ಸಕ್ಕರೆ<br><span id="sa_sug_q1">0</span> ಗ್ರಾಂ.</td>
-                    <td><span id="sa_sug_c1">0.00</span> ಪೈಸೆ</td>
-                    <td>ಕ್ಷೀರಭಾಗ್ಯ ಯೋಜನೆ<br>ಸಕ್ಕರೆಯ ಖರ್ಚು</td>
-                    <td>ಸಕ್ಕರೆ<br><span id="sa_sug_q2">0</span> ಗ್ರಾಂ.</td>
-                    <td><span id="sa_sug_c2">0.00</span> ಪೈಸೆ</td>
-                </tr>
-                <tr class="sadilvaru-total-row">
-                    <td colspan="2">ಒಟ್ಟು</td>
-                    <td><span id="sa_tot1">0.00</span> ಪೈಸೆ</td>
-                    <td colspan="2">ಒಟ್ಟು</td>
-                    <td><span id="sa_tot2">0.00</span> ಪೈಸೆ</td>
-                </tr>
-            </table>
+            <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-white leading-snug">
+              <span class="kn-only">ಪ್ರಧಾನ ಮಂತ್ರಿ ಪೋಷಣ್ ಶಕ್ತಿ ನಿರ್ಮಾಣ್ (PM POSHAN - ಬಿಸಿಯೂಟ ಯೋಜನೆ)</span>
+              <span class="en-only">PM POSHAN Mid-Day Meal Management System</span>
+            </h1>
+            <div class="flex flex-wrap items-center gap-2 mt-1 text-xs sm:text-sm text-blue-100">
+              <span class="bg-amber-500/20 border border-amber-400/40 text-amber-200 px-2.5 py-0.5 rounded-lg font-bold">
+                <span class="kn-only">ಸರ್ಕಾರಿ ಹಿರಿಯ ಪ್ರಾಥಮಿಕ ಶಾಲೆ, ಕಾರ್ಲಕೊಪ್ಪ</span>
+                <span class="en-only">GHPS KARLAKOPPA</span>
+              </span>
+              <span id="header-meta-badge" class="text-blue-200 font-medium">UDISE: 29010504201 • Khanapur Block</span>
+            </div>
+          </div>
         </div>
 
-        <div class="card full-width" style="background-color: #e3f2fd; border-color: #90caf9;">
-            <h3 style="border-bottom-color: #1976d2; color: #1565c0;">1 ರಿಂದ 10ನೇ ತರಗತಿ ಒಟ್ಟು ಸಾಮಗ್ರಿಗಳ ವಿವರ</h3>
-            <table>
-                <tr><th>ವಸ್ತು</th><th>ಒಟ್ಟು ಪ್ರಮಾಣ (ಕೆ.ಜಿ ಗಳಲ್ಲಿ)</th><th>ಒಟ್ಟು ವೆಚ್ಚ (ರೂ.)</th></tr>
-                <tr><td>ಒಟ್ಟು ಅಕ್ಕಿ/ಗೋಧಿ</td><td><span id="t_rice">0.000</span> ಕೆ.ಜಿ</td><td>-</td></tr>
-                <tr><td>ಒಟ್ಟು ಬೇಳೆ</td><td><span id="t_dal">0.000</span> ಕೆ.ಜಿ</td><td id="t_c_dal">0.00</td></tr>
-                <tr><td>ಒಟ್ಟು ಅಡುಗೆ ಎಣ್ಣೆ</td><td><span id="t_oil">0.000</span> ಕೆ.ಜಿ</td><td id="t_c_oil">0.00</td></tr>
-                <tr><td>ಒಟ್ಟು ತರಕಾರಿ</td><td><span id="t_veg">0.000</span> ಕೆ.ಜಿ</td><td id="t_c_veg">0.00</td></tr>
-                <tr><td>ಒಟ್ಟು ಸಾಂಬಾರು ಪದಾರ್ಥ</td><td>-</td><td id="t_c_sambar">0.00</td></tr>
-                <tr><td>ಒಟ್ಟು ಉಪ್ಪು</td><td><span id="t_salt">0.000</span> ಕೆ.ಜಿ</td><td id="t_c_salt">0.00</td></tr>
-                <tr><td>ಒಟ್ಟು ಇಂಧನ</td><td>-</td><td id="t_c_fuel">0.00</td></tr>
-                <tr><td>ಒಟ್ಟು ಊಟದ ಸಕ್ಕರೆ</td><td><span id="t_sugar">0.000</span> ಕೆ.ಜಿ</td><td id="t_c_sugar">0.00</td></tr>
-                <tr class="total-highlight"><td>ಒಟ್ಟು ಪರಿವರ್ತನಾ ವೆಚ್ಚ (1 ರಿಂದ 10)</td><td>-</td><td id="total_conv_cost">0.00</td></tr>
-            </table>
+        <!-- Right: Month Selector, Language Switcher & Quick Data Tools -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <!-- Month-Year Picker -->
+          <div class="bg-white/10 border border-white/20 rounded-xl px-3 py-1.5 flex items-center gap-2">
+            <i data-lucide="calendar" class="w-4 h-4 text-amber-300"></i>
+            <label for="active-month" class="text-xs text-blue-200 font-medium">
+              <span class="kn-only">ತಿಂಗಳು</span><span class="en-only">/Month:</span>
+            </label>
+            <input type="month" id="active-month" class="bg-transparent text-white text-sm font-bold focus:outline-none cursor-pointer" />
+          </div>
+
+          <!-- Language Toggle -->
+          <div class="bg-indigo-950/80 p-1 rounded-xl border border-white/15 flex items-center text-xs font-bold">
+            <button onclick="setLanguage('bi')" id="btn-lang-bi" class="px-2.5 py-1.5 rounded-lg bg-amber-500 text-slate-950 transition">ಕನ್ನಡ + Eng</button>
+            <button onclick="setLanguage('kn')" id="btn-lang-kn" class="px-2.5 py-1.5 rounded-lg text-blue-200 hover:text-white transition">ಕನ್ನಡ</button>
+            <button onclick="setLanguage('en')" id="btn-lang-en" class="px-2.5 py-1.5 rounded-lg text-blue-200 hover:text-white transition">English</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 pt-5 pb-8 space-y-5">
+
+    <!-- NAVIGATION TABS -->
+    <nav aria-label="Workspace Sections" class="no-print bg-white p-2 rounded-2xl shadow-sm border border-slate-200 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-1.5">
+      <button type="button" onclick="switchTab('daily')" id="tab-daily" class="nav-tab is-active">
+        <i data-lucide="calendar-plus" class="w-4 h-4 shrink-0"></i>
+        <span class="truncate"><span class="kn-only">ದೈನಂದಿನ ಬಿಸಿಯೂಟ</span> <span class="en-only">Daily Meal Entry</span></span>
+      </button>
+      <button type="button" onclick="switchTab('stock')" id="tab-stock" class="nav-tab">
+        <i data-lucide="warehouse" class="w-4 h-4 shrink-0"></i>
+        <span class="truncate"><span class="kn-only">ದಾಸ್ತಾನು ವಹಿ</span> <span class="en-only">Stock & Receipts</span></span>
+      </button>
+      <button type="button" onclick="switchTab('finance')" id="tab-finance" class="nav-tab">
+        <i data-lucide="receipt" class="w-4 h-4 shrink-0"></i>
+        <span class="truncate"><span class="kn-only">ವೆಚ್ಚ & ಸಿಬ್ಬಂದಿ</span> <span class="en-only">Expenses & Staff</span></span>
+      </button>
+      <button type="button" onclick="switchTab('reports')" id="tab-reports" class="nav-tab">
+        <i data-lucide="printer" class="w-4 h-4 shrink-0"></i>
+        <span class="truncate"><span class="kn-only">ಎಲ್ಲಾ ವರದಿಗಳು (Print)</span> <span class="en-only">All Official Reports</span></span>
+      </button>
+      <button type="button" onclick="switchTab('settings')" id="tab-settings" class="nav-tab col-span-2 sm:col-span-1">
+        <i data-lucide="settings" class="w-4 h-4 shrink-0"></i>
+        <span class="truncate"><span class="kn-only">ಶಾಲೆ & ದರಗಳು</span> <span class="en-only">School & Norms</span></span>
+      </button>
+    </nav>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 1: DAILY MEAL & ATTENDANCE REGISTER                               -->
+    <!-- ===================================================================== -->
+    <div id="view-daily" class="tab-view space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- Left: Daily Entry Form (7 cols) -->
+        <div class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4 mb-5">
+            <div>
+              <h2 class="text-lg font-extrabold text-slate-900">
+                <span class="kn-only">ದೈನಂದಿನ ಹಾಜರಾತಿ ಮತ್ತು ಬಿಸಿಯೂಟ ದಾಖಲೆ</span>
+                <span class="en-only">Daily Meal & Attendance Register</span>
+              </h2>
+              <p class="text-xs text-slate-500 mt-0.5">
+                <span class="kn-only">1–5 ಮತ್ತು 6–8ನೇ ತರಗತಿ SC, ST, OBC/ಇತರೆ ಊಟ ಮಾಡಿದವರ ವಿವರ ನಮೂದಿಸಿ</span>
+                <span class="en-only">Enter SC, ST, and OBC/Others meal attendance for Class 1–5 and Class 6–8</span>
+              </p>
+            </div>
+            <span id="entry-day-badge" class="text-xs font-extrabold px-3 py-1 rounded-full bg-indigo-50 text-indigo-900 border border-indigo-200">
+              Day
+            </span>
+          </div>
+
+          <form id="daily-meal-form" onsubmit="saveDailyEntry(event)" class="space-y-4">
+            <input type="hidden" id="edit-entry-id" value="" />
+
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-3.5">
+              <div class="sm:col-span-5">
+                <label for="entry-date" class="block text-xs font-bold text-slate-700 mb-1">
+                  <span class="kn-only">ದಿನಾಂಕ (Date) *</span> <span class="en-only">Meal Date *</span>
+                </label>
+                <input type="date" id="entry-date" required onchange="onDateChange()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm font-bold text-slate-900 focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+              </div>
+              <div class="sm:col-span-7">
+                <label for="entry-menu" class="block text-xs font-bold text-slate-700 mb-1">
+                  <span class="kn-only">ದೈನಂದಿನ ಮೆನು (Menu Served)</span> <span class="en-only">Menu Served</span>
+                </label>
+                <input type="text" id="entry-menu" placeholder="Rice, Dal Sambar & Palya" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm font-medium text-slate-800 focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+              </div>
+            </div>
+
+            <div id="enr-warning-banner" class="hidden rounded-xl bg-amber-50 border border-amber-300 px-3.5 py-2.5 text-xs font-bold text-amber-900 flex items-center gap-2">
+              <i data-lucide="alert-circle" class="w-4 h-4 text-amber-600 shrink-0"></i>
+              <span id="enr-warning-text"></span>
+            </div>
+
+            <!-- Class 1-5 vs Class 6-8 Social Category (SC, ST, OBC/Others) Meal Beneficiaries -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-slate-50 p-3.5 sm:p-4 rounded-xl border border-slate-200/80">
+              <!-- Upper Primary 6-8 -->
+              <div class="space-y-2.5 bg-white p-3.5 rounded-xl border border-indigo-200/80 shadow-xs">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+                  <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-800 bg-indigo-100 px-2.5 py-0.5 rounded-md">
+                    <span class="kn-only">6–8ನೇ ತರಗತಿ (ಊಟ ಮಾಡಿದವರು)</span> <span class="en-only">Class 6–8 Fed</span>
+                  </span>
+                  <span class="text-xs font-extrabold text-indigo-900">
+                    Total: <span id="lbl-tot-68">0</span> / <span id="lbl-enr-68" class="text-slate-500 font-semibold">0</span>
+                  </span>
+                </div>
+                <div class="grid grid-cols-3 gap-2">
+                  <div>
+                    <label class="block text-[11px] font-bold text-slate-700 mb-1">
+                      <span class="kn-only">ಪ.ಜಾ (SC)</span> <span class="en-only">SC *</span>
+                    </label>
+                    <input type="number" id="entry-sc-68" min="0" value="0" required oninput="onCategoryFedInput()" class="w-full rounded-lg border border-slate-300 px-2.5 py-2 text-sm font-extrabold text-indigo-900 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+                    <span class="block text-[10px] text-slate-400 mt-0.5">Enr: <b id="enr-hint-sc-68">0</b></span>
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-bold text-slate-700 mb-1">
+                      <span class="kn-only">ಪ.ಪಂ (ST)</span> <span class="en-only">ST *</span>
+                    </label>
+                    <input type="number" id="entry-st-68" min="0" value="0" required oninput="onCategoryFedInput()" class="w-full rounded-lg border border-slate-300 px-2.5 py-2 text-sm font-extrabold text-amber-800 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+                    <span class="block text-[10px] text-slate-400 mt-0.5">Enr: <b id="enr-hint-st-68">0</b></span>
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-bold text-slate-700 mb-1">
+                      <span class="kn-only">ಹಿಂ.ವರ್ಗ/ಇತರೆ</span> <span class="en-only">OBC/Oth *</span>
+                    </label>
+                    <input type="number" id="entry-obc-68" min="0" value="0" required oninput="onCategoryFedInput()" class="w-full rounded-lg border border-slate-300 px-2.5 py-2 text-sm font-extrabold text-teal-800 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+                    <span class="block text-[10px] text-slate-400 mt-0.5">Enr: <b id="enr-hint-obc-68">0</b></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Ksheera Bhagya (Milk) & Egg/Banana/Chikki (GOVT vs APF) -->
+            <div class="bg-amber-50/60 p-4 rounded-xl border border-amber-200/80 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-200/70 pb-2">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-amber-900 flex items-center gap-1.5">
+                  <i data-lucide="egg" class="w-4 h-4 text-amber-600"></i>
+                  <span class="kn-only">ಕ್ಷೀರಭಾಗ್ಯ ಮತ್ತು ಮೊಟ್ಟೆ / ಬಾಳೆಹಣ್ಣು / ಚಿಕ್ಕಿ (GOVT / APF ಆಯ್ಕೆ)</span>
+                  <span class="en-only">Milk & Egg / Banana / Chikki (GOVT vs APF)</span>
+                </span>
+                <span class="text-[11px] font-bold text-amber-800 bg-amber-100 px-2 py-0.5 rounded-md">
+                  Tue & Fri: GOVT | Mon, Wed, Thu, Sat: APF
+                </span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">
+                    <span class="kn-only">ಹಾಲು ಕುಡಿದವರು (ಕ್ಷೀರಭಾಗ್ಯ)</span> <span class="en-only">Milk Beneficiaries</span>
+                  </label>
+                  <input type="number" id="entry-milk" min="0" required oninput="recalcDailyPreview()" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm font-bold" />
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">
+                    <span class="kn-only">ಮೊಟ್ಟೆ ಅನುದಾನದ ಮೂಲ (GOVT / APF ಆಯ್ಕೆ) *</span>
+                    <span class="en-only">Egg/Banana Funding Source *</span>
+                  </label>
+                  <select id="entry-supp-source" onchange="onSuppSourceChange()" class="w-full rounded-xl border border-amber-400 px-3 py-2 text-sm font-extrabold bg-white text-slate-900 focus:ring-2 focus:ring-amber-500 focus:outline-none">
+                    <option value="GOVT">GOVT — ಸರ್ಕಾರಿ ಅನುದಾನ (2 Days/Wk)</option>
+                    <option value="APF">APF — ಅಜೀಂ ಪ್ರೇಮ್‌ಜಿ ಫೌಂಡೇಶನ್ (4 Days/Wk)</option>
+                    <option value="None">None — ವಿತರಣೆ ಇಲ್ಲ / Holiday</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">
+                    <span class="kn-only">ಬೇಯಿಸಿದ ಮೊಟ್ಟೆ ಸಂಖ್ಯೆ (Boiled Eggs)</span>
+                    <span class="en-only">Boiled Eggs Count</span>
+                  </label>
+                  <input type="number" id="entry-egg-count" min="0" value="0" oninput="recalcDailyPreview()" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm font-bold text-amber-900" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">
+                    <span class="kn-only">ಬಾಳೆಹಣ್ಣು / ಶೇಂಗಾ ಚಿಕ್ಕಿ ಸಂಖ್ಯೆ (Banana / Chikki)</span>
+                    <span class="en-only">Banana / Chikki Count</span>
+                  </label>
+                  <input type="number" id="entry-banana-count" min="0" value="0" oninput="recalcDailyPreview()" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm font-bold text-emerald-900" />
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-end gap-3 pt-2">
+              <button type="button" onclick="resetDailyForm()" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-50">
+                <span class="kn-only">ತೆರವುಗೊಳಿಸಿ</span> <span class="en-only">Reset</span>
+              </button>
+              <button type="submit" class="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-md flex items-center gap-2 transition">
+                <i data-lucide="save" class="w-4 h-4"></i>
+                <span id="btn-save-daily-text"><span class="kn-only">ದಾಖಲಿಸಿ (Save Entry)</span> <span class="en-only">Save Daily Entry</span></span>
+              </button>
+            </div>
+          </form>
         </div>
 
-        <div class="card full-width" style="border-color: #f39c12;">
-            <h3 style="border-bottom-color: #f39c12; color: #d35400;">1 ರಿಂದ 10ನೇ ತರಗತಿಗೆ ಪೂರಕ ಪೌಷ್ಟಿಕಾಂಶ</h3>
-            <table>
-                <tr>
-                    <th colspan="2">ವೆಚ್ಚದ ಬಾಬು</th>
-                    <th>ಒಟ್ಟು ವೆಚ್ಚ (ರೂ.)</th>
-                </tr>
-                
-                <tr class="sub-header">
-                    <td>ಎ</td>
-                    <td>ಮೊಟ್ಟೆ (<span id="r_eggCount">0</span> ವಿದ್ಯಾರ್ಥಿಗಳಿಗೆ)</td>
-                    <td></td>
-                </tr>
-                <tr>
-                    <td>1</td>
-                    <td>ಮೊಟ್ಟೆ (ಪ್ರಮಾಣ-1) ಖರೀದಿಗೆ (ರೂ. 5.00 ಪೈಸೆ)</td>
-                    <td id="c_egg_buy">0.00</td>
-                </tr>
-                <tr>
-                    <td>2</td>
-                    <td>ಸಾಗಾಣಿಕೆ ವೆಚ್ಚ (ರೂ. 0.20 ಪೈಸೆ)</td>
-                    <td id="c_egg_trans">0.00</td>
-                </tr>
-                <tr>
-                    <td>3</td>
-                    <td>ಮೊಟ್ಟೆ ಬೇಯಿಸಿ ಸುಲಿಯುವ ಕೂಲಿ ವೆಚ್ಚ (ರೂ. 0.30 ಪೈಸೆ)</td>
-                    <td id="c_egg_labor">0.00</td>
-                </tr>
-                <tr>
-                    <td>4</td>
-                    <td>ಮೊಟ್ಟೆ ಬೇಯಿಸಲು ಇಂಧನ ವೆಚ್ಚ (ರೂ. 0.50 ಪೈಸೆ)</td>
-                    <td id="c_egg_fuel">0.00</td>
-                </tr>
-                <tr class="total-highlight">
-                    <td colspan="2" style="text-align: right;">ಮೊಟ್ಟೆ ಒಟ್ಟು ಘಟಕ ವೆಚ್ಚ:</td>
-                    <td id="c_egg_total">0.00</td>
-                </tr>
+        <!-- Right: Live Auto-Calculation Preview Card (5 cols) -->
+        <div class="lg:col-span-5 bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white rounded-2xl shadow-lg p-5 sm:p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between border-b border-white/15 pb-3 mb-4">
+              <div class="flex items-center gap-2">
+                <i data-lucide="calculator" class="w-5 h-5 text-amber-400"></i>
+                <h3 class="text-base font-extrabold">
+                  <span class="kn-only">ಸ್ವಯಂಚಾಲಿತ ಲೆಕ್ಕಾಚಾರ (Auto-Calc)</span>
+                  <span class="en-only">Live Requirement Preview</span>
+                </h3>
+              </div>
+              <span class="text-xs bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 px-2.5 py-0.5 rounded-full font-bold">
+                Total: <span id="prev-total-students">0</span> Students
+              </span>
+            </div>
 
-                <tr class="sub-header">
-                    <td>ಬಿ</td>
-                    <td>ಬಾಳೆಹಣ್ಣು (ಮೊಟ್ಟೆ ಸೇವಿಸದ ಮಕ್ಕಳಿಗೆ) (<span id="r_bananaCount">0</span> ವಿದ್ಯಾರ್ಥಿಗಳಿಗೆ)</td>
-                    <td></td>
-                </tr>
-                <tr>
-                    <td>1</td>
-                    <td>ಬಾಳೆಹಣ್ಣು (ಪ್ರಮಾಣ-2) (ರೂ. 5.80 ಪೈಸೆ)</td>
-                    <td id="c_ban_buy">0.00</td>
-                </tr>
-                <tr>
-                    <td>2</td>
-                    <td>ಸಾಗಾಣಿಕೆ ವೆಚ್ಚ (ರೂ. 0.20 ಪೈಸೆ)</td>
-                    <td id="c_ban_trans">0.00</td>
-                </tr>
-                <tr class="total-highlight">
-                    <td colspan="2" style="text-align: right;">ಬಾಳೆಹಣ್ಣು ಒಟ್ಟು ಘಟಕ ವೆಚ್ಚ:</td>
-                    <td id="c_ban_total">0.00</td>
-                </tr>
-                <tr class="total-highlight" style="background-color: #f9e79f;">
-                    <td colspan="2" style="text-align: right; color: #b7950b;">ಪೂರಕ ಪೌಷ್ಟಿಕಾಂಶದ ಒಟ್ಟು ಮೊತ್ತ:</td>
-                    <td id="total_supp_cost" style="color: #b7950b;">0.00</td>
-                </tr>
-            </table>
+            <!-- Real-time Category Totals Strip -->
+            <div class="grid grid-cols-3 gap-2 mb-3 text-center text-xs">
+              <div class="bg-indigo-900/60 border border-indigo-400/30 rounded-lg py-1.5 px-2">
+                <span class="text-[10px] text-indigo-200 block">ಪ.ಜಾ / Total SC</span>
+                <strong id="prev-tot-sc" class="text-sm font-extrabold text-white">0</strong>
+              </div>
+              <div class="bg-amber-900/40 border border-amber-400/30 rounded-lg py-1.5 px-2">
+                <span class="text-[10px] text-amber-200 block">ಪ.ಪಂ / Total ST</span>
+                <strong id="prev-tot-st" class="text-sm font-extrabold text-amber-300">0</strong>
+              </div>
+              <div class="bg-teal-900/50 border border-teal-400/30 rounded-lg py-1.5 px-2">
+                <span class="text-[10px] text-teal-200 block">ಹಿಂ.ವರ್ಗ / OBC+Oth</span>
+                <strong id="prev-tot-obc" class="text-sm font-extrabold text-teal-300">0</strong>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 text-sm">
+              <div class="bg-white/10 rounded-xl p-3 border border-white/10">
+                <p class="text-xs text-blue-200"><span class="kn-only">ಅಕ್ಕಿ (Rice)</span> <span class="en-only">Rice Required</span></p>
+                <p id="prev-rice" class="text-xl font-extrabold text-white mt-0.5">0.000 kg</p>
+                <p class="text-[11px] text-slate-300">100g (1-5) | 150g (6-8)</p>
+              </div>
+              <div class="bg-white/10 rounded-xl p-3 border border-white/10">
+                <p class="text-xs text-blue-200"><span class="kn-only">ತೊಗರಿ ಬೇಳೆ (Dal)</span> <span class="en-only">Dal Required</span></p>
+                <p id="prev-dal" class="text-xl font-extrabold text-amber-300 mt-0.5">0.000 kg</p>
+                <p class="text-[11px] text-slate-300">20g (1-5) | 30g (6-8)</p>
+              </div>
+              <div class="bg-white/10 rounded-xl p-3 border border-white/10">
+                <p class="text-xs text-blue-200"><span class="kn-only">ಅಡುಗೆ ಎಣ್ಣೆ (Oil)</span> <span class="en-only">Oil Required</span></p>
+                <p id="prev-oil" class="text-xl font-extrabold text-white mt-0.5">0.000 kg/L</p>
+                <p class="text-[11px] text-slate-300">5g (1-5) | 7.5g (6-8)</p>
+              </div>
+              <div class="bg-white/10 rounded-xl p-3 border border-white/10">
+                <p class="text-xs text-blue-200"><span class="kn-only">ಉಪ್ಪು (Salt)</span> <span class="en-only">Salt Required</span></p>
+                <p id="prev-salt" class="text-xl font-extrabold text-white mt-0.5">0.000 kg</p>
+                <p class="text-[11px] text-slate-300">2g (1-5) | 3g (6-8)</p>
+              </div>
+              <div class="bg-white/10 rounded-xl p-3 border border-white/10">
+                <p class="text-xs text-blue-200"><span class="kn-only">ಹಾಲಿನ ಪುಡಿ (Milk Pwd)</span> <span class="en-only">Milk Powder (18g)</span></p>
+                <p id="prev-milk" class="text-xl font-extrabold text-sky-300 mt-0.5">0.000 kg</p>
+                <p class="text-[11px] text-slate-300">Sugar (10g): <span id="prev-sugar">0.000 kg</span></p>
+              </div>
+              <div class="bg-emerald-500/20 rounded-xl p-3 border border-emerald-400/30">
+                <p class="text-xs text-emerald-200"><span class="kn-only">ಅಡುಗೆ ವೆಚ್ಚ + ಮೊಟ್ಟೆ</span> <span class="en-only">Cooking + Supp. Cost</span></p>
+                <p id="prev-cost" class="text-xl font-extrabold text-emerald-300 mt-0.5">₹0.00</p>
+                <p id="prev-supp-badge" class="text-[11px] text-amber-200 font-bold">Supp: None (0)</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-5 pt-3 border-t border-white/15 flex items-center justify-between text-xs text-blue-200">
+            <span><span class="kn-only">ಕರ್ನಾಟಕ PM POSHAN ಪ್ರಮಾಣಿತ ದರ</span><span class="en-only">Std. Karnataka PM POSHAN Norms</span></span>
+            <button type="button" onclick="switchTab('settings')" class="text-amber-300 underline hover:text-amber-200 font-semibold">Edit Norms →</button>
+          </div>
         </div>
+      </div>
 
-        <div class="card full-width">
-            <h3>ಕ್ಷೀರ ಭಾಗ್ಯ ಯೋಜನೆ (ಒಟ್ಟು)</h3>
-            <table style="width: 50%; margin: 0 auto;">
-                <tr><th>ವಸ್ತು (ಪ್ರತಿ ಮಗುವಿಗೆ)</th><th>ಒಟ್ಟು ಪ್ರಮಾಣ (ಗ್ರಾಂ ಗಳಲ್ಲಿ)</th></tr>
-                <tr><td>ಹಾಲಿನ ಪುಡಿ (18g)</td><td><span id="r_milkPowder">0</span> ಗ್ರಾಂ</td></tr>
-                <tr><td>ಹಾಲಿನ ಸಕ್ಕರೆ (10g)</td><td><span id="r_totalSugar">0</span> ಗ್ರಾಂ</td></tr>
-                <tr><td>ರಾಗಿ ಮಾಲ್ಟ್ (5g)</td><td><span id="r_ragiMalt">0</span> ಗ್ರಾಂ</td></tr>
-            </table>
+      <!-- Daily Entries Table for Selected Month -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="p-4 sm:p-5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 class="text-base font-extrabold text-slate-900">
+              <span class="kn-only">ಈ ತಿಂಗಳ ದೈನಂದಿನ ಬಿಸಿಯೂಟ ದಾಖಲೆಗಳು</span>
+              <span class="en-only">Daily Meal Log (Selected Month)</span>
+            </h3>
+            <p class="text-xs text-slate-500">Click Edit to modify or Delete an entry</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="switchTab('reports'); selectReport('daily_register')" class="px-3.5 py-2 rounded-xl bg-indigo-50 text-indigo-700 hover:bg-indigo-100 text-xs font-bold flex items-center gap-1.5">
+              <i data-lucide="printer" class="w-4 h-4"></i>
+              <span>Print Register</span>
+            </button>
+          </div>
         </div>
-
+        <div class="table-scroll-wrap overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-slate-700 font-bold">
+                <th class="p-2.5">Date / ದಿನಾಂಕ</th>
+                <th class="p-2.5">Menu / ಮೆನು</th>
+                <th class="p-2.5 text-center bg-blue-50/70">1–5<br/><span class="text-[10px] font-normal">SC/ST/OBC (Tot)</span></th>
+                <th class="p-2.5 text-center bg-indigo-50/70">6–8<br/><span class="text-[10px] font-normal">SC/ST/OBC (Tot)</span></th>
+                <th class="p-2.5 text-center">SC / ST / OBC<br/><span class="text-[10px] font-normal">ಒಟ್ಟು ವರ್ಗವಾರು</span></th>
+                <th class="p-2.5 text-center">Grand<br/>Total</th>
+                <th class="p-2.5 text-center">Egg / Banana<br/><span class="text-[10px] font-normal">GOVT / APF</span></th>
+                <th class="p-2.5 text-right">Rice (kg)</th>
+                <th class="p-2.5 text-right">Dal (kg)</th>
+                <th class="p-2.5 text-right">Milk (kg)</th>
+                <th class="p-2.5 text-right">Cost (₹)</th>
+                <th class="p-2.5 text-center">Action</th>
+              </tr>
+            </thead>
+            <tbody id="daily-log-tbody" class="divide-y divide-slate-100">
+              <!-- Populated via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
     </div>
 
-    <div class="card" style="margin-top: 20px; text-align: center; border-color: #27ae60; background-color: #eafaf1;">
-        <h2 style="color: #27ae60; margin: 10px 0;">ದಿನದ ಒಟ್ಟು ಖರ್ಚು: ರೂ. <span id="grand_total">0.00</span></h2>
+    <!-- ===================================================================== -->
+    <!-- TAB 2: STOCK RECEIPT & OPENING BALANCE                                -->
+    <!-- ===================================================================== -->
+    <div id="view-stock" class="tab-view hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- Opening Balance Form -->
+        <div class="lg:col-span-6 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+          <h2 class="text-base font-extrabold text-slate-900 border-b border-slate-100 pb-3 mb-4">
+            <span class="kn-only">ತಿಂಗಳ ಆರಂಭಿಕ ಶಿಲ್ಕು (Opening Stock Balance)</span>
+            <span class="en-only">Month Opening Stock Balance</span>
+          </h2>
+          <form onsubmit="saveOpeningStock(event)" class="grid grid-cols-2 sm:grid-cols-3 gap-3.5">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Rice / ಅಕ್ಕಿ (kg)</label>
+              <input type="number" step="0.001" id="open-rice" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Toor Dal / ಬೇಳೆ (kg)</label>
+              <input type="number" step="0.001" id="open-dal" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Oil / ಎಣ್ಣೆ (kg/L)</label>
+              <input type="number" step="0.001" id="open-oil" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Salt / ಉಪ್ಪು (kg)</label>
+              <input type="number" step="0.001" id="open-salt" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Milk Pwd / ಹಾಲಿನ ಪುಡಿ (kg)</label>
+              <input type="number" step="0.001" id="open-milk" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Sugar / ಸಕ್ಕರೆ (kg)</label>
+              <input type="number" step="0.001" id="open-sugar" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold" />
+            </div>
+            <div class="col-span-2 sm:col-span-3 flex justify-end pt-2">
+              <button type="submit" class="px-5 py-2 rounded-xl bg-indigo-900 hover:bg-indigo-800 text-white text-xs sm:text-sm font-bold shadow">
+                <span class="kn-only">ಆರಂಭಿಕ ಶಿಲ್ಕು ಉಳಿಸಿ</span> <span class="en-only">Update Opening Stock</span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- New Stock Receipt Form -->
+        <div class="lg:col-span-6 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+          <h2 class="text-base font-extrabold text-slate-900 border-b border-slate-100 pb-3 mb-4">
+            <span class="kn-only">ಹೊಸ ದಾಸ್ತಾನು ಸ್ವೀಕೃತಿ (Stock Receipt Entry)</span>
+            <span class="en-only">Add Stock Received During Month</span>
+          </h2>
+          <form onsubmit="addStockReceipt(event)" class="space-y-3.5">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Date / ದಿನಾಂಕ</label>
+                <input type="date" id="rec-date" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Item / ವಸ್ತು</label>
+                <select id="rec-item" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold bg-white">
+                  <option value="rice">Rice / ಅಕ್ಕಿ (kg)</option>
+                  <option value="dal">Toor Dal / ತೊಗರಿ ಬೇಳೆ (kg)</option>
+                  <option value="oil">Cooking Oil / ಅಡುಗೆ ಎಣ್ಣೆ (kg/L)</option>
+                  <option value="salt">Salt / ಉಪ್ಪು (kg)</option>
+                  <option value="milk">Milk Powder / ಹಾಲಿನ ಪುಡಿ (kg)</option>
+                  <option value="sugar">Sugar / ಸಕ್ಕರೆ (kg)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Quantity / ಪ್ರಮಾಣ (kg)</label>
+                <input type="number" step="0.001" min="0.001" id="rec-qty" required placeholder="e.g. 150" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold" />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-end">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Challan / Indent No. & Source (ಚಲನ್ ಸಂಖ್ಯೆ)</label>
+                <input type="text" id="rec-challan" placeholder="KFCSC / TAPCMS Indent #..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+              </div>
+              <div class="flex justify-end">
+                <button type="submit" class="w-full sm:w-auto px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow">
+                  + <span class="kn-only">ಸ್ವೀಕೃತಿ ಸೇರಿಸಿ</span> <span class="en-only">Add Receipt</span>
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Live Stock Summary Ledger Table -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <h3 class="text-base font-extrabold text-slate-900">
+            <span class="kn-only">ಮಾಸಿಕ ದಾಸ್ತಾನು ಲೆಕ್ಕಪತ್ರ (Live Stock Balance Sheet)</span>
+            <span class="en-only">Monthly Food Grains & Milk Stock Summary</span>
+          </h3>
+          <button type="button" onclick="switchTab('reports'); selectReport('stock_statement')" class="px-3.5 py-2 rounded-xl bg-indigo-50 text-indigo-700 hover:bg-indigo-100 text-xs font-bold flex items-center gap-1.5">
+            <i data-lucide="printer" class="w-4 h-4"></i> Print Stock Report
+          </button>
+        </div>
+        <div class="table-scroll-wrap overflow-x-auto">
+          <table class="official-table text-xs sm:text-sm">
+            <thead>
+              <tr>
+                <th>ಸಾಮಗ್ರಿ / Commodity</th>
+                <th class="text-right">Opening / ಆರಂಭಿಕ</th>
+                <th class="text-right">Received / ಸ್ವೀಕೃತಿ</th>
+                <th class="text-right">Total / ಒಟ್ಟು</th>
+                <th class="text-right">Used / ಬಳಕೆ</th>
+                <th class="text-right">Closing / ಶಿಲ್ಕು</th>
+                <th class="text-center">Status</th>
+              </tr>
+            </thead>
+            <tbody id="stock-summary-tbody">
+              <!-- Populated via JS -->
+            </tbody>
+          </table>
+        </div>
+
+        <div class="mt-5 pt-4 border-t border-slate-100">
+          <h4 class="text-xs font-extrabold uppercase text-slate-500 mb-2.5">
+            <span class="kn-only">ಈ ತಿಂಗಳ ದಾಸ್ತಾನು ಸ್ವೀಕೃತಿಗಳು</span>
+            <span class="en-only">Stock Receipts Recorded This Month</span>
+          </h4>
+          <div id="receipts-list" class="space-y-2 text-xs"></div>
+        </div>
+      </div>
     </div>
 
-    <div class="card" style="margin-top: 30px; border: 3px solid #d32f2f; padding: 0; border-radius: 0; overflow: hidden;">
-        <div style="background-color: #0000ff; color: white; text-align: center; padding: 15px; font-size: 1.8em; font-weight: bold;">
-            ಸೂಚಿತ ಆಹಾರ ಪಟ್ಟಿ (ಮೆನುಚಾರ್ಟ್)
+    <!-- ===================================================================== -->
+    <!-- TAB 3: EXPENSES, GRANTS & COOK-CUM-HELPER STAFF                     -->
+    <!-- ===================================================================== -->
+    <div id="view-finance" class="tab-view hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- Cash Opening & Grants Received (Separate GOVT & APF Egg Funds) -->
+        <div class="lg:col-span-5 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+          <h2 class="text-base font-extrabold text-slate-900 border-b border-slate-100 pb-3 mb-4">
+            <span class="kn-only">ಹಣಕಾಸು ಆರಂಭಿಕ ಶಿಲ್ಕು ಮತ್ತು ಅನುದಾನ (GOVT & APF)</span>
+            <span class="en-only">Cash Opening Balance & Grants (GOVT vs APF)</span>
+          </h2>
+          <form onsubmit="saveFinanceOpening(event)" class="space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Cooking Cost Open Bal (₹)</label>
+                <input type="number" step="0.01" id="fin-open-cash" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Cooking Cost Grant Recd (₹)</label>
+                <input type="number" step="0.01" id="fin-grant-cooking" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold" />
+              </div>
+            </div>
+
+            <div class="bg-emerald-50/70 p-3 rounded-xl border border-emerald-200 space-y-2">
+              <p class="text-[11px] font-extrabold uppercase text-emerald-900">GOVT Egg / Banana Fund (ಸರ್ಕಾರಿ ಅನುದಾನ)</p>
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1">GOVT Opening Bal (₹)</label>
+                  <input type="number" step="0.01" id="fin-open-govt-egg" required class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-sm font-bold" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1">GOVT Grant Recd (₹)</label>
+                  <input type="number" step="0.01" id="fin-grant-supp" required class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-sm font-bold" />
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-purple-50/70 p-3 rounded-xl border border-purple-200 space-y-2">
+              <p class="text-[11px] font-extrabold uppercase text-purple-900">APF Egg / Banana Fund (ಅಜೀಂ ಪ್ರೇಮ್‌ಜಿ ಫೌಂಡೇಶನ್)</p>
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1">APF Opening Bal (₹)</label>
+                  <input type="number" step="0.01" id="fin-open-apf-egg" required class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-sm font-bold" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1">APF Grant Recd (₹)</label>
+                  <input type="number" step="0.01" id="fin-grant-apf" required class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-sm font-bold" />
+                </div>
+              </div>
+            </div>
+
+            <div class="flex justify-end pt-1">
+              <button type="submit" class="px-5 py-2 rounded-xl bg-indigo-900 hover:bg-indigo-800 text-white text-xs sm:text-sm font-bold shadow">
+                Save Cash & GOVT/APF Grants
+              </button>
+            </div>
+          </form>
         </div>
-        <table class="menu-chart-table" style="width: 100%; border-collapse: collapse; text-align: left;">
-            <tr>
-                <th style="width: 10%; text-align: center;">ಕ್ರ.ಸಂ.</th>
-                <th style="width: 25%;">ವಾರ</th>
-                <th>ಸೂಚಿತ ಆಹಾರ</th>
-            </tr>
-            <tr>
-                <td style="text-align: center;">1</td>
-                <td>ಸೋಮವಾರ</td>
-                <td>ಅನ್ನ-ಸಾಂಬಾರು</td>
-            </tr>
-            <tr>
-                <td style="text-align: center;">2</td>
-                <td>ಮಂಗಳವಾರ</td>
-                <td>ರೈಸ್ ಪಲಾವ್/ಟೊಮೆಟೋ ಬಾತ್/ದಾಲ್ ತೊವ್ವೆ</td>
-            </tr>
-            <tr>
-                <td style="text-align: center;">3</td>
-                <td>ಬುಧವಾರ</td>
-                <td>ಅನ್ನ-ಸಾಂಬಾರು</td>
-            </tr>
-            <tr>
-                <td style="text-align: center;">4</td>
-                <td>ಗುರುವಾರ</td>
-                <td>ಅನ್ನ-ಸಾಂಬಾರು</td>
-            </tr>
-            <tr>
-                <td style="text-align: center;">5</td>
-                <td>ಶುಕ್ರವಾರ</td>
-                <td>ಬಿಸಿ ಬೇಳೆ ಬಾತ್</td>
-            </tr>
-            <tr>
-                <td style="text-align: center;">6</td>
-                <td>ಶನಿವಾರ</td>
-                <td>ಗೋಧಿ ಉತ್ಪನ್ನಗಳಿಂದ ತಯಾರಿಸಿದ ಆಹಾರ/ಉಪ್ಪಿಟ್ಟು</td>
-            </tr>
-        </table>
-        <div style="background-color: #f9f9d6; padding: 15px; color: #d32f2f; font-weight: bold; font-size: 1em; text-align: center; border-top: 2px solid #000;">
-            ವಾರದಲ್ಲಿ 5 ದಿನ ಮಕ್ಕಳಿಗೆ 18 ಗ್ರಾಂ. ಹಾಲಿನ ಪುಡಿ + 10 ಗ್ರಾಂ. ಸಕ್ಕರೆ ಒಟ್ಟು 150 ಮಿ.ಲೀ. ಹಾಲು<br>
-            ಪ್ರಾರ್ಥನೆ ನಂತರ ತರಗತಿ ಕೊಠಡಿಯ ಒಳಗೆ ಹೋಗುವ ಪೂರ್ವದಲ್ಲಿ ಮಕ್ಕಳಿಗೆ ವಿತರಿಸುವುದು.
+
+        <!-- Actual Voucher / Expense Log -->
+        <div class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+          <h2 class="text-base font-extrabold text-slate-900 border-b border-slate-100 pb-3 mb-4">
+            <span class="kn-only">ಖರ್ಚು ವೋಚರ್ ದಾಖಲೆ (Vegetables, Gas, GOVT Egg, APF Egg)</span>
+            <span class="en-only">Add Expenditure Voucher</span>
+          </h2>
+          <form onsubmit="addExpenseVoucher(event)" class="space-y-3.5">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Date / ದಿನಾಂಕ</label>
+                <input type="date" id="exp-date" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Head / ವೆಚ್ಚದ ವಿಭಾಗ</label>
+                <select id="exp-head" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold bg-white">
+                  <option value="Vegetables & Condiments / ತರಕಾರಿ ಮತ್ತು ಸಾಂಬಾರ ಪದಾರ್ಥ">Vegetables & Condiments / ತರಕಾರಿ</option>
+                  <option value="LPG Gas / Firewood / ಅಡುಗೆ ಅನಿಲ">LPG Gas / Firewood / ಅಡುಗೆ ಅನಿಲ</option>
+                  <option value="GOVT Egg / Banana / ಸರ್ಕಾರಿ ಮೊಟ್ಟೆ-ಬಾಳೆಹಣ್ಣು">GOVT Egg / Banana / ಸರ್ಕಾರಿ ಮೊಟ್ಟೆ</option>
+                  <option value="APF Egg / Banana / APF ಮೊಟ್ಟೆ-ಬಾಳೆಹಣ್ಣು">APF Egg / Banana / APF ಮೊಟ್ಟೆ</option>
+                  <option value="Contingency / Soap / Cleaning / ಇತರೆ">Contingency / Cleaning / ಇತರೆ</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Amount (₹) / ಮೊತ್ತ</label>
+                <input type="number" step="0.01" min="1" id="exp-amount" required placeholder="0.00" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold" />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-bold text-slate-700 mb-1">Bill / Voucher Details / ವಿವರ</label>
+                <input type="text" id="exp-desc" required placeholder="e.g. HP Gas Cylinder Refill Bill #412" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <button type="submit" class="w-full px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow">
+                  + Add Voucher
+                </button>
+              </div>
+            </div>
+          </form>
+
+          <!-- Expense Vouchers List -->
+          <div class="mt-5 border-t border-slate-100 pt-4">
+            <h4 class="text-xs font-extrabold uppercase text-slate-500 mb-2">Vouchers Recorded This Month</h4>
+            <div id="vouchers-list" class="space-y-2 max-h-48 overflow-y-auto text-xs"></div>
+          </div>
         </div>
+      </div>
+
+      <!-- Cook-cum-Helper (ಅಡುಗೆ ಸಿಬ್ಬಂದಿ) Management -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4 mb-4">
+          <div>
+            <h3 class="text-base font-extrabold text-slate-900">
+              <span class="kn-only">ಅಡುಗೆ ಸಿಬ್ಬಂದಿ ವಿವರ ಮತ್ತು ಗೌರವಧನ (Cook-cum-Helper Honorarium)</span>
+              <span class="en-only">Cook-cum-Helper Attendance & Honorarium</span>
+            </h3>
+            <p class="text-xs text-slate-500">Manage Head Cook and Assistant Cooks for GHPS KARLAKOPPA</p>
+          </div>
+          <button type="button" onclick="addCookStaff()" class="px-4 py-2 rounded-xl bg-indigo-50 text-indigo-800 hover:bg-indigo-100 text-xs font-bold shrink-0">
+            + Add Cook / ಸಿಬ್ಬಂದಿ ಸೇರಿಸಿ
+          </button>
+        </div>
+
+        <div class="table-scroll-wrap overflow-x-auto">
+          <table class="official-table text-xs sm:text-sm">
+            <thead>
+              <tr>
+                <th>Sl.</th>
+                <th>Name / ಸಿಬ್ಬಂದಿ ಹೆಸರು</th>
+                <th>Designation / ಹುದ್ದೆ</th>
+                <th>Category</th>
+                <th>Bank A/C & IFSC</th>
+                <th class="text-center">Days Worked</th>
+                <th class="text-right">Monthly Honorarium (₹)</th>
+                <th class="text-center">Action</th>
+              </tr>
+            </thead>
+            <tbody id="cooks-tbody">
+              <!-- Populated via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
     </div>
 
-<div style="text-align:center;margin:25px 0;">
-<button onclick="window.print()" style="background:linear-gradient(135deg,#ff9800,#f44336);color:#fff;border:none;padding:14px 30px;font-size:18px;border-radius:30px;cursor:pointer;box-shadow:0 6px 15px rgba(0,0,0,.25)">🖨️ ಪ್ರಿಂಟ್</button>
-</div>
-<style>
-body{background:linear-gradient(135deg,#eef7ff,#fff7e6);}
-.container{border-radius:20px;box-shadow:0 10px 35px rgba(0,0,0,.15)}
-.card{border-radius:16px;box-shadow:0 4px 14px rgba(0,0,0,.08)}
-input[type=number]{border-radius:12px}
-@media print{button{display:none}}
-</style>
-</div>
+    <!-- ===================================================================== -->
+    <!-- TAB 4: ALL OFFICIAL PRINTABLE REPORTS CENTER                          -->
+    <!-- ===================================================================== -->
+    <div id="view-reports" class="tab-view hidden space-y-5">
+      <!-- Report Selector Strip -->
+      <div class="no-print bg-white rounded-2xl shadow-sm border border-slate-200 p-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-3">
+          <div>
+            <h2 class="text-base font-extrabold text-slate-900">
+              <span class="kn-only">ಅಧಿಕೃತ PM POSHAN ಮುದ್ರಣ ವರದಿಗಳು (Official Reports Center)</span>
+              <span class="en-only">Select Official Report to Preview & Print (A4)</span>
+            </h2>
+            <p class="text-xs text-slate-500">All figures are auto-compiled from your daily entries, stock receipts, and school data.</p>
+          </div>
+          <button onclick="window.print()" class="px-5 py-2.5 rounded-xl bg-indigo-900 hover:bg-indigo-800 text-white text-sm font-bold shadow-md flex items-center justify-center gap-2 shrink-0">
+            <i data-lucide="printer" class="w-4 h-4"></i>
+            <span><span class="kn-only">ವರದಿ ಮುದ್ರಿಸಿ / PDF ಉಳಿಸಿ</span> <span class="en-only">Print / Save as PDF</span></span>
+          </button>
+        </div>
 
-<script>
-    function formatCurrency(amount) {
-        return amount.toFixed(2);
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-2">
+          <button onclick="selectReport('mpr')" id="rep-btn-mpr" class="rep-btn p-2.5 rounded-xl border text-left transition bg-indigo-50 border-indigo-600 text-indigo-950 font-bold text-xs">
+            1. Monthly Progress (MPR)<br/><span class="text-[11px] font-normal text-slate-600">ಮಾಸಿಕ ಪ್ರಗತಿ ವರದಿ</span>
+          </button>
+          <button onclick="selectReport('stock_statement')" id="rep-btn-stock_statement" class="rep-btn p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-left transition text-xs font-semibold text-slate-700">
+            2. Food Grains Stock<br/><span class="text-[11px] font-normal text-slate-500">ಆಹಾರ ಧಾನ್ಯ ದಾಸ್ತಾನು</span>
+          </button>
+          <button onclick="selectReport('daily_register')" id="rep-btn-daily_register" class="rep-btn p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-left transition text-xs font-semibold text-slate-700">
+            3. Daily Register<br/><span class="text-[11px] font-normal text-slate-500">ದೈನಂದಿನ ಬಳಕೆ ವಹಿ</span>
+          </button>
+          <button onclick="selectReport('financial_stmt')" id="rep-btn-financial_stmt" class="rep-btn p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-left transition text-xs font-semibold text-slate-700">
+            4. Cooking Cost & Cash<br/><span class="text-[11px] font-normal text-slate-500">ಅಡುಗೆ ವೆಚ್ಚ ವರದಿ</span>
+          </button>
+          <button onclick="selectReport('ksheera_bhagya')" id="rep-btn-ksheera_bhagya" class="rep-btn p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-left transition text-xs font-semibold text-slate-700">
+            5. Ksheera Bhagya<br/><span class="text-[11px] font-normal text-slate-500">ಕ್ಷೀರಭಾಗ್ಯ (ಹಾಲು)</span>
+          </button>
+          <button onclick="selectReport('egg_banana')" id="rep-btn-egg_banana" class="rep-btn p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-left transition text-xs font-semibold text-slate-700">
+            6. Egg / Banana (GOVT & APF)<br/><span class="text-[11px] font-normal text-slate-500">ಮೊಟ್ಟೆ / ಬಾಳೆಹಣ್ಣು ವರದಿ</span>
+          </button>
+          <button onclick="selectReport('cook_honorarium')" id="rep-btn-cook_honorarium" class="rep-btn p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-left transition text-xs font-semibold text-slate-700">
+            7. Cook Honorarium<br/><span class="text-[11px] font-normal text-slate-500">ಅಡುಗೆ ಸಿಬ್ಬಂದಿ ವರದಿ</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- PRINTABLE A4 REPORT PAPER CONTAINER -->
+      <div id="printable-report-area" class="report-paper bg-white rounded-2xl shadow-md border border-slate-300 p-6 sm:p-10 mx-auto max-w-5xl">
+        <!-- Dynamically rendered official report content -->
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 5: SCHOOL PROFILE, ENROLLMENT & PM POSHAN NORMS                   -->
+    <!-- ===================================================================== -->
+    <div id="view-settings" class="tab-view hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- School Profile & Category Enrollment -->
+        <div class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+          <h2 class="text-base font-extrabold text-slate-900 border-b border-slate-100 pb-3 mb-4">
+            <span class="kn-only">ಶಾಲೆಯ ವಿವರ ಮತ್ತು ದಾಖಲಾತಿ (School Details & Enrollment)</span>
+            <span class="en-only">School Profile & Social Category Enrollment</span>
+          </h2>
+          <form onsubmit="saveSchoolSettings(event)" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">School Name (English)</label>
+                <input type="text" id="set-school-en" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">ಶಾಲೆಯ ಹೆಸರು (ಕನ್ನಡ)</label>
+                <input type="text" id="set-school-kn" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">UDISE Code / ಡೈಸ್ ಕೋಡ್</label>
+                <input type="text" id="set-udise" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-mono font-bold" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Cluster / CRC / ಕ್ಲಸ್ಟರ್</label>
+                <input type="text" id="set-cluster" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Block / Taluk / ತಾಲ್ಲೂಕು</label>
+                <input type="text" id="set-block" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">District / ಜಿಲ್ಲೆ</label>
+                <input type="text" id="set-district" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Headmaster Name / ಮುಖ್ಯೋಪಾಧ್ಯಾಯರು</label>
+                <input type="text" id="set-hm-name" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">SDMC President / ಎಸ್.ಡಿ.ಎಂ.ಸಿ ಅಧ್ಯಕ್ಷರು</label>
+                <input type="text" id="set-sdmc-name" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+              </div>
+            </div>
+
+            <!-- Enrollment Grid (1-5 and 6-8) -->
+            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
+              <h4 class="text-xs font-extrabold uppercase text-slate-700">Student Enrollment / ವಿದ್ಯಾರ್ಥಿಗಳ ದಾಖಲಾತಿ (SC, ST, OBC/Others)</h4>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
+                <div class="col-span-2 sm:col-span-4 font-bold text-blue-800">Class 1–5 (Primary / ಕಿರಿಯ ಪ್ರಾಥಮಿಕ):</div>
+                <div>
+                  <label class="block text-slate-600 mb-0.5">SC (ಪ.ಜಾ)</label>
+                  <input type="number" id="enr-15-sc" min="0" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 font-bold bg-white" />
+                </div>
+                <div>
+                  <label class="block text-slate-600 mb-0.5">ST (ಪ.ಪಂ)</label>
+                  <input type="number" id="enr-15-st" min="0" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 font-bold bg-white" />
+                </div>
+                <div>
+                  <label class="block text-slate-600 mb-0.5">OBC & Others (ಹಿಂ.ವರ್ಗ/ಇತರೆ)</label>
+                  <input type="number" id="enr-15-obc" min="0" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 font-bold bg-white" />
+                </div>
+                <div>
+                  <label class="block text-slate-600 mb-0.5">Girls (ಬಾಲಕಿಯರು)</label>
+                  <input type="number" id="enr-15-girls" min="0" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 font-bold bg-white" />
+                </div>
+
+                <div class="col-span-2 sm:col-span-4 font-bold text-indigo-800 pt-2">Class 6–8 (Upper Primary / ಹಿರಿಯ ಪ್ರಾಥಮಿಕ):</div>
+                <div>
+                  <label class="block text-slate-600 mb-0.5">SC (ಪ.ಜಾ)</label>
+                  <input type="number" id="enr-68-sc" min="0" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 font-bold bg-white" />
+                </div>
+                <div>
+                  <label class="block text-slate-600 mb-0.5">ST (ಪ.ಪಂ)</label>
+                  <input type="number" id="enr-68-st" min="0" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 font-bold bg-white" />
+                </div>
+                <div>
+                  <label class="block text-slate-600 mb-0.5">OBC & Others (ಹಿಂ.ವರ್ಗ/ಇತರೆ)</label>
+                  <input type="number" id="enr-68-obc" min="0" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 font-bold bg-white" />
+                </div>
+                <div>
+                  <label class="block text-slate-600 mb-0.5">Girls (ಬಾಲಕಿಯರು)</label>
+                  <input type="number" id="enr-68-girls" min="0" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 font-bold bg-white" />
+                </div>
+              </div>
+            </div>
+
+            <div class="flex justify-end">
+              <button type="submit" class="px-6 py-2.5 rounded-xl bg-indigo-900 hover:bg-indigo-800 text-white text-sm font-bold shadow">
+                Save School Details
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Karnataka PM POSHAN Norms & Data Backup -->
+        <div class="lg:col-span-5 space-y-6">
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+            <h2 class="text-base font-extrabold text-slate-900 border-b border-slate-100 pb-3 mb-4">
+              <span class="kn-only">PM POSHAN ಪ್ರಮಾಣಿತ ದರಗಳು (Per Student Norms)</span>
+              <span class="en-only">Editable Food & Cooking Cost Norms</span>
+            </h2>
+            <form onsubmit="saveNormsSettings(event)" class="space-y-3 text-xs">
+              <div class="grid grid-cols-3 gap-2 font-bold text-slate-600 border-b pb-1.5">
+                <span>Item / ವಸ್ತು</span>
+                <span>Class 1–5</span>
+                <span>Class 6–8</span>
+              </div>
+              <div class="grid grid-cols-3 gap-2 items-center">
+                <label class="font-semibold">Rice / ಅಕ್ಕಿ (g)</label>
+                <input type="number" step="0.1" id="norm-rice-15" class="rounded-lg border border-slate-300 px-2.5 py-1.5 font-bold" />
+                <input type="number" step="0.1" id="norm-rice-68" class="rounded-lg border border-slate-300 px-2.5 py-1.5 font-bold" />
+              </div>
+              <div class="grid grid-cols-3 gap-2 items-center">
+                <label class="font-semibold">Dal / ಬೇಳೆ (g)</label>
+                <input type="number" step="0.1" id="norm-dal-15" class="rounded-lg border border-slate-300 px-2.5 py-1.5 font-bold" />
+                <input type="number" step="0.1" id="norm-dal-68" class="rounded-lg border border-slate-300 px-2.5 py-1.5 font-bold" />
+              </div>
+              <div class="grid grid-cols-3 gap-2 items-center">
+                <label class="font-semibold">Oil / ಎಣ್ಣೆ (g)</label>
+                <input type="number" step="0.1" id="norm-oil-15" class="rounded-lg border border-slate-300 px-2.5 py-1.5 font-bold" />
+                <input type="number" step="0.1" id="norm-oil-68" class="rounded-lg border border-slate-300 px-2.5 py-1.5 font-bold" />
+              </div>
+              <div class="grid grid-cols-3 gap-2 items-center">
+                <label class="font-semibold">Salt / ಉಪ್ಪು (g)</label>
+                <input type="number" step="0.1" id="norm-salt-15" class="rounded-lg border border-slate-300 px-2.5 py-1.5 font-bold" />
+                <input type="number" step="0.1" id="norm-salt-68" class="rounded-lg border border-slate-300 px-2.5 py-1.5 font-bold" />
+              </div>
+              <div class="grid grid-cols-3 gap-2 items-center">
+                <label class="font-semibold">Cooking Cost (₹)</label>
+                <input type="number" step="0.01" id="norm-cost-15" class="rounded-lg border border-slate-300 px-2.5 py-1.5 font-bold" />
+                <input type="number" step="0.01" id="norm-cost-68" class="rounded-lg border border-slate-300 px-2.5 py-1.5 font-bold" />
+              </div>
+              <div class="grid grid-cols-3 gap-2 items-center pt-2 border-t">
+                <label class="font-semibold">Milk Powder (g)</label>
+                <input type="number" step="0.1" id="norm-milk" class="rounded-lg border border-slate-300 px-2.5 py-1.5 font-bold" />
+                <span class="text-slate-400">All Classes</span>
+              </div>
+              <div class="grid grid-cols-3 gap-2 items-center">
+                <label class="font-semibold">Sugar (g) / Egg (₹)</label>
+                <input type="number" step="0.1" id="norm-sugar" title="Sugar grams" class="rounded-lg border border-slate-300 px-2.5 py-1.5 font-bold" />
+                <input type="number" step="0.1" id="norm-egg-rate" title="Egg/Banana Rate ₹" class="rounded-lg border border-slate-300 px-2.5 py-1.5 font-bold" />
+              </div>
+              <div class="flex justify-end pt-2">
+                <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold">
+                  Update Norms
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Backup, Sample Data & Reset Card -->
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-3">
+            <h3 class="text-sm font-extrabold text-slate-900">Data Backup & Sample Controls</h3>
+            <p class="text-xs text-slate-500">All data is automatically saved in your browser. Export JSON to keep a safe backup.</p>
+            <div class="flex flex-wrap gap-2.5 pt-1">
+              <button onclick="exportBackupJSON()" class="px-3.5 py-2 rounded-xl bg-slate-800 text-white text-xs font-bold hover:bg-slate-700 flex items-center gap-1.5">
+                <i data-lucide="download" class="w-4 h-4"></i> Backup JSON
+              </button>
+              <label class="px-3.5 py-2 rounded-xl border border-slate-300 text-slate-700 text-xs font-bold hover:bg-slate-50 cursor-pointer flex items-center gap-1.5">
+                <i data-lucide="upload" class="w-4 h-4"></i> Restore JSON
+                <input type="file" accept=".json" onchange="importBackupJSON(event)" class="hidden" />
+              </label>
+              <button onclick="confirmClearMonthData()" class="px-3.5 py-2 rounded-xl bg-red-50 text-red-700 border border-red-200 text-xs font-bold hover:bg-red-100">
+                Clear Month Entries
+              </button>
+              <button onclick="confirmLoadSampleData()" class="px-3.5 py-2 rounded-xl bg-amber-50 text-amber-800 border border-amber-200 text-xs font-bold hover:bg-amber-100">
+                Reload Sample Data
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="no-print bg-white border-t border-slate-200 py-4 px-4 text-center text-xs text-slate-500 mt-10">
+    <p>
+      <strong>GHPS KARLAKOPPA (ಸರ್ಕಾರಿ ಹಿರಿಯ ಪ್ರಾಥಮಿಕ ಶಾಲೆ, ಕಾರ್ಲಕೊಪ್ಪ)</strong> — Karnataka PM POSHAN Mid-Day Meal Management Portal
+    </p>
+  </footer>
+
+  <!-- ======================================================================= -->
+  <!-- JAVASCRIPT APPLICATION LOGIC                                            -->
+  <!-- ======================================================================= -->
+  <script>
+    const STORAGE_KEY = 'ghps_karlakoppa_pmposhan_v1';
+
+    // Karnataka PM POSHAN Weekly Menu Suggestions
+    const KARNATAKA_MENUS = {
+      1: 'ಅನ್ನ, ತೊಗರಿಬೇಳೆ ಸಾಂಬಾರ್ ಮತ್ತು ತರಕಾರಿ ಪಲ್ಯ / Rice, Toor Dal Sambar & Veg Palya (APF Egg/Banana)',
+      2: 'ಬಿಸಿಬೇಳೆ ಬಾತ್ / ತರಕಾರಿ ಪಲಾವ್ ಮತ್ತು ಮೊಸರು / Bisi Bele Bath / Veg Pulao (GOVT Egg/Banana)',
+      3: 'ಅನ್ನ, ಹೆಸರುಬೇಳೆ/ತೊಗರಿಬೇಳೆ ಸಾಂಬಾರ್ / Rice & Dal Sambar (APF Egg/Banana)',
+      4: 'ಚಿತ್ರಾನ್ನ / ಪುಳಿಯೋಗರೆ ಮತ್ತು ಬೇಳೆ ಸಾರು / Lemon Rice / Tamarind Rice & Dal (APF Egg/Banana)',
+      5: 'ಅನ್ನ, ತರಕಾರಿ ಸಾಂಬಾರ್ ಮತ್ತು ಸೊಪ್ಪಿನ ಪಲ್ಯ / Rice, Veg Sambar & Greens (GOVT Egg/Banana)',
+      6: 'ಗೋಧಿ/ರಾಗಿ ಉಪ್ಪಿಟ್ಟು ಅಥವಾ ಅನ್ನ ಸಾಂಬಾರ್ / Upma / Rice & Sambar (APF Egg/Banana)',
+      0: 'ರಜಾ ದಿನ / Sunday Holiday'
+    };
+
+    // Default Karnataka PM POSHAN + Azim Premji Foundation (APF) 6-day schedule:
+    // Tuesday (2) & Friday (5) = GOVT; Mon (1), Wed (3), Thu (4), Sat (6) = APF
+    function getDefaultSuppSourceForDay(dow) {
+      if (dow === 0) return 'None';
+      if (dow === 2 || dow === 5) return 'GOVT';
+      return 'APF';
+    }
+      },
+      norms: {
+        rice15: 100, // grams
+        rice68: 150,
+        dal15: 20,
+        dal68: 30,
+        oil15: 5,
+        oil68: 7.5,
+        salt15: 2,
+        salt68: 3,
+        cost15: 6.19, // Rs per child
+        cost68: 9.29,
+        milk: 18,     // grams per child
+        sugar: 10,    // grams per child
+        eggRate: 6.00 // Rs per egg/banana/chikki
+      },
+      months: {} // keyed by 'YYYY-MM'
+    };
+
+    let currentReportKey = 'mpr';
+    let pendingConfirmCallback = null;
+
+    // Initialize Application
+    window.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+
+      // Set default active month to current system YYYY-MM
+      const now = new Date();
+      const ym = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+      const monthInput = document.getElementById('active-month');
+      monthInput.value = ym;
+
+      loadFromStorage();
+
+      // If no data exists for current month, populate realistic sample data for GHPS KARLAKOPPA
+      if (!appState.months[ym] || appState.months[ym].entries.length === 0) {
+        seedSampleMonthData(ym);
+        saveToStorage();
+      }
+
+      monthInput.addEventListener('change', () => {
+        ensureMonthExists(monthInput.value);
+        syncDefaultDatesForMonth(monthInput.value);
+        refreshAllUI();
+      });
+
+      syncDefaultDatesForMonth(ym);
+      setLanguage(appState.lang || 'bi');
+      refreshAllUI();
+    });
+
+    function getActiveMonth() {
+      const ym = document.getElementById('active-month').value;
+      ensureMonthExists(ym);
+      return ym;
     }
 
-    function calculateMidDayMeal() {
-        let count1 = Number(document.getElementById('class1to5').value) || 0;
-        let count2 = Number(document.getElementById('class6to10').value) || 0;
-        let eggCount = Number(document.getElementById('eggCount').value) || 0;
-        let bananaCount = Number(document.getElementById('bananaCount').value) || 0;
-
-        let totalStudents = count1 + count2;
-
-        // --- Class 1 to 5 ---
-        let rice1 = count1 * 100;
-        let dal1 = count1 * 20;
-        let oil1 = count1 * 5; 
-        let veg1 = count1 * 50;
-        let salt1 = count1 * 2;
-        let sugar1 = count1 * 10;
-        
-        let c_dal1 = count1 * 2.52;
-        let c_oil1 = count1 * 0.77;
-        let c_veg1 = count1 * 1.80;
-        let c_sambar1 = count1 * 0.55;
-        let c_salt1 = count1 * 0.04;
-        let c_fuel1 = count1 * 1.10;
-        let c_sugar1 = count1 * 0.32;
-
-        let subtotal1_sadilvaru = c_veg1 + c_sambar1 + c_salt1;
-        let total1_sadilvaru = subtotal1_sadilvaru + c_sugar1;
-        
-        document.getElementById('r_rice1').innerText = rice1;
-        document.getElementById('r_dal1').innerText = dal1;
-        document.getElementById('r_oil1').innerText = oil1;
-        document.getElementById('c_dal1').innerText = formatCurrency(c_dal1);
-        document.getElementById('c_oil1').innerText = formatCurrency(c_oil1);
-        document.getElementById('c_fuel1').innerText = formatCurrency(c_fuel1);
-        document.getElementById('total_cost_partial1').innerText = formatCurrency(c_dal1 + c_oil1 + c_fuel1);
-
-        // --- Update Sadilvaru Table (1 to 5) ---
-        document.getElementById('sa_veg_q1').innerText = veg1;
-        document.getElementById('sa_veg_c1').innerText = formatCurrency(c_veg1);
-        document.getElementById('sa_sam_c1').innerText = formatCurrency(c_sambar1);
-        document.getElementById('sa_salt_q1').innerText = salt1;
-        document.getElementById('sa_salt_c1').innerText = formatCurrency(c_salt1);
-        document.getElementById('sa_sub1').innerText = formatCurrency(subtotal1_sadilvaru);
-        document.getElementById('sa_sug_q1').innerText = sugar1;
-        document.getElementById('sa_sug_c1').innerText = formatCurrency(c_sugar1);
-        document.getElementById('sa_tot1').innerText = formatCurrency(total1_sadilvaru);
-
-        // --- Class 6 to 10 ---
-        let rice2 = count2 * 150;
-        let dal2 = count2 * 30;
-        let oil2 = count2 * 7.5;
-        let veg2 = count2 * 75;
-        let salt2 = count2 * 4;
-        let sugar2 = count2 * 10;
-
-        let c_dal2 = count2 * 3.78;
-        let c_oil2 = count2 * 1.15;
-        let c_veg2 = count2 * 2.70;
-        let c_sambar2 = count2 * 0.77;
-        let c_salt2 = count2 * 0.08;
-        let c_fuel2 = count2 * 1.69;
-        let c_sugar2 = count2 * 0.32;
-
-        let subtotal2_sadilvaru = c_veg2 + c_sambar2 + c_salt2;
-        let total2_sadilvaru = subtotal2_sadilvaru + c_sugar2;
-
-        document.getElementById('r_rice2').innerText = rice2;
-        document.getElementById('r_dal2').innerText = dal2;
-        document.getElementById('r_oil2').innerText = oil2;
-        document.getElementById('c_dal2').innerText = formatCurrency(c_dal2);
-        document.getElementById('c_oil2').innerText = formatCurrency(c_oil2);
-        document.getElementById('c_fuel2').innerText = formatCurrency(c_fuel2);
-        document.getElementById('total_cost_partial2').innerText = formatCurrency(c_dal2 + c_oil2 + c_fuel2);
-
-        // --- Update Sadilvaru Table (6 to 10) ---
-        document.getElementById('sa_veg_q2').innerText = veg2;
-        document.getElementById('sa_veg_c2').innerText = formatCurrency(c_veg2);
-        document.getElementById('sa_sam_c2').innerText = formatCurrency(c_sambar2);
-        document.getElementById('sa_salt_q2').innerText = salt2;
-        document.getElementById('sa_salt_c2').innerText = formatCurrency(c_salt2);
-        document.getElementById('sa_sub2').innerText = formatCurrency(subtotal2_sadilvaru);
-        document.getElementById('sa_sug_q2').innerText = sugar2;
-        document.getElementById('sa_sug_c2').innerText = formatCurrency(c_sugar2);
-        document.getElementById('sa_tot2').innerText = formatCurrency(total2_sadilvaru);
-
-        // --- Combined Totals (1 to 10) in KG ---
-        document.getElementById('t_rice').innerText = ((rice1 + rice2) / 1000).toFixed(3);
-        document.getElementById('t_dal').innerText = ((dal1 + dal2) / 1000).toFixed(3);
-        document.getElementById('t_oil').innerText = ((oil1 + oil2) / 1000).toFixed(3);
-        document.getElementById('t_veg').innerText = ((veg1 + veg2) / 1000).toFixed(3);
-        document.getElementById('t_salt').innerText = ((salt1 + salt2) / 1000).toFixed(3);
-        document.getElementById('t_sugar').innerText = ((sugar1 + sugar2) / 1000).toFixed(3);
-
-        document.getElementById('t_c_dal').innerText = formatCurrency(c_dal1 + c_dal2);
-        document.getElementById('t_c_oil').innerText = formatCurrency(c_oil1 + c_oil2);
-        document.getElementById('t_c_veg').innerText = formatCurrency(c_veg1 + c_veg2);
-        document.getElementById('t_c_sambar').innerText = formatCurrency(c_sambar1 + c_sambar2);
-        document.getElementById('t_c_salt').innerText = formatCurrency(c_salt1 + c_salt2);
-        document.getElementById('t_c_fuel').innerText = formatCurrency(c_fuel1 + c_fuel2);
-        document.getElementById('t_c_sugar').innerText = formatCurrency(c_sugar1 + c_sugar2);
-        
-        let totalConvCost = (c_dal1 + c_oil1 + c_veg1 + c_sambar1 + c_salt1 + c_fuel1 + c_sugar1) + 
-                            (c_dal2 + c_oil2 + c_veg2 + c_sambar2 + c_salt2 + c_fuel2 + c_sugar2);
-        document.getElementById('total_conv_cost').innerText = formatCurrency(totalConvCost);
-
-        // --- Milk & Ragi Malt Logic ---
-        document.getElementById('r_milkPowder').innerText = totalStudents * 18;
-        document.getElementById('r_totalSugar').innerText = totalStudents * 10;
-        document.getElementById('r_ragiMalt').innerText = totalStudents * 5;
-
-        // --- Detailed Supplementary Nutrition (Egg & Banana) ---
-        document.getElementById('r_eggCount').innerText = eggCount;
-        let eggBuy = eggCount * 5.00;
-        let eggTrans = eggCount * 0.20;
-        let eggLabor = eggCount * 0.30;
-        let eggFuel = eggCount * 0.50;
-        let eggTotal = eggCount * 6.00;
-
-        document.getElementById('c_egg_buy').innerText = formatCurrency(eggBuy);
-        document.getElementById('c_egg_trans').innerText = formatCurrency(eggTrans);
-        document.getElementById('c_egg_labor').innerText = formatCurrency(eggLabor);
-        document.getElementById('c_egg_fuel').innerText = formatCurrency(eggFuel);
-        document.getElementById('c_egg_total').innerText = formatCurrency(eggTotal);
-
-        document.getElementById('r_bananaCount').innerText = bananaCount;
-        let banBuy = bananaCount * 5.80;
-        let banTrans = bananaCount * 0.20;
-        let banTotal = bananaCount * 6.00;
-
-        document.getElementById('c_ban_buy').innerText = formatCurrency(banBuy);
-        document.getElementById('c_ban_trans').innerText = formatCurrency(banTrans);
-        document.getElementById('c_ban_total').innerText = formatCurrency(banTotal);
-
-        let totalSuppCost = eggTotal + banTotal;
-        document.getElementById('total_supp_cost').innerText = formatCurrency(totalSuppCost);
-
-        // --- Grand Total ---
-        let grandTotal = totalConvCost + totalSuppCost;
-        document.getElementById('grand_total').innerText = formatCurrency(grandTotal);
+    function ensureMonthExists(ym) {
+      if (!appState.months[ym]) {
+        appState.months[ym] = {
+          openingStock: { rice: 120.000, dal: 25.000, oil: 10.000, salt: 5.000, milk: 30.000, sugar: 18.000 },
+          receipts: [],
+          entries: [],
+          finance: {
+            openCash: 2450.00,
+            grantCooking: 14500.00,
+            openGovtEgg: 840.00,
+            grantSupp: 3200.00,
+            openApfEgg: 1420.00,
+            grantApf: 6400.00,
+            vouchers: []
+          },
+          cooks: [
+            { id: 1, name: 'ಶ್ರೀಮತಿ ಲಕ್ಷ್ಮೀ ಬಾಯಿ (Smt. Laxmi Bai)', role: 'ಮುಖ್ಯ ಅಡುಗೆಯವರು / Head Cook', cat: 'OBC', account: 'SBI - 34981209412', days: 24, honorarium: 3700 },
+            { id: 2, name: 'ಶ್ರೀಮತಿ ಸಾವಿತ್ರಿ (Smt. Savitri)', role: 'ಸಹಾಯಕ ಅಡುಗೆಯವರು / Asst. Cook', cat: 'SC', account: 'KVG Bank - 8912045123', days: 24, honorarium: 3600 }
+          ]
+        };
+      }
     }
-</script>
 
+    function seedSampleMonthData(ym) {
+      ensureMonthExists(ym);
+      const [year, month] = ym.split('-').map(Number);
+
+      appState.months[ym].openingStock = {
+        rice: 145.500,
+        dal: 32.000,
+        oil: 11.500,
+        salt: 6.000,
+        milk: 35.000,
+        sugar: 20.000
+      };
+
+      appState.months[ym].receipts = [
+        { id: 101, date: `${ym}-04`, item: 'rice', qty: 250.000, challan: 'KFCSC Indent #8841' },
+        { id: 102, date: `${ym}-04`, item: 'dal', qty: 50.000, challan: 'KFCSC Indent #8841' },
+        { id: 103, date: `${ym}-06`, item: 'milk', qty: 40.000, challan: 'KMF Nandini #209' }
+      ];
+
+      appState.months[ym].finance = {
+        openCash: 3120.00,
+        grantCooking: 16800.00,
+        openGovtEgg: 960.00,
+        grantSupp: 3600.00,
+        openApfEgg: 1680.00,
+        grantApf: 7200.00,
+        vouchers: [
+          { id: 201, date: `${ym}-05`, head: 'LPG Gas / Firewood / ಅಡುಗೆ ಅನಿಲ', amount: 1850.00, desc: 'Commercial LPG Cylinder Refill (2 Nos)' },
+          { id: 202, date: `${ym}-10`, head: 'Vegetables & Condiments / ತರಕಾರಿ ಮತ್ತು ಸಾಂಬಾರ ಪದಾರ್ಥ', amount: 4620.00, desc: 'Fresh Vegetables, Tamarind, Mustard, Spices' },
+          { id: 203, date: `${ym}-12`, head: 'GOVT Egg / Banana / ಸರ್ಕಾರಿ ಮೊಟ್ಟೆ-ಬಾಳೆಹಣ್ಣು', amount: 1920.00, desc: 'GOVT Scheme Boiled Eggs & Bananas Bill #19' },
+          { id: 204, date: `${ym}-14`, head: 'APF Egg / Banana / APF ಮೊಟ್ಟೆ-ಬಾಳೆಹಣ್ಣು', amount: 3840.00, desc: 'Azim Premji Foundation (APF) Eggs & Bananas Bill #20' }
+        ]
+      };
+
+      // Generate 8 realistic school working days in the selected month (with GOVT & APF Egg/Banana)
+      const sampleEntries = [];
+      let count = 0;
+      for (let d = 1; d <= 20 && count < 8; d++) {
+        const dt = new Date(year, month - 1, d);
+        if (dt.getMonth() !== month - 1) break;
+        const dow = dt.getDay();
+        if (dow === 0) continue; // skip Sunday
+
+        const dateStr = `${ym}-${String(d).padStart(2, '0')}`;
+        const sc15 = 12 + (d % 3);
+        const st15 = 7 + (d % 2);
+        const obc15 = 41 + (d % 4);
+        const sc68 = 10 + (d % 3);
+        const st68 = 5 + (d % 2);
+        const obc68 = 34 + (d % 3);
+
+        const total = sc15 + st15 + obc15 + sc68 + st68 + obc68;
+        const suppSource = getDefaultSuppSourceForDay(dow);
+        const bananaCount = Math.max(4, Math.round(total * 0.12));
+        const eggCount = total - bananaCount;
+
+        sampleEntries.push({
+          id: Date.now() + d,
+          date: dateStr,
+          menu: KARNATAKA_MENUS[dow],
+          sc15,
+          st15,
+          obc15,
+          sc68,
+          st68,
+          obc68,
+          milk: total,
+          suppSource,
+          eggCount,
+          bananaCount,
+          eggs: eggCount + bananaCount
+        });
+        count++;
+      }
+      appState.months[ym].entries = sampleEntries;
+    }
+
+    function loadFromStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          appState = { ...appState, ...parsed };
+          // Migrate legacy enrollment/entries if loaded from an older backup
+          if (appState.school && appState.school.enrollment) {
+            ['c15', 'c68'].forEach(cls => {
+              const e = appState.school.enrollment[cls];
+              if (e && e.gen !== undefined) {
+                e.obc = (Number(e.obc) || 0) + (Number(e.gen) || 0);
+                delete e.gen;
+              }
+            });
+          }
+          if (appState.months) {
+            Object.values(appState.months).forEach(m => {
+              if (Array.isArray(m.entries)) {
+                m.entries = m.entries.map(normalizeEntryCategories);
+              }
+              if (m.finance) {
+                if (m.finance.openGovtEgg === undefined) m.finance.openGovtEgg = 0;
+                if (m.finance.openApfEgg === undefined) m.finance.openApfEgg = 0;
+                if (m.finance.grantApf === undefined) m.finance.grantApf = 0;
+              }
+            });
+          }
+        }
+      } catch (e) {
+        console.error('Failed to load storage:', e);
+      }
+    }
+
+    // Helper to ensure every entry has explicit sc15, st15, obc15, sc68, st68, obc68 and suppSource (GOVT/APF)
+    function normalizeEntryCategories(entry) {
+      const hasCats = entry.sc15 !== undefined && entry.sc68 !== undefined;
+      const sc15 = hasCats ? (Number(entry.sc15) || 0) : 0;
+      const st15 = hasCats ? (Number(entry.st15) || 0) : 0;
+      const obc15 = hasCats ? (Number(entry.obc15) || 0) : (Number(entry.meal15) || 0);
+      const sc68 = hasCats ? (Number(entry.sc68) || 0) : 0;
+      const st68 = hasCats ? (Number(entry.st68) || 0) : 0;
+      const obc68 = hasCats ? (Number(entry.obc68) || 0) : (Number(entry.meal68) || 0);
+
+      let suppSource = entry.suppSource;
+      if (!suppSource) {
+        const legacyCount = Number(entry.eggs) || 0;
+        if (legacyCount > 0 && entry.date) {
+          const [y, m, d] = entry.date.split('-').map(Number);
+          suppSource = getDefaultSuppSourceForDay(new Date(y, m - 1, d).getDay());
+        } else {
+          suppSource = 'None';
+        }
+      }
+
+      const eggCount = entry.eggCount !== undefined ? (Number(entry.eggCount) || 0) : (suppSource !== 'None' ? (Number(entry.eggs) || 0) : 0);
+      const bananaCount = entry.bananaCount !== undefined ? (Number(entry.bananaCount) || 0) : 0;
+      const totalSupp = suppSource === 'None' ? 0 : (eggCount + bananaCount);
+
+      return {
+        ...entry,
+        sc15,
+        st15,
+        obc15,
+        sc68,
+        st68,
+        obc68,
+        suppSource,
+        eggCount: suppSource === 'None' ? 0 : eggCount,
+        bananaCount: suppSource === 'None' ? 0 : bananaCount,
+        eggs: totalSupp
+      };
+    }
+
+    function saveToStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        console.error('Failed to save storage:', e);
+      }
+    }
+
+    // Language Switcher
+    function setLanguage(lang) {
+      appState.lang = lang;
+      document.body.classList.remove('lang-bi', 'lang-kn', 'lang-en');
+      document.body.classList.add(`lang-${lang}`);
+
+      ['bi', 'kn', 'en'].forEach(k => {
+        const btn = document.getElementById(`btn-lang-${k}`);
+        if (k === lang) {
+          btn.className = 'px-2.5 py-1.5 rounded-lg bg-amber-500 text-slate-950 font-extrabold transition';
+        } else {
+          btn.className = 'px-2.5 py-1.5 rounded-lg text-blue-200 hover:text-white transition';
+        }
+      });
+      saveToStorage();
+    }
+
+    // Tab Navigation
+    function switchTab(tabKey) {
+      document.querySelectorAll('.tab-view').forEach(el => el.classList.add('hidden'));
+      document.getElementById(`view-${tabKey}`).classList.remove('hidden');
+
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.classList.remove('is-active');
+      });
+      const activeBtn = document.getElementById(`tab-${tabKey}`);
+      if (activeBtn) {
+        activeBtn.classList.add('is-active');
+      }
+
+      if (tabKey === 'reports') {
+        renderActiveReport();
+      }
+      lucide.createIcons();
+    }
+
+    // Calculation Engine for a single daily entry (driven by SC + ST + OBC & GOVT/APF Egg/Banana)
+    function calcEntryMetrics(rawEntry) {
+      const entry = normalizeEntryCategories(rawEntry);
+      const n = appState.norms;
+
+      const m15 = entry.sc15 + entry.st15 + entry.obc15;
+      const m68 = entry.sc68 + entry.st68 + entry.obc68;
+      const totSc = entry.sc15 + entry.sc68;
+      const totSt = entry.st15 + entry.st68;
+      const totObc = entry.obc15 + entry.obc68;
+
+      const milkBenef = Number(entry.milk) || 0;
+      const eggCount = entry.suppSource === 'None' ? 0 : (Number(entry.eggCount) || 0);
+      const bananaCount = entry.suppSource === 'None' ? 0 : (Number(entry.bananaCount) || 0);
+      const totalSuppCount = eggCount + bananaCount;
+
+      const riceKg = ((m15 * n.rice15) + (m68 * n.rice68)) / 1000;
+      const dalKg = ((m15 * n.dal15) + (m68 * n.dal68)) / 1000;
+      const oilKg = ((m15 * n.oil15) + (m68 * n.oil68)) / 1000;
+      const saltKg = ((m15 * n.salt15) + (m68 * n.salt68)) / 1000;
+      const milkKg = (milkBenef * n.milk) / 1000;
+      const sugarKg = (milkBenef * n.sugar) / 1000;
+
+      const cookingCost = (m15 * n.cost15) + (m68 * n.cost68);
+      const suppCost = totalSuppCount * n.eggRate;
+      const govtSuppCost = entry.suppSource === 'GOVT' ? suppCost : 0;
+      const apfSuppCost = entry.suppSource === 'APF' ? suppCost : 0;
+
+      return {
+        m15,
+        m68,
+        totSc,
+        totSt,
+        totObc,
+        totalMeal: m15 + m68,
+        suppSource: entry.suppSource,
+        eggCount,
+        bananaCount,
+        totalSuppCount,
+        riceKg,
+        dalKg,
+        oilKg,
+        saltKg,
+        milkKg,
+        sugarKg,
+        cookingCost,
+        suppCost,
+        govtSuppCost,
+        apfSuppCost,
+        totalCost: cookingCost + suppCost
+      };
+    }
+
+    // Aggregate Monthly Totals (including GOVT vs APF Egg/Banana breakdowns)
+    function getMonthSummary(ym) {
+      ensureMonthExists(ym);
+      const mData = appState.months[ym];
+      const entries = [...mData.entries].map(normalizeEntryCategories).sort((a, b) => a.date.localeCompare(b.date));
+
+      let sumSc15 = 0, sumSt15 = 0, sumObc15 = 0;
+      let sumSc68 = 0, sumSt68 = 0, sumObc68 = 0;
+      let sumMeal15 = 0, sumMeal68 = 0;
+      let sumMilk = 0, sumEggs = 0, sumEggOnly = 0, sumBananaOnly = 0;
+      let govtEggs = 0, govtBananas = 0, govtTotalSupp = 0, govtSuppDays = 0;
+      let apfEggs = 0, apfBananas = 0, apfTotalSupp = 0, apfSuppDays = 0;
+      let usedRice = 0, usedDal = 0, usedOil = 0, usedSalt = 0, usedMilk = 0, usedSugar = 0;
+      let normCookingCost = 0, normSuppCost = 0, normGovtSuppCost = 0, normApfSuppCost = 0;
+
+      entries.forEach(e => {
+        const c = calcEntryMetrics(e);
+        sumSc15 += e.sc15;
+        sumSt15 += e.st15;
+        sumObc15 += e.obc15;
+        sumSc68 += e.sc68;
+        sumSt68 += e.st68;
+        sumObc68 += e.obc68;
+        sumMeal15 += c.m15;
+        sumMeal68 += c.m68;
+        sumMilk += Number(e.milk) || 0;
+
+        sumEggOnly += c.eggCount;
+        sumBananaOnly += c.bananaCount;
+        sumEggs += c.totalSuppCount;
+
+        if (c.suppSource === 'GOVT' && c.totalSuppCount > 0) {
+          govtEggs += c.eggCount;
+          govtBananas += c.bananaCount;
+          govtTotalSupp += c.totalSuppCount;
+          govtSuppDays += 1;
+        } else if (c.suppSource === 'APF' && c.totalSuppCount > 0) {
+          apfEggs += c.eggCount;
+          apfBananas += c.bananaCount;
+          apfTotalSupp += c.totalSuppCount;
+          apfSuppDays += 1;
+        }
+
+        usedRice += c.riceKg;
+        usedDal += c.dalKg;
+        usedOil += c.oilKg;
+        usedSalt += c.saltKg;
+        usedMilk += c.milkKg;
+        usedSugar += c.sugarKg;
+        normCookingCost += c.cookingCost;
+        normSuppCost += c.suppCost;
+        normGovtSuppCost += c.govtSuppCost;
+        normApfSuppCost += c.apfSuppCost;
+      });
+
+      // Receipts totals
+      const rec = { rice: 0, dal: 0, oil: 0, salt: 0, milk: 0, sugar: 0 };
+      mData.receipts.forEach(r => {
+        if (rec[r.item] !== undefined) rec[r.item] += Number(r.qty) || 0;
+      });
+
+      const open = mData.openingStock;
+      const stock = {
+        rice: { open: open.rice, rec: rec.rice, total: open.rice + rec.rice, used: usedRice, close: open.rice + rec.rice - usedRice },
+        dal: { open: open.dal, rec: rec.dal, total: open.dal + rec.dal, used: usedDal, close: open.dal + rec.dal - usedDal },
+        oil: { open: open.oil, rec: rec.oil, total: open.oil + rec.oil, used: usedOil, close: open.oil + rec.oil - usedOil },
+        salt: { open: open.salt, rec: rec.salt, total: open.salt + rec.salt, used: usedSalt, close: open.salt + rec.salt - usedSalt },
+        milk: { open: open.milk, rec: rec.milk, total: open.milk + rec.milk, used: usedMilk, close: open.milk + rec.milk - usedMilk },
+        sugar: { open: open.sugar, rec: rec.sugar, total: open.sugar + rec.sugar, used: usedSugar, close: open.sugar + rec.sugar - usedSugar }
+      };
+
+      // Finance totals (Cooking Cash + Separate GOVT Egg Fund + Separate APF Egg Fund)
+      const fin = mData.finance;
+      const openCash = Number(fin.openCash) || 0;
+      const grantCooking = Number(fin.grantCooking) || 0;
+      const openGovtEgg = Number(fin.openGovtEgg) || 0;
+      const grantSupp = Number(fin.grantSupp) || 0;
+      const openApfEgg = Number(fin.openApfEgg) || 0;
+      const grantApf = Number(fin.grantApf) || 0;
+
+      let cookingVouchers = 0;
+      let govtEggVouchers = 0;
+      let apfEggVouchers = 0;
+
+      fin.vouchers.forEach(v => {
+        const amt = Number(v.amount) || 0;
+        if (v.head.startsWith('GOVT Egg')) {
+          govtEggVouchers += amt;
+        } else if (v.head.startsWith('APF Egg')) {
+          apfEggVouchers += amt;
+        } else {
+          cookingVouchers += amt;
+        }
+      });
+
+      const totalVouchers = cookingVouchers + govtEggVouchers + apfEggVouchers;
+      const totalGrants = grantCooking + grantSupp + grantApf;
+      const totalOpenAll = openCash + openGovtEgg + openApfEgg;
+      const closeCookingCash = openCash + grantCooking - cookingVouchers;
+      const closeGovtEggCash = openGovtEgg + grantSupp - govtEggVouchers;
+      const closeApfEggCash = openApfEgg + grantApf - apfEggVouchers;
+      const closeCash = totalOpenAll + totalGrants - totalVouchers;
+
+      return {
+        entries,
+        mealDays: entries.length,
+        sumSc15,
+        sumSt15,
+        sumObc15,
+        sumSc68,
+        sumSt68,
+        sumObc68,
+        sumSc: sumSc15 + sumSc68,
+        sumSt: sumSt15 + sumSt68,
+        sumObc: sumObc15 + sumObc68,
+        sumMeal15,
+        sumMeal68,
+        totalMeals: sumMeal15 + sumMeal68,
+        sumMilk,
+        sumEggs,
+        sumEggOnly,
+        sumBananaOnly,
+        govtEggs,
+        govtBananas,
+        govtTotalSupp,
+        govtSuppDays,
+        apfEggs,
+        apfBananas,
+        apfTotalSupp,
+        apfSuppDays,
+        normCookingCost,
+        normSuppCost,
+        normGovtSuppCost,
+        normApfSuppCost,
+        totalNormCost: normCookingCost + normSuppCost,
+        stock,
+        fin: {
+          openCash,
+          grantCooking,
+          openGovtEgg,
+          grantSupp,
+          openApfEgg,
+          grantApf,
+          totalOpenAll,
+          totalGrants,
+          cookingVouchers,
+          govtEggVouchers,
+          apfEggVouchers,
+          totalVouchers,
+          closeCookingCash,
+          closeGovtEggCash,
+          closeApfEggCash,
+          closeCash,
+          vouchers: fin.vouchers
+        },
+        cooks: mData.cooks
+      };
+    }
+
+    function getTotalEnrollment() {
+      const e15 = appState.school.enrollment.c15;
+      const e68 = appState.school.enrollment.c68;
+      const sc15 = Number(e15.sc) || 0;
+      const st15 = Number(e15.st) || 0;
+      const obc15 = (Number(e15.obc) || 0) + (Number(e15.gen) || 0);
+
+      const sc68 = Number(e68.sc) || 0;
+      const st68 = Number(e68.st) || 0;
+      const obc68 = (Number(e68.obc) || 0) + (Number(e68.gen) || 0);
+
+      const t15 = sc15 + st15 + obc15;
+      const t68 = sc68 + st68 + obc68;
+      return {
+        c15: { sc: sc15, st: st15, obc: obc15, total: t15 },
+        c68: { sc: sc68, st: st68, obc: obc68, total: t68 },
+        t15,
+        t68,
+        total: t15 + t68,
+        sc: sc15 + sc68,
+        st: st15 + st68,
+        obc: obc15 + obc68,
+        girls: (Number(e15.girls) || 0) + (Number(e68.girls) || 0),
+        boys: (t15 + t68) - ((Number(e15.girls) || 0) + (Number(e68.girls) || 0))
+      };
+    }
+
+    // Refresh Everything in UI
+    function refreshAllUI() {
+      const ym = getActiveMonth();
+      const summary = getMonthSummary(ym);
+      const enr = getTotalEnrollment();
+
+      // Header Badge
+      document.getElementById('header-meta-badge').textContent = `UDISE: ${appState.school.udise} • ${appState.school.block}`;
+
+      // Daily Form Enrollment labels & hints
+      document.getElementById('lbl-enr-15').textContent = enr.t15;
+      document.getElementById('lbl-enr-68').textContent = enr.t68;
+      document.getElementById('enr-hint-sc-15').textContent = enr.c15.sc;
+      document.getElementById('enr-hint-st-15').textContent = enr.c15.st;
+      document.getElementById('enr-hint-obc-15').textContent = enr.c15.obc;
+      document.getElementById('enr-hint-sc-68').textContent = enr.c68.sc;
+      document.getElementById('enr-hint-st-68').textContent = enr.c68.st;
+      document.getElementById('enr-hint-obc-68').textContent = enr.c68.obc;
+
+      renderDailyLogTable(summary.entries);
+      renderStockTab(ym, summary);
+      renderFinanceTab(ym, summary);
+      populateSettingsForms();
+      recalcDailyPreview();
+      renderActiveReport();
+      lucide.createIcons();
+    }
+
+    function syncDefaultDatesForMonth(ym) {
+      const today = new Date();
+      const todayStr = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+      const defaultDate = todayStr.startsWith(ym) ? todayStr : `${ym}-01`;
+
+      document.getElementById('entry-date').value = defaultDate;
+      document.getElementById('rec-date').value = defaultDate;
+      document.getElementById('exp-date').value = defaultDate;
+      onDateChange();
+    }
+
+    function onDateChange() {
+      const dateVal = document.getElementById('entry-date').value;
+      if (!dateVal) return;
+      const [y, m, d] = dateVal.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      const dow = dt.getDay();
+      document.getElementById('entry-day-badge').textContent = DAY_NAMES_BI[dow];
+      if (!document.getElementById('edit-entry-id').value) {
+        document.getElementById('entry-menu').value = KARNATAKA_MENUS[dow] || '';
+        document.getElementById('entry-supp-source').value = getDefaultSuppSourceForDay(dow);
+        onSuppSourceChange();
+      }
+    }
+
+    function onSuppSourceChange() {
+      const src = document.getElementById('entry-supp-source').value;
+      const sc15 = Number(document.getElementById('entry-sc-15').value) || 0;
+      const st15 = Number(document.getElementById('entry-st-15').value) || 0;
+      const obc15 = Number(document.getElementById('entry-obc-15').value) || 0;
+      const sc68 = Number(document.getElementById('entry-sc-68').value) || 0;
+      const st68 = Number(document.getElementById('entry-st-68').value) || 0;
+      const obc68 = Number(document.getElementById('entry-obc-68').value) || 0;
+      const total = sc15 + st15 + obc15 + sc68 + st68 + obc68;
+
+      if (src === 'None') {
+        document.getElementById('entry-egg-count').value = 0;
+        document.getElementById('entry-banana-count').value = 0;
+      } else {
+        const curEggs = Number(document.getElementById('entry-egg-count').value) || 0;
+        const curBan = Number(document.getElementById('entry-banana-count').value) || 0;
+        if (curEggs + curBan === 0 && total > 0) {
+          document.getElementById('entry-egg-count').value = total;
+          document.getElementById('entry-banana-count').value = 0;
+        }
+      }
+      recalcDailyPreview();
+    }
+
+    function onCategoryFedInput() {
+      const sc15 = Number(document.getElementById('entry-sc-15').value) || 0;
+      const st15 = Number(document.getElementById('entry-st-15').value) || 0;
+      const obc15 = Number(document.getElementById('entry-obc-15').value) || 0;
+      const sc68 = Number(document.getElementById('entry-sc-68').value) || 0;
+      const st68 = Number(document.getElementById('entry-st-68').value) || 0;
+      const obc68 = Number(document.getElementById('entry-obc-68').value) || 0;
+
+      const total = sc15 + st15 + obc15 + sc68 + st68 + obc68;
+      document.getElementById('entry-milk').value = total;
+      if (document.getElementById('entry-supp-source').value !== 'None') {
+        const ban = Number(document.getElementById('entry-banana-count').value) || 0;
+        document.getElementById('entry-egg-count').value = Math.max(0, total - ban);
+      } else {
+        document.getElementById('entry-egg-count').value = 0;
+        document.getElementById('entry-banana-count').value = 0;
+      }
+      recalcDailyPreview();
+    }
+
+    function recalcDailyPreview() {
+      const sc15 = Number(document.getElementById('entry-sc-15').value) || 0;
+      const st15 = Number(document.getElementById('entry-st-15').value) || 0;
+      const obc15 = Number(document.getElementById('entry-obc-15').value) || 0;
+      const sc68 = Number(document.getElementById('entry-sc-68').value) || 0;
+      const st68 = Number(document.getElementById('entry-st-68').value) || 0;
+      const obc68 = Number(document.getElementById('entry-obc-68').value) || 0;
+      const suppSource = document.getElementById('entry-supp-source').value;
+      const eggCount = Number(document.getElementById('entry-egg-count').value) || 0;
+      const bananaCount = Number(document.getElementById('entry-banana-count').value) || 0;
+
+      const dummyEntry = {
+        sc15, st15, obc15,
+        sc68, st68, obc68,
+        milk: document.getElementById('entry-milk').value,
+        suppSource,
+        eggCount,
+        bananaCount
+      };
+      const c = calcEntryMetrics(dummyEntry);
+
+      document.getElementById('lbl-tot-15').textContent = c.m15;
+      document.getElementById('lbl-tot-68').textContent = c.m68;
+      document.getElementById('prev-tot-sc').textContent = c.totSc;
+      document.getElementById('prev-tot-st').textContent = c.totSt;
+      document.getElementById('prev-tot-obc').textContent = c.totObc;
+
+      // Validate against enrollment
+      const enr = getTotalEnrollment();
+      const warnings = [];
+      if (sc15 > enr.c15.sc) warnings.push(`1-5 SC (${sc15} > ${enr.c15.sc})`);
+      if (st15 > enr.c15.st) warnings.push(`1-5 ST (${st15} > ${enr.c15.st})`);
+      if (obc15 > enr.c15.obc) warnings.push(`1-5 OBC (${obc15} > ${enr.c15.obc})`);
+      if (sc68 > enr.c68.sc) warnings.push(`6-8 SC (${sc68} > ${enr.c68.sc})`);
+      if (st68 > enr.c68.st) warnings.push(`6-8 ST (${st68} > ${enr.c68.st})`);
+      if (obc68 > enr.c68.obc) warnings.push(`6-8 OBC (${obc68} > ${enr.c68.obc})`);
+
+      const warnBanner = document.getElementById('enr-warning-banner');
+      if (warnings.length > 0) {
+        document.getElementById('enr-warning-text').textContent =
+          `ದಾಖಲಾತಿಗಿಂತ ಹೆಚ್ಚಿನ ಸಂಖ್ಯೆ / Fed exceeds enrolled strength: ${warnings.join(', ')}`;
+        warnBanner.classList.remove('hidden');
+      } else {
+        warnBanner.classList.add('hidden');
+      }
+
+      document.getElementById('prev-total-students').textContent = c.totalMeal;
+      document.getElementById('prev-rice').textContent = `${c.riceKg.toFixed(3)} kg`;
+      document.getElementById('prev-dal').textContent = `${c.dalKg.toFixed(3)} kg`;
+      document.getElementById('prev-oil').textContent = `${c.oilKg.toFixed(3)} kg/L`;
+      document.getElementById('prev-salt').textContent = `${c.saltKg.toFixed(3)} kg`;
+      document.getElementById('prev-milk').textContent = `${c.milkKg.toFixed(3)} kg`;
+      document.getElementById('prev-sugar').textContent = `${c.sugarKg.toFixed(3)} kg`;
+      document.getElementById('prev-cost').textContent = `₹${c.totalCost.toFixed(2)}`;
+      document.getElementById('prev-supp-badge').textContent =
+        c.suppSource === 'None'
+          ? 'Supp: None (₹0.00)'
+          : `${c.suppSource}: ${c.eggCount} Egg + ${c.bananaCount} Banana (₹${c.suppCost.toFixed(2)})`;
+    }
+
+    // Save or Update Daily Entry
+    function saveDailyEntry(e) {
+      e.preventDefault();
+      const dateVal = document.getElementById('entry-date').value;
+      const entryYm = dateVal.slice(0, 7);
+      ensureMonthExists(entryYm);
+
+      // Sync active month selector if user picked a different month date
+      if (document.getElementById('active-month').value !== entryYm) {
+        document.getElementById('active-month').value = entryYm;
+      }
+
+      const suppSource = document.getElementById('entry-supp-source').value;
+      const eggCount = suppSource === 'None' ? 0 : (Number(document.getElementById('entry-egg-count').value) || 0);
+      const bananaCount = suppSource === 'None' ? 0 : (Number(document.getElementById('entry-banana-count').value) || 0);
+
+      const editId = document.getElementById('edit-entry-id').value;
+      const newObj = {
+        id: editId ? Number(editId) : Date.now(),
+        date: dateVal,
+        menu: document.getElementById('entry-menu').value.trim(),
+        sc15: Number(document.getElementById('entry-sc-15').value) || 0,
+        st15: Number(document.getElementById('entry-st-15').value) || 0,
+        obc15: Number(document.getElementById('entry-obc-15').value) || 0,
+        sc68: Number(document.getElementById('entry-sc-68').value) || 0,
+        st68: Number(document.getElementById('entry-st-68').value) || 0,
+        obc68: Number(document.getElementById('entry-obc-68').value) || 0,
+        milk: Number(document.getElementById('entry-milk').value) || 0,
+        suppSource,
+        eggCount,
+        bananaCount,
+        eggs: eggCount + bananaCount
+      };
+
+      const list = appState.months[entryYm].entries;
+      if (editId) {
+        const idx = list.findIndex(x => x.id === Number(editId));
+        if (idx !== -1) list[idx] = newObj;
+        showToast('ದೈನಂದಿನ ದಾಖಲೆ ನವೀಕರಿಸಲಾಗಿದೆ / Daily Entry Updated!');
+      } else {
+        const existingIdx = list.findIndex(x => x.date === dateVal);
+        if (existingIdx !== -1) {
+          list[existingIdx] = newObj;
+          showToast('ಈ ದಿನಾಂಕದ ದಾಖಲೆ ನವೀಕರಿಸಲಾಗಿದೆ / Updated entry for date!');
+        } else {
+          list.push(newObj);
+          showToast('ದೈನಂದಿನ ಬಿಸಿಯೂಟ ದಾಖಲಿಸಲಾಗಿದೆ / Daily Meal Saved!');
+        }
+      }
+
+      saveToStorage();
+      resetDailyForm();
+      refreshAllUI();
+    }
+
+    function editDailyEntry(id) {
+      const ym = getActiveMonth();
+      const rawEntry = appState.months[ym].entries.find(x => x.id === id);
+      if (!rawEntry) return;
+      const entry = normalizeEntryCategories(rawEntry);
+
+      document.getElementById('edit-entry-id').value = entry.id;
+      document.getElementById('entry-date').value = entry.date;
+      onDateChange();
+      document.getElementById('entry-menu').value = entry.menu;
+      document.getElementById('entry-sc-15').value = entry.sc15;
+      document.getElementById('entry-st-15').value = entry.st15;
+      document.getElementById('entry-obc-15').value = entry.obc15;
+      document.getElementById('entry-sc-68').value = entry.sc68;
+      document.getElementById('entry-st-68').value = entry.st68;
+      document.getElementById('entry-obc-68').value = entry.obc68;
+      document.getElementById('entry-milk').value = entry.milk;
+      document.getElementById('entry-supp-source').value = entry.suppSource || 'None';
+      document.getElementById('entry-egg-count').value = entry.eggCount || 0;
+      document.getElementById('entry-banana-count').value = entry.bananaCount || 0;
+
+      document.getElementById('btn-save-daily-text').textContent = 'Update Entry / ನವೀಕರಿಸಿ';
+      recalcDailyPreview();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function deleteDailyEntry(id) {
+      openConfirmModal('Delete Entry / ದಾಖಲೆ ಅಳಿಸಿ', 'Are you sure you want to delete this daily meal record?', () => {
+        const ym = getActiveMonth();
+        appState.months[ym].entries = appState.months[ym].entries.filter(x => x.id !== id);
+        saveToStorage();
+        refreshAllUI();
+        showToast('Entry deleted / ದಾಖಲೆ ಅಳಿಸಲಾಗಿದೆ');
+      });
+    }
+
+    function resetDailyForm() {
+      document.getElementById('edit-entry-id').value = '';
+      document.getElementById('entry-sc-15').value = '0';
+      document.getElementById('entry-st-15').value = '0';
+      document.getElementById('entry-obc-15').value = '0';
+      document.getElementById('entry-sc-68').value = '0';
+      document.getElementById('entry-st-68').value = '0';
+      document.getElementById('entry-obc-68').value = '0';
+      document.getElementById('entry-milk').value = '0';
+      document.getElementById('entry-egg-count').value = '0';
+      document.getElementById('entry-banana-count').value = '0';
+      document.getElementById('btn-save-daily-text').innerHTML = '<span class="kn-only">ದಾಖಲಿಸಿ (Save Entry)</span> <span class="en-only">Save Daily Entry</span>';
+      onDateChange();
+      recalcDailyPreview();
+    }
+
+    function renderDailyLogTable(entries) {
+      const tbody = document.getElementById('daily-log-tbody');
+      if (!entries.length) {
+        tbody.innerHTML = `<tr><td colspan="12" class="p-6 text-center text-slate-400">No entries recorded for this month yet. Use the form above to enter SC, ST, OBC meal attendance.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = entries.map(e => {
+        const c = calcEntryMetrics(e);
+        const suppBadge =
+          c.suppSource === 'GOVT'
+            ? `<span class="inline-block px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-900 font-extrabold text-[11px]">GOVT (${c.totalSuppCount})</span><div class="text-[10px] text-slate-500">E:${c.eggCount} | B:${c.bananaCount}</div>`
+            : c.suppSource === 'APF'
+            ? `<span class="inline-block px-2 py-0.5 rounded-full bg-purple-100 text-purple-900 font-extrabold text-[11px]">APF (${c.totalSuppCount})</span><div class="text-[10px] text-slate-500">E:${c.eggCount} | B:${c.bananaCount}</div>`
+            : `<span class="text-slate-400 text-xs">-</span>`;
+
+        return `
+          <tr class="hover:bg-slate-50">
+            <td class="p-2.5 font-bold text-slate-900 whitespace-nowrap">${e.date}</td>
+            <td class="p-2.5 text-slate-700 max-w-[160px] truncate" title="${e.menu}">${e.menu}</td>
+            <td class="p-2.5 text-center text-xs bg-blue-50/40 whitespace-nowrap">
+              <span class="text-slate-600">${e.sc15}/${e.st15}/${e.obc15}</span>
+              <strong class="text-blue-900 ml-1">(${c.m15})</strong>
+            </td>
+            <td class="p-2.5 text-center text-xs bg-indigo-50/40 whitespace-nowrap">
+              <span class="text-slate-600">${e.sc68}/${e.st68}/${e.obc68}</span>
+              <strong class="text-indigo-900 ml-1">(${c.m68})</strong>
+            </td>
+            <td class="p-2.5 text-center text-xs font-bold whitespace-nowrap">
+              <span class="text-indigo-700">${c.totSc}</span> /
+              <span class="text-amber-700">${c.totSt}</span> /
+              <span class="text-teal-700">${c.totObc}</span>
+            </td>
+            <td class="p-2.5 text-center font-extrabold text-slate-950">${c.totalMeal}</td>
+            <td class="p-2.5 text-center whitespace-nowrap">${suppBadge}</td>
+            <td class="p-2.5 text-right font-mono">${c.riceKg.toFixed(3)}</td>
+            <td class="p-2.5 text-right font-mono">${c.dalKg.toFixed(3)}</td>
+            <td class="p-2.5 text-right font-mono">${c.milkKg.toFixed(3)}</td>
+            <td class="p-2.5 text-right font-bold text-emerald-700">₹${c.totalCost.toFixed(2)}</td>
+            <td class="p-2.5 text-center whitespace-nowrap">
+              <button onclick="editDailyEntry(${e.id})" class="text-indigo-600 hover:text-indigo-900 font-bold text-xs mr-2">Edit</button>
+              <button onclick="deleteDailyEntry(${e.id})" class="text-red-500 hover:text-red-700 font-bold text-xs">Del</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // STOCK MANAGEMENT LOGIC
+    // =========================================================================
+    function renderStockTab(ym, summary) {
+      const open = appState.months[ym].openingStock;
+      document.getElementById('open-rice').value = open.rice;
+      document.getElementById('open-dal').value = open.dal;
+      document.getElementById('open-oil').value = open.oil;
+      document.getElementById('open-salt').value = open.salt;
+      document.getElementById('open-milk').value = open.milk;
+      document.getElementById('open-sugar').value = open.sugar;
+
+      const itemsMeta = [
+        { key: 'rice', label: 'Rice / ಅಕ್ಕಿ (kg)' },
+        { key: 'dal', label: 'Toor Dal / ತೊಗರಿ ಬೇಳೆ (kg)' },
+        { key: 'oil', label: 'Cooking Oil / ಅಡುಗೆ ಎಣ್ಣೆ (kg/L)' },
+        { key: 'salt', label: 'Iodized Salt / ಉಪ್ಪು (kg)' },
+        { key: 'milk', label: 'Milk Powder / ಹಾಲಿನ ಪುಡಿ (kg)' },
+        { key: 'sugar', label: 'Sugar / ಸಕ್ಕರೆ (kg)' }
+      ];
+
+      document.getElementById('stock-summary-tbody').innerHTML = itemsMeta.map(it => {
+        const s = summary.stock[it.key];
+        const low = s.close < 5;
+        return `
+          <tr>
+            <td class="font-bold text-slate-900">${it.label}</td>
+            <td class="text-right font-mono">${s.open.toFixed(3)}</td>
+            <td class="text-right font-mono text-emerald-700 font-bold">+${s.rec.toFixed(3)}</td>
+            <td class="text-right font-mono font-bold">${s.total.toFixed(3)}</td>
+            <td class="text-right font-mono text-amber-700">-${s.used.toFixed(3)}</td>
+            <td class="text-right font-mono font-extrabold ${low ? 'text-red-600' : 'text-indigo-950'}">${s.close.toFixed(3)}</td>
+            <td class="text-center">
+              ${low
+                ? '<span class="px-2 py-0.5 rounded-full bg-red-100 text-red-700 text-xs font-bold">Low Stock</span>'
+                : '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold">Sufficient</span>'}
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      const recList = document.getElementById('receipts-list');
+      const receipts = appState.months[ym].receipts;
+      if (!receipts.length) {
+        recList.innerHTML = '<p class="text-slate-400">No stock receipts added this month.</p>';
+      } else {
+        recList.innerHTML = receipts.map(r => `
+          <div class="flex items-center justify-between bg-slate-50 px-3 py-2 rounded-xl border border-slate-200">
+            <div>
+              <span class="font-bold text-slate-800">${r.date}</span> —
+              <span class="uppercase font-extrabold text-indigo-800">${r.item}</span>:
+              <span class="font-bold text-emerald-700">${Number(r.qty).toFixed(3)} kg</span>
+              <span class="text-slate-500 ml-2">(${r.challan || 'N/A'})</span>
+            </div>
+            <button onclick="deleteReceipt(${r.id})" class="text-red-500 hover:text-red-700 font-bold">Remove</button>
+          </div>
+        `).join('');
+      }
+    }
+
+    function saveOpeningStock(e) {
+      e.preventDefault();
+      const ym = getActiveMonth();
+      appState.months[ym].openingStock = {
+        rice: Number(document.getElementById('open-rice').value) || 0,
+        dal: Number(document.getElementById('open-dal').value) || 0,
+        oil: Number(document.getElementById('open-oil').value) || 0,
+        salt: Number(document.getElementById('open-salt').value) || 0,
+        milk: Number(document.getElementById('open-milk').value) || 0,
+        sugar: Number(document.getElementById('open-sugar').value) || 0
+      };
+      saveToStorage();
+      refreshAllUI();
+      showToast('Opening stock updated / ಆರಂಭಿಕ ಶಿಲ್ಕು ಉಳಿಸಲಾಗಿದೆ');
+    }
+
+    function addStockReceipt(e) {
+      e.preventDefault();
+      const ym = getActiveMonth();
+      appState.months[ym].receipts.push({
+        id: Date.now(),
+        date: document.getElementById('rec-date').value,
+        item: document.getElementById('rec-item').value,
+        qty: Number(document.getElementById('rec-qty').value) || 0,
+        challan: document.getElementById('rec-challan').value.trim()
+      });
+      document.getElementById('rec-qty').value = '';
+      document.getElementById('rec-challan').value = '';
+      saveToStorage();
+      refreshAllUI();
+      showToast('Stock receipt added / ದಾಸ್ತಾನು ಸ್ವೀಕೃತಿ ಸೇರಿಸಲಾಗಿದೆ');
+    }
+
+    function deleteReceipt(id) {
+      const ym = getActiveMonth();
+      appState.months[ym].receipts = appState.months[ym].receipts.filter(r => r.id !== id);
+      saveToStorage();
+      refreshAllUI();
+      showToast('Receipt removed');
+    }
+
+    // =========================================================================
+    // FINANCE & COOKS LOGIC
+    // =========================================================================
+    function renderFinanceTab(ym, summary) {
+      const fin = appState.months[ym].finance;
+      document.getElementById('fin-open-cash').value = fin.openCash || 0;
+      document.getElementById('fin-grant-cooking').value = fin.grantCooking || 0;
+      document.getElementById('fin-open-govt-egg').value = fin.openGovtEgg || 0;
+      document.getElementById('fin-grant-supp').value = fin.grantSupp || 0;
+      document.getElementById('fin-open-apf-egg').value = fin.openApfEgg || 0;
+      document.getElementById('fin-grant-apf').value = fin.grantApf || 0;
+
+      const vList = document.getElementById('vouchers-list');
+      if (!fin.vouchers.length) {
+        vList.innerHTML = '<p class="text-slate-400">No expenditure vouchers recorded yet.</p>';
+      } else {
+        vList.innerHTML = fin.vouchers.map(v => `
+          <div class="flex items-center justify-between bg-slate-50 px-3 py-2 rounded-xl border border-slate-200">
+            <div>
+              <span class="font-bold text-slate-900">${v.date}</span> •
+              <span class="font-semibold text-indigo-800">${v.head.split('/')[0]}</span> —
+              <span class="text-slate-600">${v.desc}</span>
+            </div>
+            <div class="flex items-center gap-3 shrink-0">
+              <span class="font-extrabold text-slate-900">₹${Number(v.amount).toFixed(2)}</span>
+              <button onclick="deleteVoucher(${v.id})" class="text-red-500 hover:text-red-700 font-bold">Del</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // Cooks Table
+      const cooks = appState.months[ym].cooks;
+      document.getElementById('cooks-tbody').innerHTML = cooks.map((c, idx) => `
+        <tr>
+          <td class="text-center font-bold">${idx + 1}</td>
+          <td><input type="text" value="${c.name}" onchange="updateCookField(${c.id}, 'name', this.value)" class="w-full bg-transparent border-b border-transparent focus:border-indigo-500 focus:outline-none font-bold" /></td>
+          <td><input type="text" value="${c.role}" onchange="updateCookField(${c.id}, 'role', this.value)" class="w-full bg-transparent border-b border-transparent focus:border-indigo-500 focus:outline-none text-xs" /></td>
+          <td><input type="text" value="${c.cat}" onchange="updateCookField(${c.id}, 'cat', this.value)" class="w-16 bg-transparent border-b border-transparent focus:border-indigo-500 focus:outline-none text-center" /></td>
+          <td><input type="text" value="${c.account}" onchange="updateCookField(${c.id}, 'account', this.value)" class="w-full bg-transparent border-b border-transparent focus:border-indigo-500 focus:outline-none font-mono text-xs" /></td>
+          <td class="text-center"><input type="number" value="${c.days}" onchange="updateCookField(${c.id}, 'days', Number(this.value))" class="w-14 text-center rounded border border-slate-300 py-1 font-bold" /></td>
+          <td class="text-right"><input type="number" value="${c.honorarium}" onchange="updateCookField(${c.id}, 'honorarium', Number(this.value))" class="w-24 text-right rounded border border-slate-300 px-2 py-1 font-bold" /></td>
+          <td class="text-center">
+            <button onclick="removeCookStaff(${c.id})" class="text-red-500 hover:text-red-700 text-xs font-bold">Remove</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function saveFinanceOpening(e) {
+      e.preventDefault();
+      const ym = getActiveMonth();
+      appState.months[ym].finance.openCash = Number(document.getElementById('fin-open-cash').value) || 0;
+      appState.months[ym].finance.grantCooking = Number(document.getElementById('fin-grant-cooking').value) || 0;
+      appState.months[ym].finance.openGovtEgg = Number(document.getElementById('fin-open-govt-egg').value) || 0;
+      appState.months[ym].finance.grantSupp = Number(document.getElementById('fin-grant-supp').value) || 0;
+      appState.months[ym].finance.openApfEgg = Number(document.getElementById('fin-open-apf-egg').value) || 0;
+      appState.months[ym].finance.grantApf = Number(document.getElementById('fin-grant-apf').value) || 0;
+      saveToStorage();
+      refreshAllUI();
+      showToast('Cash & GOVT/APF Grants updated');
+    }
+
+    function addExpenseVoucher(e) {
+      e.preventDefault();
+      const ym = getActiveMonth();
+      appState.months[ym].finance.vouchers.push({
+        id: Date.now(),
+        date: document.getElementById('exp-date').value,
+        head: document.getElementById('exp-head').value,
+        amount: Number(document.getElementById('exp-amount').value) || 0,
+        desc: document.getElementById('exp-desc').value.trim()
+      });
+      document.getElementById('exp-amount').value = '';
+      document.getElementById('exp-desc').value = '';
+      saveToStorage();
+      refreshAllUI();
+      showToast('Voucher added / ವೆಚ್ಚ ದಾಖಲಿಸಲಾಗಿದೆ');
+    }
+
+    function deleteVoucher(id) {
+      const ym = getActiveMonth();
+      appState.months[ym].finance.vouchers = appState.months[ym].finance.vouchers.filter(v => v.id !== id);
+      saveToStorage();
+      refreshAllUI();
+      showToast('Voucher deleted');
+    }
+
+    function addCookStaff() {
+      const ym = getActiveMonth();
+      appState.months[ym].cooks.push({
+        id: Date.now(),
+        name: 'ಹೊಸ ಸಿಬ್ಬಂದಿ / New Cook',
+        role: 'ಸಹಾಯಕ ಅಡುಗೆಯವರು / Asst. Cook',
+        cat: 'OBC',
+        account: 'Bank A/C No.',
+        days: 24,
+        honorarium: 3600
+      });
+      saveToStorage();
+      refreshAllUI();
+    }
+
+    function updateCookField(id, field, val) {
+      const ym = getActiveMonth();
+      const c = appState.months[ym].cooks.find(x => x.id === id);
+      if (c) {
+        c[field] = val;
+        saveToStorage();
+      }
+    }
+
+    function removeCookStaff(id) {
+      const ym = getActiveMonth();
+      appState.months[ym].cooks = appState.months[ym].cooks.filter(x => x.id !== id);
+      saveToStorage();
+      refreshAllUI();
+    }
+
+    // =========================================================================
+    // SETTINGS & NORMS LOGIC
+    // =========================================================================
+    function populateSettingsForms() {
+      const s = appState.school;
+      document.getElementById('set-school-en').value = s.nameEn;
+      document.getElementById('set-school-kn').value = s.nameKn;
+      document.getElementById('set-udise').value = s.udise;
+      document.getElementById('set-cluster').value = s.cluster;
+      document.getElementById('set-block').value = s.block;
+      document.getElementById('set-district').value = s.district;
+      document.getElementById('set-hm-name').value = s.hmName;
+      document.getElementById('set-sdmc-name').value = s.sdmcName;
+
+      document.getElementById('enr-15-sc').value = s.enrollment.c15.sc;
+      document.getElementById('enr-15-st').value = s.enrollment.c15.st;
+      document.getElementById('enr-15-sc').value = enr.c15.sc;
+      document.getElementById('enr-15-st').value = enr.c15.st;
+      document.getElementById('enr-15-obc').value = enr.c15.obc;
+      document.getElementById('enr-15-girls').value = s.enrollment.c15.girls;
+
+      document.getElementById('enr-68-sc').value = enr.c68.sc;
+      document.getElementById('enr-68-st').value = enr.c68.st;
+      document.getElementById('enr-68-obc').value = enr.c68.obc;
+      document.getElementById('enr-68-girls').value = s.enrollment.c68.girls;
+
+      const n = appState.norms;
+      document.getElementById('norm-rice-15').value = n.rice15;
+      document.getElementById('norm-rice-68').value = n.rice68;
+      document.getElementById('norm-dal-15').value = n.dal15;
+      document.getElementById('norm-dal-68').value = n.dal68;
+      document.getElementById('norm-oil-15').value = n.oil15;
+      document.getElementById('norm-oil-68').value = n.oil68;
+      document.getElementById('norm-salt-15').value = n.salt15;
+      document.getElementById('norm-salt-68').value = n.salt68;
+      document.getElementById('norm-cost-15').value = n.cost15;
+      document.getElementById('norm-cost-68').value = n.cost68;
+      document.getElementById('norm-milk').value = n.milk;
+      document.getElementById('norm-sugar').value = n.sugar;
+      document.getElementById('norm-egg-rate').value = n.eggRate;
+    }
+
+    function saveSchoolSettings(e) {
+      e.preventDefault();
+      appState.school = {
+        nameEn: document.getElementById('set-school-en').value.trim(),
+        nameKn: document.getElementById('set-school-kn').value.trim(),
+        udise: document.getElementById('set-udise').value.trim(),
+        cluster: document.getElementById('set-cluster').value.trim(),
+        block: document.getElementById('set-block').value.trim(),
+        district: document.getElementById('set-district').value.trim(),
+        hmName: document.getElementById('set-hm-name').value.trim(),
+        sdmcName: document.getElementById('set-sdmc-name').value.trim(),
+        enrollment: {
+          c15: {
+            sc: Number(document.getElementById('enr-15-sc').value) || 0,
+            st: Number(document.getElementById('enr-15-st').value) || 0,
+            obc: Number(document.getElementById('enr-15-obc').value) || 0,
+            girls: Number(document.getElementById('enr-15-girls').value) || 0
+          },
+          c68: {
+            sc: Number(document.getElementById('enr-68-sc').value) || 0,
+            st: Number(document.getElementById('enr-68-st').value) || 0,
+            obc: Number(document.getElementById('enr-68-obc').value) || 0,
+            girls: Number(document.getElementById('enr-68-girls').value) || 0
+          }
+        }
+      };
+      saveToStorage();
+      refreshAllUI();
+      showToast('School details saved / ಶಾಲೆಯ ವಿವರ ಉಳಿಸಲಾಗಿದೆ');
+    }
+
+    function saveNormsSettings(e) {
+      e.preventDefault();
+      appState.norms = {
+        rice15: Number(document.getElementById('norm-rice-15').value) || 100,
+        rice68: Number(document.getElementById('norm-rice-68').value) || 150,
+        dal15: Number(document.getElementById('norm-dal-15').value) || 20,
+        dal68: Number(document.getElementById('norm-dal-68').value) || 30,
+        oil15: Number(document.getElementById('norm-oil-15').value) || 5,
+        oil68: Number(document.getElementById('norm-oil-68').value) || 7.5,
+        salt15: Number(document.getElementById('norm-salt-15').value) || 2,
+        salt68: Number(document.getElementById('norm-salt-68').value) || 3,
+        cost15: Number(document.getElementById('norm-cost-15').value) || 6.19,
+        cost68: Number(document.getElementById('norm-cost-68').value) || 9.29,
+        milk: Number(document.getElementById('norm-milk').value) || 18,
+        sugar: Number(document.getElementById('norm-sugar').value) || 10,
+        eggRate: Number(document.getElementById('norm-egg-rate').value) || 6.00
+      };
+      saveToStorage();
+      refreshAllUI();
+      showToast('PM POSHAN Norms updated!');
+    }
+
+    // =========================================================================
+    // OFFICIAL PRINTABLE REPORTS GENERATOR (ALL 7 REPORTS)
+    // =========================================================================
+    function selectReport(key) {
+      currentReportKey = key;
+      document.querySelectorAll('.rep-btn').forEach(b => {
+        b.className = 'rep-btn p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-left transition text-xs font-semibold text-slate-700';
+      });
+      const active = document.getElementById(`rep-btn-${key}`);
+      if (active) {
+        active.className = 'rep-btn p-2.5 rounded-xl border text-left transition bg-indigo-50 border-indigo-600 text-indigo-950 font-bold text-xs';
+      }
+      renderActiveReport();
+    }
+
+    function getOfficialReportHeaderHTML(titleKn, titleEn, ym) {
+      const s = appState.school;
+      const [y, m] = ym.split('-').map(Number);
+      const monthLabel = `${MONTH_NAMES[m - 1]} ${y}`;
+
+      return `
+        <div class="text-center border-b-2 border-slate-900 pb-3 mb-4">
+          <p class="text-xs font-bold uppercase tracking-wider text-slate-700">
+            ಕರ್ನಾಟಕ ಸರ್ಕಾರ • ಶಾಲಾ ಶಿಕ್ಷಣ ಮತ್ತು ಸಾಕ್ಷರತಾ ಇಲಾಖೆ | Government of Karnataka • Dept. of School Education & Literacy
+          </p>
+          <h1 class="text-base sm:text-lg font-extrabold text-slate-950 mt-0.5">
+            ಪ್ರಧಾನ ಮಂತ್ರಿ ಪೋಷಣ್ ಶಕ್ತಿ ನಿರ್ಮಾಣ್ (PM POSHAN - ಬಿಸಿಯೂಟ ಯೋಜನೆ)
+          </h1>
+          <h2 class="text-sm sm:text-base font-bold text-indigo-950 bg-slate-100 inline-block px-4 py-1 rounded mt-1 border border-slate-300">
+            ${titleKn} | ${titleEn}
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs bg-slate-50 p-3 rounded border border-slate-300 mb-4">
+          <div><span class="text-slate-500">ಶಾಲೆ / School:</span><br/><strong>${s.nameKn}<br/>(${s.nameEn})</strong></div>
+          <div><span class="text-slate-500">UDISE Code / ಡೈಸ್ ಕೋಡ್:</span><br/><strong class="font-mono">${s.udise}</strong></div>
+          <div><span class="text-slate-500">Cluster & Block / ತಾಲ್ಲೂಕು:</span><br/><strong>${s.cluster}, ${s.block}</strong></div>
+          <div><span class="text-slate-500">ತಿಂಗಳು / Month & Year:</span><br/><strong>${monthLabel}</strong></div>
+        </div>
+      `;
+    }
+
+    function getOfficialSignatureFooterHTML() {
+      const s = appState.school;
+      return `
+        <div class="mt-12 pt-6 grid grid-cols-3 gap-4 text-xs text-center">
+          <div>
+            <div class="h-10"></div>
+            <p class="border-t border-slate-800 pt-1 font-bold">ಮುಖ್ಯ ಅಡುಗೆಯವರ ಸಹಿ<br/>Signature of Head Cook</p>
+          </div>
+          <div>
+            <div class="h-10"></div>
+            <p class="border-t border-slate-800 pt-1 font-bold">${s.sdmcName}<br/>Signature of SDMC President</p>
+          </div>
+          <div>
+            <div class="h-10"></div>
+            <p class="border-t border-slate-800 pt-1 font-bold">${s.hmName}<br/>Headmaster Seal & Signature</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderActiveReport() {
+      const container = document.getElementById('printable-report-area');
+      const ym = getActiveMonth();
+      const sum = getMonthSummary(ym);
+      const enr = getTotalEnrollment();
+      const s = appState.school;
+
+      if (currentReportKey === 'mpr') {
+        // 1. MONTHLY PROGRESS REPORT (MPR - Form A with SC, ST, OBC/Others)
+        const avg15 = sum.mealDays ? (sum.sumMeal15 / sum.mealDays).toFixed(1) : '0.0';
+        const avg68 = sum.mealDays ? (sum.sumMeal68 / sum.mealDays).toFixed(1) : '0.0';
+
+        container.innerHTML = `
+          ${getOfficialReportHeaderHTML('ಮಾಸಿಕ ಪ್ರಗತಿ ವರದಿ (MPR - Form A)', 'Monthly Progress Report (PM POSHAN)', ym)}
+
+          <h3 class="text-xs font-extrabold uppercase mb-1.5">1. ಸಾಮಾಜಿಕ ವರ್ಗವಾರು ದಾಖಲಾತಿ ಮತ್ತು ಊಟ ಮಾಡಿದ ಫಲಾನುಭವಿಗಳು (SC, ST, OBC/Others Enrollment & Cumulative Meals)</h3>
+          <table class="official-table text-xs mb-5">
+            <thead>
+              <tr>
+                <th rowspan="2">ವಿಭಾಗ / Section</th>
+                <th colspan="4" class="text-center">ಶಾಲಾ ದಾಖಲಾತಿ / Enrolled Strength</th>
+                <th rowspan="2" class="text-center">Meal Days<br/>ದಿನಗಳು</th>
+                <th colspan="4" class="text-center">ಒಟ್ಟು ಊಟ ಮಾಡಿದವರು / Cumulative Meals Served</th>
+                <th rowspan="2" class="text-center">Avg.<br/>ಸರಾಸರಿ</th>
+              </tr>
+              <tr>
+                <th class="text-center">SC<br/>ಪ.ಜಾ</th>
+                <th class="text-center">ST<br/>ಪ.ಪಂ</th>
+                <th class="text-center">OBC/Oth<br/>ಹಿಂ.ವ/ಇತರೆ</th>
+                <th class="text-center">Total<br/>ಒಟ್ಟು</th>
+                <th class="text-center">SC<br/>ಪ.ಜಾ</th>
+                <th class="text-center">ST<br/>ಪ.ಪಂ</th>
+                <th class="text-center">OBC/Oth<br/>ಹಿಂ.ವ/ಇತರೆ</th>
+                <th class="text-center">Total<br/>ಒಟ್ಟು</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="font-bold">Class 1–5 (ಕಿರಿಯ ಪ್ರಾಥಮಿಕ)</td>
+                <td class="text-center">${enr.c15.sc}</td>
+                <td class="text-center">${enr.c15.st}</td>
+                <td class="text-center">${enr.c15.obc}</td>
+                <td class="text-center font-bold">${enr.t15}</td>
+                <td class="text-center font-bold">${sum.mealDays}</td>
+                <td class="text-center font-semibold">${sum.sumSc15}</td>
+                <td class="text-center font-semibold">${sum.sumSt15}</td>
+                <td class="text-center font-semibold">${sum.sumObc15}</td>
+                <td class="text-center font-extrabold">${sum.sumMeal15}</td>
+                <td class="text-center font-bold">${avg15}</td>
+              </tr>
+              <tr>
+                <td class="font-bold">Class 6–8 (ಹಿರಿಯ ಪ್ರಾಥಮಿಕ)</td>
+                <td class="text-center">${enr.c68.sc}</td>
+                <td class="text-center">${enr.c68.st}</td>
+                <td class="text-center">${enr.c68.obc}</td>
+                <td class="text-center font-bold">${enr.t68}</td>
+                <td class="text-center font-bold">${sum.mealDays}</td>
+                <td class="text-center font-semibold">${sum.sumSc68}</td>
+                <td class="text-center font-semibold">${sum.sumSt68}</td>
+                <td class="text-center font-semibold">${sum.sumObc68}</td>
+                <td class="text-center font-extrabold">${sum.sumMeal68}</td>
+                <td class="text-center font-bold">${avg68}</td>
+              </tr>
+              <tr class="bg-slate-100 font-extrabold">
+                <td>ಒಟ್ಟು / Grand Total (1–8)</td>
+                <td class="text-center">${enr.sc}</td>
+                <td class="text-center">${enr.st}</td>
+                <td class="text-center">${enr.obc}</td>
+                <td class="text-center">${enr.total}</td>
+                <td class="text-center">${sum.mealDays}</td>
+                <td class="text-center">${sum.sumSc}</td>
+                <td class="text-center">${sum.sumSt}</td>
+                <td class="text-center">${sum.sumObc}</td>
+                <td class="text-center">${sum.totalMeals}</td>
+                <td class="text-center">${sum.mealDays ? (sum.totalMeals / sum.mealDays).toFixed(1) : '0.0'}</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3 class="text-xs font-extrabold uppercase mb-1.5">2. ಆಹಾರ ಧಾನ್ಯ ಮತ್ತು ಕ್ಷೀರಭಾಗ್ಯ ಸಾರಾಂಶ (Food Grains & Milk Summary in Kg)</h3>
+          <table class="official-table text-xs mb-5">
+            <thead>
+              <tr>
+                <th>ಸಾಮಗ್ರಿ / Commodity</th>
+                <th class="text-right">Opening Balance<br/>ಆರಂಭಿಕ ಶಿಲ್ಕು</th>
+                <th class="text-right">Received<br/>ಸ್ವೀಕೃತಿ</th>
+                <th class="text-right">Total<br/>ಒಟ್ಟು</th>
+                <th class="text-right">Consumed<br/>ಬಳಕೆ</th>
+                <th class="text-right">Closing Balance<br/>ಅಂತಿಮ ಶಿಲ್ಕು</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${['rice', 'dal', 'oil', 'salt', 'milk', 'sugar'].map(k => {
+                const labels = {
+                  rice: 'Rice / ಅಕ್ಕಿ (kg)',
+                  dal: 'Toor Dal / ತೊಗರಿ ಬೇಳೆ (kg)',
+                  oil: 'Cooking Oil / ಅಡುಗೆ ಎಣ್ಣೆ (kg/L)',
+                  salt: 'Salt / ಉಪ್ಪು (kg)',
+                  milk: 'Milk Powder / ಹಾಲಿನ ಪುಡಿ (kg)',
+                  sugar: 'Sugar / ಸಕ್ಕರೆ (kg)'
+                };
+                const st = sum.stock[k];
+                return `
+                  <tr>
+                    <td class="font-semibold">${labels[k]}</td>
+                    <td class="text-right font-mono">${st.open.toFixed(3)}</td>
+                    <td class="text-right font-mono">${st.rec.toFixed(3)}</td>
+                    <td class="text-right font-mono font-bold">${st.total.toFixed(3)}</td>
+                    <td class="text-right font-mono">${st.used.toFixed(3)}</td>
+                    <td class="text-right font-mono font-extrabold">${st.close.toFixed(3)}</td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>
+
+          <h3 class="text-xs font-extrabold uppercase mb-1.5">3. ಹಣಕಾಸು ಮತ್ತು ಪೂರಕ ಪೌಷ್ಟಿಕಾಂಶ ಸಾರಾಂಶ (Financial & GOVT / APF Egg Summary)</h3>
+          <table class="official-table text-xs">
+            <tbody>
+              <tr>
+                <td class="font-bold">Opening Cash Balance (All Funds) / ಆರಂಭಿಕ ನಗದು ಶಿಲ್ಕು</td>
+                <td class="text-right font-mono font-bold">₹${sum.fin.totalOpenAll.toFixed(2)}</td>
+                <td class="font-bold">Total Vouchers Paid / ಒಟ್ಟು ಪಾವತಿಸಿದ ವೆಚ್ಚ</td>
+                <td class="text-right font-mono font-bold">₹${sum.fin.totalVouchers.toFixed(2)}</td>
+              </tr>
+              <tr>
+                <td class="font-bold">Total Grants Recd (Cooking + GOVT + APF)</td>
+                <td class="text-right font-mono font-bold">₹${sum.fin.totalGrants.toFixed(2)}</td>
+                <td class="font-bold">Closing Cash Balance / ಅಂತಿಮ ನಗದು ಶಿಲ್ಕು</td>
+                <td class="text-right font-mono font-extrabold">₹${sum.fin.closeCash.toFixed(2)}</td>
+              </tr>
+              <tr>
+                <td class="font-bold">GOVT Egg/Banana (${sum.govtSuppDays} Days) / ಸರ್ಕಾರಿ ಅನುದಾನ</td>
+                <td class="text-right font-mono font-bold">${sum.govtTotalSupp} Nos (₹${sum.normGovtSuppCost.toFixed(2)})</td>
+                <td class="font-bold">APF Egg/Banana (${sum.apfSuppDays} Days) / ಅಜೀಂ ಪ್ರೇಮ್‌ಜಿ</td>
+                <td class="text-right font-mono font-bold">${sum.apfTotalSupp} Nos (₹${sum.normApfSuppCost.toFixed(2)})</td>
+              </tr>
+            </tbody>
+          </table>
+
+          ${getOfficialSignatureFooterHTML()}
+        `;
+      } else if (currentReportKey === 'stock_statement') {
+        // 2. FOOD GRAINS & STOCK STATEMENT
+        container.innerHTML = `
+          ${getOfficialReportHeaderHTML('ಆಹಾರ ಧಾನ್ಯ ಮತ್ತು ದಾಸ್ತಾನು ಲೆಕ್ಕಪತ್ರ', 'Monthly Food Grains & Stock Statement', ym)}
+          <table class="official-table text-xs mb-6">
+            <thead>
+              <tr>
+                <th>ಕ್ರ.ಸಂ / Sl.</th>
+                <th>ಸಾಮಗ್ರಿ ವಿವರ / Commodity</th>
+                <th class="text-right">ಆರಂಭಿಕ ಶಿಲ್ಕು<br/>Opening Stock (kg)</th>
+                <th class="text-right">ತಿಂಗಳ ಸ್ವೀಕೃತಿ<br/>Receipt (kg)</th>
+                <th class="text-right">ಒಟ್ಟು ದಾಸ್ತಾನು<br/>Total Stock (kg)</th>
+                <th class="text-right">ತಿಂಗಳ ಬಳಕೆ<br/>Consumption (kg)</th>
+                <th class="text-right">ಅಂತಿಮ ಉಳಿಕೆ ಶಿಲ್ಕು<br/>Closing Balance (kg)</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${[
+                { k: 'rice', name: 'ಅಕ್ಕಿ / Rice (100g Pri / 150g UP)' },
+                { k: 'dal', name: 'ತೊಗರಿ ಬೇಳೆ / Toor Dal (20g Pri / 30g UP)' },
+                { k: 'oil', name: 'ಅಡುಗೆ ಎಣ್ಣೆ / Cooking Oil (5g Pri / 7.5g UP)' },
+                { k: 'salt', name: 'ಅಯೋಡಿನ್ ಉಪ್ಪು / Salt (2g Pri / 3g UP)' },
+                { k: 'milk', name: 'ಕೆನೆಭರಿತ ಹಾಲಿನ ಪುಡಿ / Milk Powder (18g/child)' },
+                { k: 'sugar', name: 'ಸಕ್ಕರೆ / Sugar (10g/child)' }
+              ].map((row, idx) => {
+                const st = sum.stock[row.k];
+                return `
+                  <tr>
+                    <td class="text-center font-bold">${idx + 1}</td>
+                    <td class="font-bold">${row.name}</td>
+                    <td class="text-right font-mono">${st.open.toFixed(3)}</td>
+                    <td class="text-right font-mono">${st.rec.toFixed(3)}</td>
+                    <td class="text-right font-mono font-bold">${st.total.toFixed(3)}</td>
+                    <td class="text-right font-mono">${st.used.toFixed(3)}</td>
+                    <td class="text-right font-mono font-extrabold">${st.close.toFixed(3)}</td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>
+
+          <h4 class="text-xs font-extrabold uppercase mb-2">ಸ್ವೀಕೃತಿ ಚಲನ್ ವಿವರ / Stock Receipt Details During Month</h4>
+          <table class="official-table text-xs">
+            <thead>
+              <tr>
+                <th>ದಿನಾಂಕ / Date</th>
+                <th>ಸಾಮಗ್ರಿ / Item</th>
+                <th class="text-right">ಪ್ರಮಾಣ / Quantity (kg)</th>
+                <th>ಚಲನ್ / ಮೂಲ / Challan & Source</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${appState.months[ym].receipts.length
+                ? appState.months[ym].receipts.map(r => `
+                    <tr>
+                      <td>${r.date}</td>
+                      <td class="uppercase font-bold">${r.item}</td>
+                      <td class="text-right font-mono font-bold">${Number(r.qty).toFixed(3)}</td>
+                      <td>${r.challan || '-'}</td>
+                    </tr>
+                  `).join('')
+                : '<tr><td colspan="4" class="text-center text-slate-500">ಈ ತಿಂಗಳಲ್ಲಿ ಯಾವುದೇ ಹೊಸ ದಾಸ್ತಾನು ಸ್ವೀಕೃತಿಯಾಗಿಲ್ಲ / No receipts recorded</td></tr>'
+              }
+            </tbody>
+          </table>
+          ${getOfficialSignatureFooterHTML()}
+        `;
+      } else if (currentReportKey === 'daily_register') {
+        // 3. DAILY CONSUMPTION & ATTENDANCE REGISTER (with SC, ST, OBC columns)
+        container.innerHTML = `
+          ${getOfficialReportHeaderHTML('ದೈನಂದಿನ ಬಿಸಿಯೂಟ (SC/ST/OBC) ಮತ್ತು ಆಹಾರ ಧಾನ್ಯ ಬಳಕೆ ವಹಿ', 'Daily Meal (SC/ST/OBC) & Consumption Register', ym)}
+          <table class="official-table text-[10px]">
+            <thead>
+              <tr>
+                <th rowspan="2">ದಿನಾಂಕ<br/>Date</th>
+                <th rowspan="2">ಮೆನು<br/>Menu</th>
+                <th colspan="4" class="text-center">1–5 ಊಟ ಮಾಡಿದವರು</th>
+                <th colspan="4" class="text-center">6–8 ಊಟ ಮಾಡಿದವರು</th>
+                <th rowspan="2" class="text-center">ಒಟ್ಟು<br/>Total</th>
+                <th rowspan="2" class="text-right">ಅಕ್ಕಿ<br/>Rice (kg)</th>
+                <th rowspan="2" class="text-right">ಬೇಳೆ<br/>Dal (kg)</th>
+                <th rowspan="2" class="text-right">ಎಣ್ಣೆ<br/>Oil (kg)</th>
+                <th rowspan="2" class="text-right">ಹಾಲು<br/>Milk (kg)</th>
+                <th rowspan="2" class="text-right">ವೆಚ್ಚ<br/>Cost (₹)</th>
+              </tr>
+              <tr>
+                <th class="text-center">SC</th>
+                <th class="text-center">ST</th>
+                <th class="text-center">OBC</th>
+                <th class="text-center">Tot</th>
+                <th class="text-center">SC</th>
+                <th class="text-center">ST</th>
+                <th class="text-center">OBC</th>
+                <th class="text-center">Tot</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${sum.entries.map(e => {
+                const c = calcEntryMetrics(e);
+                return `
+                  <tr>
+                    <td class="whitespace-nowrap font-semibold">${e.date}</td>
+                    <td>${e.menu.split('/')[0]}</td>
+                    <td class="text-center">${e.sc15}</td>
+                    <td class="text-center">${e.st15}</td>
+                    <td class="text-center">${e.obc15}</td>
+                    <td class="text-center font-bold">${c.m15}</td>
+                    <td class="text-center">${e.sc68}</td>
+                    <td class="text-center">${e.st68}</td>
+                    <td class="text-center">${e.obc68}</td>
+                    <td class="text-center font-bold">${c.m68}</td>
+                    <td class="text-center font-extrabold">${c.totalMeal}</td>
+                    <td class="text-right font-mono">${c.riceKg.toFixed(3)}</td>
+                    <td class="text-right font-mono">${c.dalKg.toFixed(3)}</td>
+                    <td class="text-right font-mono">${c.oilKg.toFixed(3)}</td>
+                    <td class="text-right font-mono">${c.milkKg.toFixed(3)}</td>
+                    <td class="text-right font-mono">${c.totalCost.toFixed(2)}</td>
+                  </tr>
+                `;
+              }).join('')}
+              <tr class="bg-slate-100 font-extrabold">
+                <td colspan="2">ಮಾಸಿಕ ಒಟ್ಟು / Total (${sum.mealDays} Days)</td>
+                <td class="text-center">${sum.sumSc15}</td>
+                <td class="text-center">${sum.sumSt15}</td>
+                <td class="text-center">${sum.sumObc15}</td>
+                <td class="text-center">${sum.sumMeal15}</td>
+                <td class="text-center">${sum.sumSc68}</td>
+                <td class="text-center">${sum.sumSt68}</td>
+                <td class="text-center">${sum.sumObc68}</td>
+                <td class="text-center">${sum.sumMeal68}</td>
+                <td class="text-center">${sum.totalMeals}</td>
+                <td class="text-right font-mono">${sum.stock.rice.used.toFixed(3)}</td>
+                <td class="text-right font-mono">${sum.stock.dal.used.toFixed(3)}</td>
+                <td class="text-right font-mono">${sum.stock.oil.used.toFixed(3)}</td>
+                <td class="text-right font-mono">${sum.stock.milk.used.toFixed(3)}</td>
+                <td class="text-right font-mono">₹${sum.totalNormCost.toFixed(2)}</td>
+              </tr>
+            </tbody>
+          </table>
+          ${getOfficialSignatureFooterHTML()}
+        `;
+      } else if (currentReportKey === 'financial_stmt') {
+        // 4. COOKING COST & FINANCIAL STATEMENT (with GOVT & APF Fund Reconciliation)
+        container.innerHTML = `
+          ${getOfficialReportHeaderHTML('ಅಡುಗೆ ವೆಚ್ಚ ಮತ್ತು ನಗದು ವಹಿ ವರದಿ (GOVT & APF)', 'Cooking Cost & GOVT / APF Financial Statement', ym)}
+
+          <h4 class="text-xs font-extrabold uppercase mb-1.5">1. ನಿಧಿವಾರು ಹಣಕಾಸು ಹೊಂದಾಣಿಕೆ / Fund-wise Cash Reconciliation (₹)</h4>
+          <table class="official-table text-xs mb-5">
+            <thead>
+              <tr>
+                <th>ಅನುದಾನದ ವಿಭಾಗ / Fund Head</th>
+                <th class="text-right">ಆರಂಭಿಕ ಶಿಲ್ಕು<br/>Opening Bal (₹)</th>
+                <th class="text-right">ಬಂದ ಅನುದಾನ<br/>Grants Recd (₹)</th>
+                <th class="text-right">ಒಟ್ಟು ಲಭ್ಯ<br/>Total Funds (₹)</th>
+                <th class="text-right">ವೋಚರ್ ವೆಚ್ಚ<br/>Expenditure (₹)</th>
+                <th class="text-right">ಅಂತಿಮ ಶಿಲ್ಕು<br/>Closing Bal (₹)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="font-bold">Cooking Cost & Contingency / ಅಡುಗೆ ವೆಚ್ಚ</td>
+                <td class="text-right font-mono">${sum.fin.openCash.toFixed(2)}</td>
+                <td class="text-right font-mono">${sum.fin.grantCooking.toFixed(2)}</td>
+                <td class="text-right font-mono font-bold">${(sum.fin.openCash + sum.fin.grantCooking).toFixed(2)}</td>
+                <td class="text-right font-mono">${sum.fin.cookingVouchers.toFixed(2)}</td>
+                <td class="text-right font-mono font-extrabold">${sum.fin.closeCookingCash.toFixed(2)}</td>
+              </tr>
+              <tr>
+                <td class="font-bold">GOVT Egg / Banana Fund / ಸರ್ಕಾರಿ ಮೊಟ್ಟೆ ಅನುದಾನ</td>
+                <td class="text-right font-mono">${sum.fin.openGovtEgg.toFixed(2)}</td>
+                <td class="text-right font-mono">${sum.fin.grantSupp.toFixed(2)}</td>
+                <td class="text-right font-mono font-bold">${(sum.fin.openGovtEgg + sum.fin.grantSupp).toFixed(2)}</td>
+                <td class="text-right font-mono">${sum.fin.govtEggVouchers.toFixed(2)}</td>
+                <td class="text-right font-mono font-extrabold">${sum.fin.closeGovtEggCash.toFixed(2)}</td>
+              </tr>
+              <tr>
+                <td class="font-bold">APF Egg / Banana Fund / ಅಜೀಂ ಪ್ರೇಮ್‌ಜಿ ಫೌಂಡೇಶನ್</td>
+                <td class="text-right font-mono">${sum.fin.openApfEgg.toFixed(2)}</td>
+                <td class="text-right font-mono">${sum.fin.grantApf.toFixed(2)}</td>
+                <td class="text-right font-mono font-bold">${(sum.fin.openApfEgg + sum.fin.grantApf).toFixed(2)}</td>
+                <td class="text-right font-mono">${sum.fin.apfEggVouchers.toFixed(2)}</td>
+                <td class="text-right font-mono font-extrabold">${sum.fin.closeApfEggCash.toFixed(2)}</td>
+              </tr>
+              <tr class="bg-slate-100 font-extrabold">
+                <td>ಒಟ್ಟು / Grand Total (₹)</td>
+                <td class="text-right font-mono">₹${sum.fin.totalOpenAll.toFixed(2)}</td>
+                <td class="text-right font-mono">₹${sum.fin.totalGrants.toFixed(2)}</td>
+                <td class="text-right font-mono">₹${(sum.fin.totalOpenAll + sum.fin.totalGrants).toFixed(2)}</td>
+                <td class="text-right font-mono">₹${sum.fin.totalVouchers.toFixed(2)}</td>
+                <td class="text-right font-mono">₹${sum.fin.closeCash.toFixed(2)}</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h4 class="text-xs font-extrabold uppercase mb-2">2. ವೋಚರ್‌ವಾರು ವೆಚ್ಚದ ವಿವರ / Voucher-wise Expenditure Ledger</h4>
+          <table class="official-table text-xs">
+            <thead>
+              <tr>
+                <th>ಕ್ರ.ಸಂ / Sl.</th>
+                <th>ದಿನಾಂಕ / Date</th>
+                <th>ವೆಚ್ಚದ ವಿಭಾಗ / Expenditure Head</th>
+                <th>ವಿವರ / Voucher Description</th>
+                <th class="text-right">ಮೊತ್ತ / Amount (₹)</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${sum.fin.vouchers.length
+                ? sum.fin.vouchers.map((v, i) => `
+                    <tr>
+                      <td class="text-center">${i + 1}</td>
+                      <td>${v.date}</td>
+                      <td class="font-semibold">${v.head}</td>
+                      <td>${v.desc}</td>
+                      <td class="text-right font-mono font-bold">₹${Number(v.amount).toFixed(2)}</td>
+                    </tr>
+                  `).join('')
+                : '<tr><td colspan="5" class="text-center text-slate-500">No vouchers recorded</td></tr>'
+              }
+              <tr class="bg-slate-100 font-extrabold">
+                <td colspan="4" class="text-right">ಒಟ್ಟು ವೋಚರ್ ವೆಚ್ಚ / Total Expenditure</td>
+                <td class="text-right font-mono">₹${sum.fin.totalVouchers.toFixed(2)}</td>
+              </tr>
+            </tbody>
+          </table>
+          ${getOfficialSignatureFooterHTML()}
+        `;
+      } else if (currentReportKey === 'ksheera_bhagya') {
+        // 5. KSHEERA BHAGYA REPORT
+        container.innerHTML = `
+          ${getOfficialReportHeaderHTML('ಕ್ಷೀರಭಾಗ್ಯ ಯೋಜನೆ ಮಾಸಿಕ ವರದಿ', 'Ksheera Bhagya (Milk & Sugar) Monthly Report', ym)}
+          <p class="text-xs mb-3 text-slate-700">
+            ಪ್ರತಿ ವಿದ್ಯಾರ್ಥಿಗೆ ದಿನಕ್ಕೆ <strong>${appState.norms.milk} ಗ್ರಾಂ</strong> ಕೆನೆಭರಿತ ಹಾಲಿನ ಪುಡಿ ಮತ್ತು <strong>${appState.norms.sugar} ಗ್ರಾಂ</strong> ಸಕ್ಕರೆ ಪ್ರಮಾಣದಂತೆ ಲೆಕ್ಕಹಾಕಲಾಗಿದೆ.
+          </p>
+          <table class="official-table text-xs">
+            <thead>
+              <tr>
+                <th>ಕ್ರ.ಸಂ / Sl.</th>
+                <th>ದಿನಾಂಕ / Date</th>
+                <th class="text-center">1–5 ಫಲಾನುಭವಿಗಳು</th>
+                <th class="text-center">6–8 ಫಲಾನುಭವಿಗಳು</th>
+                <th class="text-center">ಒಟ್ಟು ಹಾಲು ಕುಡಿದವರು<br/>Milk Beneficiaries</th>
+                <th class="text-right">ಬಳಸಿದ ಹಾಲಿನ ಪುಡಿ<br/>Milk Powder (kg)</th>
+                <th class="text-right">ಬಳಸಿದ ಸಕ್ಕರೆ<br/>Sugar Used (kg)</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${sum.entries.map((e, i) => {
+                const c = calcEntryMetrics(e);
+                return `
+                  <tr>
+                    <td class="text-center">${i + 1}</td>
+                    <td>${e.date}</td>
+                    <td class="text-center">${c.m15}</td>
+                    <td class="text-center">${c.m68}</td>
+                    <td class="text-center font-bold">${e.milk}</td>
+                    <td class="text-right font-mono">${c.milkKg.toFixed(3)}</td>
+                    <td class="text-right font-mono">${c.sugarKg.toFixed(3)}</td>
+                  </tr>
+                `;
+              }).join('')}
+              <tr class="bg-slate-100 font-extrabold">
+                <td colspan="4" class="text-right">ಮಾಸಿಕ ಒಟ್ಟು / Monthly Total</td>
+                <td class="text-center">${sum.sumMilk}</td>
+                <td class="text-right font-mono">${sum.stock.milk.used.toFixed(3)} kg</td>
+                <td class="text-right font-mono">${sum.stock.sugar.used.toFixed(3)} kg</td>
+              </tr>
+            </tbody>
+          </table>
+          ${getOfficialSignatureFooterHTML()}
+        `;
+      } else if (currentReportKey === 'egg_banana') {
+        // 6. EGG / BANANA / CHIKKI REPORT (GOVT vs APF Breakdown & Reconciliation)
+        const suppEntries = sum.entries.filter(e => e.suppSource !== 'None' && Number(e.eggs) > 0);
+        const rate = appState.norms.eggRate;
+        container.innerHTML = `
+          ${getOfficialReportHeaderHTML('ಮೊಟ್ಟೆ / ಬಾಳೆಹಣ್ಣು / ಚಿಕ್ಕಿ ವಿತರಣಾ ವರದಿ (GOVT ಮತ್ತು APF)', 'Supplementary Nutrition Report (GOVT & Azim Premji Foundation)', ym)}
+          <div class="flex flex-wrap justify-between items-center text-xs mb-3 text-slate-700 bg-slate-50 px-3 py-2 rounded border border-slate-300">
+            <span>ಪ್ರತಿ ವಿದ್ಯಾರ್ಥಿಗೆ ದರ / Unit Rate: <strong>₹${rate.toFixed(2)}</strong></span>
+            <span>GOVT Days: <strong>${sum.govtSuppDays}</strong> | APF Days: <strong>${sum.apfSuppDays}</strong></span>
+          </div>
+
+          <table class="official-table text-[11px] mb-5">
+            <thead>
+              <tr>
+                <th>ಕ್ರ.ಸಂ<br/>Sl.</th>
+                <th>ದಿನಾಂಕ<br/>Date</th>
+                <th class="text-center">ಅನುದಾನ ಮೂಲ<br/>Source</th>
+                <th class="text-center">1–5<br/>Fed</th>
+                <th class="text-center">6–8<br/>Fed</th>
+                <th class="text-center">ಮೊಟ್ಟೆ<br/>Eggs</th>
+                <th class="text-center">ಬಾಳೆಹಣ್ಣು/ಚಿಕ್ಕಿ<br/>Banana</th>
+                <th class="text-center">ಒಟ್ಟು<br/>Total</th>
+                <th class="text-right">GOVT ಮೊತ್ತ<br/>GOVT Amt (₹)</th>
+                <th class="text-right">APF ಮೊತ್ತ<br/>APF Amt (₹)</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${suppEntries.length
+                ? suppEntries.map((e, i) => {
+                    const c = calcEntryMetrics(e);
+                    return `
+                    <tr>
+                      <td class="text-center">${i + 1}</td>
+                      <td class="whitespace-nowrap font-semibold">${e.date}</td>
+                      <td class="text-center font-extrabold">${c.suppSource}</td>
+                      <td class="text-center">${c.m15}</td>
+                      <td class="text-center">${c.m68}</td>
+                      <td class="text-center">${c.eggCount}</td>
+                      <td class="text-center">${c.bananaCount}</td>
+                      <td class="text-center font-bold">${c.totalSuppCount}</td>
+                      <td class="text-right font-mono">${c.govtSuppCost ? '₹' + c.govtSuppCost.toFixed(2) : '-'}</td>
+                      <td class="text-right font-mono">${c.apfSuppCost ? '₹' + c.apfSuppCost.toFixed(2) : '-'}</td>
+                    </tr>
+                  `;
+                  }).join('')
+                : '<tr><td colspan="10" class="text-center text-slate-500">ಈ ತಿಂಗಳಲ್ಲಿ ಮೊಟ್ಟೆ/ಬಾಳೆಹಣ್ಣು ವಿತರಣೆ ದಾಖಲಾಗಿಲ್ಲ</td></tr>'
+              }
+              <tr class="bg-slate-100 font-extrabold">
+                <td colspan="5" class="text-right">ಮಾಸಿಕ ಒಟ್ಟು / Monthly Total</td>
+                <td class="text-center">${sum.sumEggOnly}</td>
+                <td class="text-center">${sum.sumBananaOnly}</td>
+                <td class="text-center">${sum.sumEggs}</td>
+                <td class="text-right font-mono">₹${sum.normGovtSuppCost.toFixed(2)}</td>
+                <td class="text-right font-mono">₹${sum.normApfSuppCost.toFixed(2)}</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h4 class="text-xs font-extrabold uppercase mb-1.5">GOVT ಮತ್ತು APF ಅನುದಾನ ಹೊಂದಾಣಿಕೆ ವಿವರ / GOVT vs APF Grant Reconciliation</h4>
+          <table class="official-table text-xs">
+            <thead>
+              <tr>
+                <th>ಅನುದಾನದ ಮೂಲ / Funding Source</th>
+                <th class="text-center">ದಿನಗಳು<br/>Days</th>
+                <th class="text-center">ಮೊಟ್ಟೆ<br/>Eggs</th>
+                <th class="text-center">ಬಾಳೆಹಣ್ಣು<br/>Banana</th>
+                <th class="text-right">ಆರಂಭಿಕ ಶಿಲ್ಕು<br/>Opening (₹)</th>
+                <th class="text-right">ಬಂದ ಅನುದಾನ<br/>Received (₹)</th>
+                <th class="text-right">ಬಳಕೆ ವೆಚ್ಚ<br/>Utilized (₹)</th>
+                <th class="text-right">ಉಳಿಕೆ ಶಿಲ್ಕು<br/>Balance (₹)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="font-bold">GOVT (ಸರ್ಕಾರಿ ಅನುದಾನ - 2 Days/Wk)</td>
+                <td class="text-center">${sum.govtSuppDays}</td>
+                <td class="text-center">${sum.govtEggs}</td>
+                <td class="text-center">${sum.govtBananas}</td>
+                <td class="text-right font-mono">${sum.fin.openGovtEgg.toFixed(2)}</td>
+                <td class="text-right font-mono">${sum.fin.grantSupp.toFixed(2)}</td>
+                <td class="text-right font-mono font-bold">${sum.normGovtSuppCost.toFixed(2)}</td>
+                <td class="text-right font-mono font-extrabold">${(sum.fin.openGovtEgg + sum.fin.grantSupp - sum.normGovtSuppCost).toFixed(2)}</td>
+              </tr>
+              <tr>
+                <td class="font-bold">APF (ಅಜೀಂ ಪ್ರೇಮ್‌ಜಿ ಫೌಂಡೇಶನ್ - 4 Days/Wk)</td>
+                <td class="text-center">${sum.apfSuppDays}</td>
+                <td class="text-center">${sum.apfEggs}</td>
+                <td class="text-center">${sum.apfBananas}</td>
+                <td class="text-right font-mono">${sum.fin.openApfEgg.toFixed(2)}</td>
+                <td class="text-right font-mono">${sum.fin.grantApf.toFixed(2)}</td>
+                <td class="text-right font-mono font-bold">${sum.normApfSuppCost.toFixed(2)}</td>
+                <td class="text-right font-mono font-extrabold">${(sum.fin.openApfEgg + sum.fin.grantApf - sum.normApfSuppCost).toFixed(2)}</td>
+              </tr>
+              <tr class="bg-slate-100 font-extrabold">
+                <td>ಒಟ್ಟು / Combined Total (GOVT + APF)</td>
+                <td class="text-center">${sum.govtSuppDays + sum.apfSuppDays}</td>
+                <td class="text-center">${sum.sumEggOnly}</td>
+                <td class="text-center">${sum.sumBananaOnly}</td>
+                <td class="text-right font-mono">₹${(sum.fin.openGovtEgg + sum.fin.openApfEgg).toFixed(2)}</td>
+                <td class="text-right font-mono">₹${(sum.fin.grantSupp + sum.fin.grantApf).toFixed(2)}</td>
+                <td class="text-right font-mono">₹${sum.normSuppCost.toFixed(2)}</td>
+                <td class="text-right font-mono">₹${(sum.fin.openGovtEgg + sum.fin.openApfEgg + sum.fin.grantSupp + sum.fin.grantApf - sum.normSuppCost).toFixed(2)}</td>
+              </tr>
+            </tbody>
+          </table>
+          ${getOfficialSignatureFooterHTML()}
+        `;
+      } else if (currentReportKey === 'cook_honorarium') {
+        // 7. COOK-CUM-HELPER HONORARIUM REPORT
+        const totalHon = sum.cooks.reduce((acc, c) => acc + (Number(c.honorarium) || 0), 0);
+        container.innerHTML = `
+          ${getOfficialReportHeaderHTML('ಅಡುಗೆ ಸಿಬ್ಬಂದಿ ಹಾಜರಾತಿ ಮತ್ತು ಗೌರವಧನ ವರದಿ', 'Cook-cum-Helper Attendance & Honorarium Statement', ym)}
+          <table class="official-table text-xs">
+            <thead>
+              <tr>
+                <th>ಕ್ರ.ಸಂ / Sl.</th>
+                <th>ಅಡುಗೆ ಸಿಬ್ಬಂದಿಯ ಹೆಸರು<br/>Name of Cook-cum-Helper</th>
+                <th>ಹುದ್ದೆ<br/>Designation</th>
+                <th class="text-center">ಪ್ರವರ್ಗ<br/>Category</th>
+                <th>ಬ್ಯಾಂಕ್ ಖಾತೆ ವಿವರ<br/>Bank A/C & IFSC</th>
+                <th class="text-center">ಕೆಲಸ ಮಾಡಿದ ದಿನ<br/>Days Worked</th>
+                <th class="text-right">ಮಾಸಿಕ ಗೌರವಧನ<br/>Honorarium (₹)</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${sum.cooks.map((c, i) => `
+                <tr>
+                  <td class="text-center font-bold">${i + 1}</td>
+                  <td class="font-bold">${c.name}</td>
+                  <td>${c.role}</td>
+                  <td class="text-center">${c.cat}</td>
+                  <td class="font-mono">${c.account}</td>
+                  <td class="text-center font-bold">${c.days}</td>
+                  <td class="text-right font-mono font-bold">₹${Number(c.honorarium).toFixed(2)}</td>
+                </tr>
+              `).join('')}
+              <tr class="bg-slate-100 font-extrabold">
+                <td colspan="6" class="text-right">ಒಟ್ಟು ಗೌರವಧನ / Total Honorarium Payable</td>
+                <td class="text-right font-mono">₹${totalHon.toFixed(2)}</td>
+              </tr>
+            </tbody>
+          </table>
+          ${getOfficialSignatureFooterHTML()}
+        `;
+      }
+    }
+
+    // =========================================================================
+    // BACKUP, RESTORE, CLEAR & SAMPLE DATA CONTROLS
+    // =========================================================================
+    function exportBackupJSON() {
+      const dataStr = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(appState, null, 2));
+      const dl = document.createElement('a');
+      dl.setAttribute('href', dataStr);
+      dl.setAttribute('download', `GHPS_KARLAKOPPA_PMPOSHAN_${getActiveMonth()}.json`);
+      document.body.appendChild(dl);
+      dl.click();
+      dl.remove();
+      showToast('Backup JSON downloaded!');
+    }
+
+    function importBackupJSON(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (parsed && parsed.school && parsed.months) {
+            appState = parsed;
+            saveToStorage();
+            refreshAllUI();
+            showToast('Backup restored successfully!');
+          } else {
+            showToast('Invalid PM POSHAN backup file');
+          }
+        } catch (err) {
+          showToast('Error reading JSON file');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function confirmClearMonthData() {
+      const ym = getActiveMonth();
+      openConfirmModal('Clear Month Entries', `Delete all daily meal entries, receipts, and vouchers for ${ym}?`, () => {
+        delete appState.months[ym];
+        ensureMonthExists(ym);
+        saveToStorage();
+        refreshAllUI();
+        showToast(`Cleared data for ${ym}`);
+      });
+    }
+
+    function confirmLoadSampleData() {
+      const ym = getActiveMonth();
+      openConfirmModal('Reload Sample Data', `Load realistic sample entries for GHPS KARLAKOPPA for ${ym}?`, () => {
+        seedSampleMonthData(ym);
+        saveToStorage();
+        refreshAllUI();
+        showToast('Sample data loaded!');
+      });
+    }
+
+    // Custom Modal & Toast Helpers
+    function openConfirmModal(title, text, onConfirm) {
+      document.getElementById('confirm-title').textContent = title;
+      document.getElementById('confirm-text').textContent = text;
+      pendingConfirmCallback = onConfirm;
+      document.getElementById('confirm-modal').classList.remove('hidden');
+    }
+
+    function closeConfirmModal() {
+      document.getElementById('confirm-modal').classList.add('hidden');
+      pendingConfirmCallback = null;
+    }
+
+    document.getElementById('confirm-yes-btn').addEventListener('click', () => {
+      if (pendingConfirmCallback) pendingConfirmCallback();
+      closeConfirmModal();
+    });
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3000);
+    }
+  </script>
 </body>
 </html>
-
-
-
-
-
-
-
-<div style="max-width:850px;margin:30px auto;background:#fff;border:2px solid #0d4f8b;border-radius:16px;padding:18px;box-shadow:0 6px 18px rgba(0,0,0,.12);display:flex;align-items:center;gap:18px;flex-wrap:wrap">
-
-
+```
