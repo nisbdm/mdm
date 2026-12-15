@@ -38,6 +38,12 @@
     input[type="number"] {
       -moz-appearance: textfield;
     }
+    .lang-en-only .kn-sub {
+      display: none !important;
+    }
+    .lang-kn-only .en-sub {
+      display: none !important;
+    }
 
     @media print {
       @page {
@@ -367,8 +373,8 @@
       <h3 class="text-xs font-bold kn" id="printReportTitle">ಶಾಲಾ ಮಾಸಿಕ ( ಎಂ.ಐ.ಎಸ್ ) ವರದಿ</h3>
       <div class="flex justify-between items-center text-[10px] font-bold mt-1 px-2">
         <span class="kn">ಶಾಲೆಯ ಹೆಸರು: <span id="printSchoolName">ಜಿ.ಎಂ.ಕೆ ಪ್ರೌಢಶಾಲೆ ಬಾದಾಮಿ</span></span>
-        <span class="kn">ತಾ: <span id="printTaluk">ಬಾದಾಮಿ</span> &nbsp; ಜಿ: <span id="printDistrict">ಬಾಗಲಕೋಟೆ</span></span>
-        <span class="kn">ವರ್ಷ: <span id="printYear">2026</span> &nbsp; ತಿಂಗಳು: <span id="printMonth">November</span></span>
+        <span class="kn">ತಾ: <span id="printTaluk">ಬಾದಾಮಿ</span>   ಜಿ: <span id="printDistrict">ಬಾಗಲಕೋಟೆ</span></span>
+        <span class="kn">ವರ್ಷ: <span id="printYear">2026</span>   ತಿಂಗಳು: <span id="printMonth">November</span></span>
       </div>
     </div>
 
@@ -378,7 +384,7 @@
         <div>
           <h2 class="text-sm font-bold text-slate-800 uppercase tracking-wide flex items-center gap-2">
             <span class="w-2 h-2 rounded-full bg-indigo-600"></span>
-            <span data-kn="ಶಾಲಾ ವಿವರಗಳು ಮತ್ತು ತಿಂಗಳ ಆಯ್ಕೆ" data-en="School Profile & Reporting Period">ಶಾಲಾ ವಿವರಗಳು ಮತ್ತು ತಿಂಗಳ ಆಯ್ಕೆ / School Profile & Period</span>
+            <span>ಶಾಲಾ ವಿವರಗಳು ಮತ್ತು ತಿಂಗಳ ಆಯ್ಕೆ / School Profile & Period</span>
           </h2>
         </div>
         <div class="flex flex-wrap items-center gap-2">
@@ -527,1679 +533,433 @@
         <table class="mis-table w-full text-xs border-collapse">
           <thead>
             <tr class="bg-slate-800 text-white font-bold kn">
-              <th rowspan="3" class="border border-slate-600 px-2 py-2 sticky left-0 z-20 bg-slate-800 min-w-[92px] sticky-col">
-                <div class="bilingual-label" data-kn="ದಿನಾಂಕ" data-en="Date">ದಿನಾಂಕ<br><span class="text-[10px] font-normal text-slate-300">Date</span></div>
+              <th rowspan="3" class="border border-slate-600 px-2 py-2 sticky left-0 z-20 bg-slate-800 min-w-[96px] sticky-col">
+                ದಿನಾಂಕ<br><span class="text-[10px] font-normal text-slate-300 en-sub">Date</span>
               </th>
-              <th rowspan="3" class="border border-slate-600 px-2 py-2 min-w-[76px]">
-                <div class="bilingual-label" data-kn="ವಾರ" data-en="Day">ವಾರ<br><span class="text-[10px] font-normal text-slate-300">Day</span></div>
+              <th rowspan="3" class="border border-slate-600 px-2 py-2 min-w-[78px]">
+                ವಾರ<br><span class="text-[10px] font-normal text-slate-300 en-sub">Day</span>
               </th>
-              <th rowspan="3" class="border border-slate-600 px-1.5 py-2 min-w-[68px]">
-                <div class="bilingual-label" data-kn="ಧಾನ್ಯ" data-en="Grain">ಧಾನ್ಯ<br><span class="text-[10px] font-normal text-slate-300">Grain</span></div>
+              <th rowspan="3" class="border border-slate-600 px-1.5 py-2 min-w-[76px]">
+                ಧಾನ್ಯ<br><span class="text-[10px] font-normal text-slate-300 en-sub">Grain</span>
               </th>
-              <th rowspan="3" class="border border-slate-600 px-1.5 py-2 min-w-[68px]">
-                <div class="bilingual-label" data-kn="ಸರಬರಾಜು" data-en="Supply">APF /<br>GOVT</div>
+              <th rowspan="3" class="border border-slate-600 px-1.5 py-2 min-w-[72px]">
+                ಸರಬರಾಜು<br><span class="text-[10px] font-normal text-slate-300 en-sub">Source</span>
               </th>
-              <th colspan="7" class="border border-slate-600 px-2 py-1.5 bg-blue-900 text-blue-50">
-                ಊಟ ಮಾಡಿದ ಮಕ್ಕಳ ಸಂಖ್ಯೆ / Meals Served
+              <th colspan="7" class="border border-slate-600 px-2 py-1.5 bg-blue-900">
+                ಊಟ ಮಾಡಿದ ಮಕ್ಕಳು / Meals Served
               </th>
-              <th colspan="7" class="border border-slate-600 px-2 py-1.5 bg-amber-900 text-amber-50">
-                ಹಾಲು ಪಡೆದ ಮಕ್ಕಳ ಸಂಖ್ಯೆ / Milk Served (Ksheera Bhagya)
+              <th colspan="7" class="border border-slate-600 px-2 py-1.5 bg-amber-900">
+                ಕ್ಷೀರ ಭಾಗ್ಯ (ಹಾಲು) / Milk Served
               </th>
-              <th colspan="8" class="border border-slate-600 px-2 py-1.5 bg-emerald-900 text-emerald-50">
-                ಪೂರಕ ಪೌಷ್ಠಿಕ ಆಹಾರ (1-7 / 8-10) / Supplementary Nutrition
+              <th colspan="3" class="border border-slate-600 px-2 py-1.5 bg-emerald-900">
+                ಮೊಟ್ಟೆ / Egg
+              </th>
+              <th colspan="3" class="border border-slate-600 px-2 py-1.5 bg-yellow-800">
+                ಬಾಳೆಹಣ್ಣು / Banana
               </th>
             </tr>
+            <tr class="bg-slate-700 text-white text-[11px] kn">
+              <th colspan="3" class="border border-slate-500 px-1.5 py-1 bg-blue-800/80">1-5 / 8th</th>
+              <th colspan="3" class="border border-slate-500 px-1.5 py-1 bg-blue-800/80">6-7 / 9-10th</th>
+              <th rowspan="2" class="border border-slate-500 px-1.5 py-1 bg-blue-950">ಒಟ್ಟು<br><span class="text-[9px] en-sub">Total</span></th>
 
-            <tr class="bg-slate-700 text-white font-semibold kn">
-              <th colspan="3" class="border border-slate-600 px-1 py-1 bg-blue-800">1-5 / 8</th>
-              <th colspan="3" class="border border-slate-600 px-1 py-1 bg-blue-800">6-7 / 9-10</th>
-              <th rowspan="2" class="border border-slate-600 px-1.5 py-1 bg-blue-950 min-w-[46px]">ಒಟ್ಟು<br><span class="text-[9px]">Total</span></th>
+              <th colspan="3" class="border border-slate-500 px-1.5 py-1 bg-amber-800/80">1-5 / 8th</th>
+              <th colspan="3" class="border border-slate-500 px-1.5 py-1 bg-amber-800/80">6-7 / 9-10th</th>
+              <th rowspan="2" class="border border-slate-500 px-1.5 py-1 bg-amber-950">ಒಟ್ಟು<br><span class="text-[9px] en-sub">Total</span></th>
 
-              <th colspan="3" class="border border-slate-600 px-1 py-1 bg-amber-800">1-5 / 8</th>
-              <th colspan="3" class="border border-slate-600 px-1 py-1 bg-amber-800">6-7 / 9-10</th>
-              <th rowspan="2" class="border border-slate-600 px-1.5 py-1 bg-amber-950 min-w-[46px]">ಒಟ್ಟು<br><span class="text-[9px]">Total</span></th>
+              <th rowspan="2" class="border border-slate-500 px-1.5 py-1 bg-emerald-800">SC</th>
+              <th rowspan="2" class="border border-slate-500 px-1.5 py-1 bg-emerald-800">ST</th>
+              <th rowspan="2" class="border border-slate-500 px-1.5 py-1 bg-emerald-800">OBC</th>
 
-              <th colspan="4" class="border border-slate-600 px-1 py-1 bg-emerald-800">ಮೊಟ್ಟೆ / Egg</th>
-              <th colspan="4" class="border border-slate-600 px-1 py-1 bg-teal-800">ಬಾಳೆಹಣ್ಣು / Banana</th>
+              <th rowspan="2" class="border border-slate-500 px-1.5 py-1 bg-yellow-700">SC</th>
+              <th rowspan="2" class="border border-slate-500 px-1.5 py-1 bg-yellow-700">ST</th>
+              <th rowspan="2" class="border border-slate-500 px-1.5 py-1 bg-yellow-700">OBC</th>
             </tr>
+            <tr class="bg-slate-100 text-slate-800 text-[10px] font-bold">
+              <th class="border border-slate-400 px-1 py-1">SC</th>
+              <th class="border border-slate-400 px-1 py-1">ST</th>
+              <th class="border border-slate-400 px-1 py-1">OBC</th>
+              <th class="border border-slate-400 px-1 py-1">SC</th>
+              <th class="border border-slate-400 px-1 py-1">ST</th>
+              <th class="border border-slate-400 px-1 py-1">OBC</th>
 
-            <tr class="bg-slate-100 text-slate-800 font-bold text-[11px]">
-              <th class="border border-slate-300 px-1 py-1 bg-blue-50 min-w-[38px]">SC</th>
-              <th class="border border-slate-300 px-1 py-1 bg-blue-50 min-w-[38px]">ST</th>
-              <th class="border border-slate-300 px-1 py-1 bg-blue-50 min-w-[42px]">OBC</th>
-              <th class="border border-slate-300 px-1 py-1 bg-blue-100/70 min-w-[38px]">SC</th>
-              <th class="border border-slate-300 px-1 py-1 bg-blue-100/70 min-w-[38px]">ST</th>
-              <th class="border border-slate-300 px-1 py-1 bg-blue-100/70 min-w-[44px]">OBC</th>
-
-              <th class="border border-slate-300 px-1 py-1 bg-amber-50 min-w-[38px]">SC</th>
-              <th class="border border-slate-300 px-1 py-1 bg-amber-50 min-w-[38px]">ST</th>
-              <th class="border border-slate-300 px-1 py-1 bg-amber-50 min-w-[42px]">OBC</th>
-              <th class="border border-slate-300 px-1 py-1 bg-amber-100/70 min-w-[38px]">SC</th>
-              <th class="border border-slate-300 px-1 py-1 bg-amber-100/70 min-w-[38px]">ST</th>
-              <th class="border border-slate-300 px-1 py-1 bg-amber-100/70 min-w-[44px]">OBC</th>
-
-              <th class="border border-slate-300 px-1 py-1 bg-emerald-50 min-w-[38px]">SC</th>
-              <th class="border border-slate-300 px-1 py-1 bg-emerald-50 min-w-[38px]">ST</th>
-              <th class="border border-slate-300 px-1 py-1 bg-emerald-50 min-w-[44px]">OBC</th>
-              <th class="border border-slate-300 px-1 py-1 bg-emerald-200/70 min-w-[42px]">ಒಟ್ಟು</th>
-
-              <th class="border border-slate-300 px-1 py-1 bg-teal-50 min-w-[36px]">SC</th>
-              <th class="border border-slate-300 px-1 py-1 bg-teal-50 min-w-[36px]">ST</th>
-              <th class="border border-slate-300 px-1 py-1 bg-teal-50 min-w-[36px]">OBC</th>
-              <th class="border border-slate-300 px-1 py-1 bg-teal-200/70 min-w-[40px]">ಒಟ್ಟು</th>
+              <th class="border border-slate-400 px-1 py-1">SC</th>
+              <th class="border border-slate-400 px-1 py-1">ST</th>
+              <th class="border border-slate-400 px-1 py-1">OBC</th>
+              <th class="border border-slate-400 px-1 py-1">SC</th>
+              <th class="border border-slate-400 px-1 py-1">ST</th>
+              <th class="border border-slate-400 px-1 py-1">OBC</th>
             </tr>
           </thead>
-
-          <tbody id="misTableBody" class="divide-y divide-slate-200"></tbody>
-          <tfoot id="misTableFoot" class="bg-slate-900 text-white font-extrabold text-xs"></tfoot>
+          <tbody id="misTableBody"></tbody>
+          <tfoot id="misTableFoot" class="bg-slate-200 font-extrabold text-slate-900 border-t-2 border-slate-700"></tfoot>
         </table>
       </div>
     </section>
 
     <!-- ===================================================================== -->
-    <!-- REPORT 2: ATTENDANCE REPORT (ಹಾಜರಾತಿ ವರದಿ)                            -->
+    <!-- REPORT 2: ATTENDANCE SUMMARY REPORT                                   -->
     <!-- ===================================================================== -->
     <section id="report-attendance" class="report-panel hidden bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-6 space-y-5">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
         <div>
-          <h3 class="text-base font-extrabold text-slate-900 kn">ಮಾಸಿಕ ಮಧ್ಯಾಹ್ನದ ಬಿಸಿಯೂಟ ಹಾಜರಾತಿ ವರದಿ / Monthly Meal Attendance Report</h3>
-          <p class="text-xs text-slate-500">Stage-wise (1-5/8 & 6-7/9-10) and category-wise (SC, ST, OBC) daily and average meal attendance.</p>
+          <h3 class="text-base font-bold text-slate-900 kn">ಮಾಸಿಕ ಹಾಜರಾತಿ ಮತ್ತು ಊಟದ ವರದಿ / Monthly Meal Attendance Summary</h3>
+          <p class="text-xs text-slate-500">Category-wise and stage-wise student meal count across active school days.</p>
         </div>
-        <div id="att_summary_pills" class="flex flex-wrap gap-2 text-xs font-bold"></div>
       </div>
-
-      <!-- Stage & Category Summary Cards -->
-      <div id="att_breakdown_grid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
-
-      <div class="overflow-x-auto mis-scroll">
-        <table class="report-table w-full text-xs border-collapse">
-          <thead>
-            <tr class="bg-indigo-900 text-white kn">
-              <th class="border border-slate-300 px-2 py-2">ದಿನಾಂಕ / Date</th>
-              <th class="border border-slate-300 px-2 py-2">ವಾರ / Day</th>
-              <th class="border border-slate-300 px-2 py-2">ಧಾನ್ಯ / Grain</th>
-              <th class="border border-slate-300 px-2 py-2">ಸರಬರಾಜು / Supply</th>
-              <th class="border border-slate-300 px-2 py-2">1-5/8 SC</th>
-              <th class="border border-slate-300 px-2 py-2">1-5/8 ST</th>
-              <th class="border border-slate-300 px-2 py-2">1-5/8 OBC</th>
-              <th class="border border-slate-300 px-2 py-2 bg-indigo-950">1-5/8 ಒಟ್ಟು</th>
-              <th class="border border-slate-300 px-2 py-2">6-7/9-10 SC</th>
-              <th class="border border-slate-300 px-2 py-2">6-7/9-10 ST</th>
-              <th class="border border-slate-300 px-2 py-2">6-7/9-10 OBC</th>
-              <th class="border border-slate-300 px-2 py-2 bg-indigo-950">6-7/9-10 ಒಟ್ಟು</th>
-              <th class="border border-slate-300 px-2 py-2 bg-blue-800">ಒಟ್ಟು SC</th>
-              <th class="border border-slate-300 px-2 py-2 bg-blue-800">ಒಟ್ಟು ST</th>
-              <th class="border border-slate-300 px-2 py-2 bg-blue-800">ಒಟ್ಟು OBC</th>
-              <th class="border border-slate-300 px-2 py-2 bg-amber-500 text-slate-950">ಒಟ್ಟು ಹಾಜರಾತಿ</th>
-            </tr>
-          </thead>
-          <tbody id="attendanceTableBody" class="divide-y divide-slate-200"></tbody>
-          <tfoot id="attendanceTableFoot" class="bg-slate-900 text-white font-extrabold"></tfoot>
-        </table>
-      </div>
+      <div id="attendanceContent" class="overflow-x-auto"></div>
     </section>
 
     <!-- ===================================================================== -->
-    <!-- REPORT 3: EGG / BANANA REPORT (ಮೊಟ್ಟೆ / ಬಾಳೆಹಣ್ಣು ವರದಿ)              -->
+    <!-- REPORT 3: EGG & BANANA SUPPLEMENTARY REPORT                           -->
     <!-- ===================================================================== -->
     <section id="report-egg_banana" class="report-panel hidden bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-6 space-y-5">
-      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
         <div>
-          <h3 class="text-base font-extrabold text-slate-900 kn">ಪೂರಕ ಪೌಷ್ಠಿಕ ಆಹಾರ ವರದಿ — ಮೊಟ್ಟೆ ಮತ್ತು ಬಾಳೆಹಣ್ಣು / Egg & Banana Report</h3>
-          <p class="text-xs text-slate-500">Category-wise (SC, ST, OBC) and funding-wise (APF vs. GOVT) supplementary nutrition with cost estimation.</p>
-        </div>
-        <div class="flex flex-wrap items-center gap-3 bg-emerald-50/80 px-3.5 py-2 rounded-xl border border-emerald-200 text-xs">
-          <div>
-            <label class="font-bold text-emerald-950 mr-1">Egg Rate (₹):</label>
-            <input type="number" step="0.5" id="rate_egg" value="6" oninput="renderEggBananaReport()" class="w-16 px-2 py-1 bg-white border border-emerald-300 rounded-lg text-center font-bold">
-          </div>
-          <div>
-            <label class="font-bold text-emerald-950 mr-1">Banana Rate (₹):</label>
-            <input type="number" step="0.5" id="rate_banana" value="5" oninput="renderEggBananaReport()" class="w-16 px-2 py-1 bg-white border border-emerald-300 rounded-lg text-center font-bold">
-          </div>
+          <h3 class="text-base font-bold text-slate-900 kn">ಮೊಟ್ಟೆ ಮತ್ತು ಬಾಳೆಹಣ್ಣು ಪೂರಕ ಪೌಷ್ಠಿಕ ವರದಿ / Egg & Banana Report</h3>
+          <p class="text-xs text-slate-500">Daily and monthly category totals (SC, ST, OBC) for eggs and bananas served.</p>
         </div>
       </div>
-
-      <div id="eggBananaSummaryCards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
-
-      <div class="overflow-x-auto mis-scroll">
-        <table class="report-table w-full text-xs border-collapse">
-          <thead>
-            <tr class="bg-emerald-900 text-white kn">
-              <th rowspan="2" class="border border-slate-300 px-2 py-2">ದಿನಾಂಕ / Date</th>
-              <th rowspan="2" class="border border-slate-300 px-2 py-2">ವಾರ / Day</th>
-              <th rowspan="2" class="border border-slate-300 px-2 py-2">ಸರಬರಾಜು / Supply</th>
-              <th colspan="4" class="border border-slate-300 px-2 py-1.5 bg-emerald-800">ಮೊಟ್ಟೆ / Egg</th>
-              <th colspan="4" class="border border-slate-300 px-2 py-1.5 bg-teal-800">ಬಾಳೆಹಣ್ಣು / Banana</th>
-              <th rowspan="2" class="border border-slate-300 px-2 py-2 bg-slate-800">ಒಟ್ಟು ಪೂರಕ ಆಹಾರ</th>
-              <th rowspan="2" class="border border-slate-300 px-2 py-2 bg-amber-900">ಅಂದಾಜು ಮೊತ್ತ (₹)</th>
-            </tr>
-            <tr class="bg-emerald-50 text-emerald-950 font-bold">
-              <th class="border border-slate-300 px-2 py-1">SC</th>
-              <th class="border border-slate-300 px-2 py-1">ST</th>
-              <th class="border border-slate-300 px-2 py-1">OBC</th>
-              <th class="border border-slate-300 px-2 py-1 bg-emerald-200">Egg ಒಟ್ಟು</th>
-              <th class="border border-slate-300 px-2 py-1">SC</th>
-              <th class="border border-slate-300 px-2 py-1">ST</th>
-              <th class="border border-slate-300 px-2 py-1">OBC</th>
-              <th class="border border-slate-300 px-2 py-1 bg-teal-200">Banana ಒಟ್ಟು</th>
-            </tr>
-          </thead>
-          <tbody id="eggBananaTableBody" class="divide-y divide-slate-200"></tbody>
-          <tfoot id="eggBananaTableFoot" class="bg-slate-900 text-white font-extrabold"></tfoot>
-        </table>
-      </div>
+      <div id="eggBananaContent" class="overflow-x-auto"></div>
     </section>
 
     <!-- ===================================================================== -->
-    <!-- REPORT 4: MILK REPORT (ಕ್ಷೀರ ಭಾಗ್ಯ / ಹಾಲು ವರದಿ)                      -->
+    <!-- REPORT 4: MILK (KSHEERA BHAGYA) REPORT                                -->
     <!-- ===================================================================== -->
     <section id="report-milk" class="report-panel hidden bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-6 space-y-5">
-      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
         <div>
-          <h3 class="text-base font-extrabold text-slate-900 kn">ಕ್ಷೀರ ಭಾಗ್ಯ ಹಾಲು ಫಲಾನುಭವಿಗಳ ವರದಿ / Milk Beneficiaries & Powder Report</h3>
-          <p class="text-xs text-slate-500">Tracks daily & monthly milk recipients by class group (1-5/8 & 6-7/9-10) and category with milk powder (g) calculation.</p>
-        </div>
-        <div class="flex flex-wrap items-center gap-3 bg-amber-50 px-3.5 py-2 rounded-xl border border-amber-200 text-xs">
-          <label class="font-bold text-amber-950 kn">ಹಾಲಿನ ಪುಡಿ ಪ್ರಮಾಣ / Powder Norm (g/child):</label>
-          <input type="number" step="0.5" id="milk_report_norm" value="18" oninput="renderMilkReport()" class="w-20 px-2 py-1 bg-white border border-amber-300 rounded-lg text-center font-bold">
+          <h3 class="text-base font-bold text-slate-900 kn">ಕ್ಷೀರ ಭಾಗ್ಯ (ಹಾಲು) ಮಾಸಿಕ ವರದಿ / Ksheera Bhagya Milk Report</h3>
+          <p class="text-xs text-slate-500">Beneficiary counts and estimated Whole Milk Powder requirement (18 g per serving).</p>
         </div>
       </div>
-
-      <div id="milkSummaryCards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
-
-      <div class="overflow-x-auto mis-scroll">
-        <table class="report-table w-full text-xs border-collapse">
-          <thead>
-            <tr class="bg-amber-900 text-white kn">
-              <th rowspan="2" class="border border-slate-300 px-2 py-2">ದಿನಾಂಕ / Date</th>
-              <th rowspan="2" class="border border-slate-300 px-2 py-2">ವಾರ / Day</th>
-              <th colspan="3" class="border border-slate-300 px-2 py-1 bg-amber-800">1-5 / 8 ಹಾಲು</th>
-              <th colspan="3" class="border border-slate-300 px-2 py-1 bg-amber-800">6-7 / 9-10 ಹಾಲು</th>
-              <th rowspan="2" class="border border-slate-300 px-2 py-2 bg-amber-950">ಒಟ್ಟು ಮಕ್ಕಳು</th>
-              <th rowspan="2" class="border border-slate-300 px-2 py-2 bg-orange-900">ಹಾಲಿನ ಪುಡಿ (kg)</th>
-            </tr>
-            <tr class="bg-amber-50 text-amber-950 font-bold">
-              <th class="border border-slate-300 px-2 py-1">SC</th>
-              <th class="border border-slate-300 px-2 py-1">ST</th>
-              <th class="border border-slate-300 px-2 py-1">OBC</th>
-              <th class="border border-slate-300 px-2 py-1">SC</th>
-              <th class="border border-slate-300 px-2 py-1">ST</th>
-              <th class="border border-slate-300 px-2 py-1">OBC</th>
-            </tr>
-          </thead>
-          <tbody id="milkTableBody" class="divide-y divide-slate-200"></tbody>
-          <tfoot id="milkTableFoot" class="bg-slate-900 text-white font-extrabold"></tfoot>
-        </table>
-      </div>
+      <div id="milkContent" class="overflow-x-auto"></div>
     </section>
 
     <!-- ===================================================================== -->
-    <!-- REPORT 5: RAGI & GRAIN REPORT (ರಾಗಿ / ಧಾನ್ಯ ವರದಿ)                    -->
+    <!-- REPORT 5: RAGI / GRAIN UTILIZATION REPORT                             -->
     <!-- ===================================================================== -->
     <section id="report-ragi" class="report-panel hidden bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-6 space-y-5">
-      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
         <div>
-          <h3 class="text-base font-extrabold text-slate-900 kn">ರಾಗಿ / ಗೋಧಿ / ಅಕ್ಕಿ ಧಾನ್ಯ ವರದಿ / Ragi, Wheat & Rice Grain Report</h3>
-          <p class="text-xs text-slate-500">Grain-wise serving days, beneficiary counts, and gram norm calculation (including Ragi Malt / Ragi grain tracking).</p>
-        </div>
-        <div class="flex flex-wrap items-center gap-3 bg-orange-50 px-3.5 py-2 rounded-xl border border-orange-200 text-xs">
-          <div>
-            <label class="font-bold text-orange-950">Grain 1-5/8 (g):</label>
-            <input type="number" id="ragi_norm_p" value="100" oninput="renderRagiReport()" class="w-16 px-2 py-1 bg-white border border-orange-300 rounded-lg text-center font-bold">
-          </div>
-          <div>
-            <label class="font-bold text-orange-950">Grain 6-7/9-10 (g):</label>
-            <input type="number" id="ragi_norm_h" value="150" oninput="renderRagiReport()" class="w-16 px-2 py-1 bg-white border border-orange-300 rounded-lg text-center font-bold">
-          </div>
-          <div>
-            <label class="font-bold text-orange-950">Ragi Malt (g/child):</label>
-            <input type="number" id="ragi_malt_norm" value="15" oninput="renderRagiReport()" class="w-16 px-2 py-1 bg-white border border-orange-300 rounded-lg text-center font-bold">
-          </div>
+          <h3 class="text-base font-bold text-slate-900 kn">ರಾಗಿ / ಅಕ್ಕಿ / ಗೋಧಿ ಧಾನ್ಯ ಬಳಕೆ ವರದಿ / Grain Utilization Report</h3>
+          <p class="text-xs text-slate-500">Breakdown by grain type (Rice, Wheat, Ragi) and supply source (GOVT / APF).</p>
         </div>
       </div>
-
-      <div id="ragiSummaryCards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
-
-      <div class="overflow-x-auto mis-scroll">
-        <table class="report-table w-full text-xs border-collapse">
-          <thead>
-            <tr class="bg-orange-900 text-white kn">
-              <th class="border border-slate-300 px-2 py-2">ದಿನಾಂಕ / Date</th>
-              <th class="border border-slate-300 px-2 py-2">ವಾರ / Day</th>
-              <th class="border border-slate-300 px-2 py-2">ಧಾನ್ಯ / Grain Type</th>
-              <th class="border border-slate-300 px-2 py-2">ಸರಬರಾಜು / Supply</th>
-              <th class="border border-slate-300 px-2 py-2">1-5/8 ಮಕ್ಕಳು</th>
-              <th class="border border-slate-300 px-2 py-2">6-7/9-10 ಮಕ್ಕಳು</th>
-              <th class="border border-slate-300 px-2 py-2">ಒಟ್ಟು ಮಕ್ಕಳು</th>
-              <th class="border border-slate-300 px-2 py-2 bg-orange-950">ಧಾನ್ಯ ಬಳಕೆ (kg)</th>
-              <th class="border border-slate-300 px-2 py-2 bg-amber-950">ರಾಗಿ ಮಾಲ್ಟ್ ಅಂದಾಜು (kg)</th>
-            </tr>
-          </thead>
-          <tbody id="ragiTableBody" class="divide-y divide-slate-200"></tbody>
-          <tfoot id="ragiTableFoot" class="bg-slate-900 text-white font-extrabold"></tfoot>
-        </table>
-      </div>
+      <div id="ragiContent" class="overflow-x-auto"></div>
     </section>
 
     <!-- ===================================================================== -->
-    <!-- REPORT 6: FOOD ITEMS & STOCK REPORT (ಆಹಾರ ಸಾಮಗ್ರಿ ವರದಿ)              -->
+    <!-- REPORT 6: FOOD ITEMS & QUANTITIES REPORT                              -->
     <!-- ===================================================================== -->
     <section id="report-food_items" class="report-panel hidden bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-6 space-y-5">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
         <div>
-          <h3 class="text-base font-extrabold text-slate-900 kn">ಆಹಾರ ಧಾನ್ಯ ಮತ್ತು ಸಾಮಗ್ರಿ ದಾಸ್ತಾನು ವರದಿ / Food Items & Stock Ledger</h3>
-          <p class="text-xs text-slate-500">Complete monthly stock & consumption report for Rice, Wheat, Ragi, Tur Dal, Cooking Oil, Salt, Milk Powder, Egg, and Banana.</p>
-        </div>
-        <button onclick="resetRationNorms()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 transition no-print">
-          ↺ Reset Default Gram Norms
-        </button>
-      </div>
-
-      <!-- Editable Per-Child Gram Norms -->
-      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-3 bg-indigo-50/60 p-4 rounded-xl border border-indigo-100 no-print">
-        <div>
-          <label class="block text-[11px] font-bold text-indigo-950 mb-1">1-5/8 Grain (g)</label>
-          <input type="number" id="norm_grain_p" value="100" oninput="renderFoodItemsReport()" class="w-full px-2.5 py-1.5 bg-white border border-indigo-200 rounded-lg text-sm font-bold text-indigo-900">
-        </div>
-        <div>
-          <label class="block text-[11px] font-bold text-indigo-950 mb-1">6-7/9-10 Grain (g)</label>
-          <input type="number" id="norm_grain_h" value="150" oninput="renderFoodItemsReport()" class="w-full px-2.5 py-1.5 bg-white border border-indigo-200 rounded-lg text-sm font-bold text-indigo-900">
-        </div>
-        <div>
-          <label class="block text-[11px] font-bold text-indigo-950 mb-1">Tur Dal 1-5/8 (g)</label>
-          <input type="number" id="norm_dal_p" value="20" oninput="renderFoodItemsReport()" class="w-full px-2.5 py-1.5 bg-white border border-indigo-200 rounded-lg text-sm font-bold text-indigo-900">
-        </div>
-        <div>
-          <label class="block text-[11px] font-bold text-indigo-950 mb-1">Tur Dal 6-7/9-10 (g)</label>
-          <input type="number" id="norm_dal_h" value="30" oninput="renderFoodItemsReport()" class="w-full px-2.5 py-1.5 bg-white border border-indigo-200 rounded-lg text-sm font-bold text-indigo-900">
-        </div>
-        <div>
-          <label class="block text-[11px] font-bold text-indigo-950 mb-1">Cooking Oil (g)</label>
-          <input type="number" id="norm_oil" value="6.5" step="0.5" oninput="renderFoodItemsReport()" class="w-full px-2.5 py-1.5 bg-white border border-indigo-200 rounded-lg text-sm font-bold text-indigo-900">
-        </div>
-        <div>
-          <label class="block text-[11px] font-bold text-indigo-950 mb-1">Salt & Cond. (g)</label>
-          <input type="number" id="norm_salt" value="5" step="0.5" oninput="renderFoodItemsReport()" class="w-full px-2.5 py-1.5 bg-white border border-indigo-200 rounded-lg text-sm font-bold text-indigo-900">
-        </div>
-        <div>
-          <label class="block text-[11px] font-bold text-indigo-950 mb-1">Milk Powder (g)</label>
-          <input type="number" id="norm_milk" value="18" oninput="renderFoodItemsReport()" class="w-full px-2.5 py-1.5 bg-white border border-indigo-200 rounded-lg text-sm font-bold text-indigo-900">
+          <h3 class="text-base font-bold text-slate-900 kn">ಆಹಾರ ಸಾಮಗ್ರಿ ಪ್ರಮಾಣ ವರದಿ / Food Items Quantity Statement</h3>
+          <p class="text-xs text-slate-500">Estimated monthly quantities based on standard PM POSHAN daily per-child scales (1-5/8: 100g grain, 20g dal, 50g veg, 5g oil; 6-7/9-10: 150g grain, 30g dal, 75g veg, 7.5g oil).</p>
         </div>
       </div>
-
-      <div class="overflow-x-auto mis-scroll">
-        <table class="report-table w-full text-sm border-collapse">
-          <thead>
-            <tr class="bg-slate-800 text-white text-xs kn">
-              <th class="border border-slate-700 px-3 py-2.5 text-left">ಆಹಾರ ಸಾಮಗ್ರಿ / Food Item</th>
-              <th class="border border-slate-700 px-3 py-2.5 text-center">Unit</th>
-              <th class="border border-slate-700 px-3 py-2.5 text-right">ಆರಂಭಿಕ ಶಿಲ್ಕು / Opening</th>
-              <th class="border border-slate-700 px-3 py-2.5 text-right">ಸ್ವೀಕೃತ / Received</th>
-              <th class="border border-slate-700 px-3 py-2.5 text-right">ಒಟ್ಟು ದಾಸ್ತಾನು / Available</th>
-              <th class="border border-slate-700 px-3 py-2.5 text-right">ಬಳಕೆ / Consumed</th>
-              <th class="border border-slate-700 px-3 py-2.5 text-right">ಅಂತಿಮ ಶಿಲ್ಕು / Closing</th>
-            </tr>
-          </thead>
-          <tbody id="foodItemsTableBody" class="divide-y divide-slate-200"></tbody>
-        </table>
-      </div>
+      <div id="foodItemsContent" class="overflow-x-auto"></div>
     </section>
 
-    <!-- Official Signatures Footer (Shown on all reports) -->
-    <div class="p-4 sm:p-6 bg-white rounded-2xl border border-slate-200 shadow-xs flex flex-col sm:flex-row justify-between items-start sm:items-end gap-6 text-xs">
-      <div class="space-y-1 text-slate-600">
-        <p class="font-bold text-slate-800 kn">ಸೂಚನೆ / Note:</p>
-        <p class="kn">• 1-5 / 8ನೇ ತರಗತಿ ಹಾಗೂ 6-7 / 9-10ನೇ ತರಗತಿ ಮಕ್ಕಳ ಹಾಜರಾತಿಯನ್ನು ಪ್ರತಿದಿನ ನಿಖರವಾಗಿ ದಾಖಲಿಸುವುದು.</p>
-        <p>• APF: Akshaya Patra Foundation | GOVT: School Kitchen / Government Supply.</p>
-      </div>
-      <div class="flex gap-10 sm:gap-16 pt-4 sm:pt-0 w-full sm:w-auto justify-between sm:justify-end">
-        <div class="text-center">
-          <div class="h-8 border-b border-dashed border-slate-400 w-36 mb-1"></div>
-          <p class="font-bold text-slate-700 kn">ಅಕ್ಷರ ದಾಸೋಹ ನೋಡಲ್ ಶಿಕ್ಷಕರ ಸಹಿ</p>
-          <p class="text-[10px] text-slate-500">MDM Nodal Teacher Signature</p>
+    <!-- Official Signatory Block (Visible in Print) -->
+    <div class="hidden print-only pt-6 mt-4 border-t border-black text-[10px] font-bold">
+      <div class="grid grid-cols-3 gap-4 text-center">
+        <div class="pt-6">
+          <p class="kn">ಅಕ್ಷರ ದಾಸೋಹ ಸಹಾಯಕರು / ಸಿಬ್ಬಂದಿ ಸಹಿ</p>
+          <p class="text-[9px] font-normal">MDM Assistant / Cook-cum-Helper</p>
         </div>
-        <div class="text-center">
-          <div class="h-8 border-b border-dashed border-slate-400 w-36 mb-1"></div>
-          <p class="font-bold text-slate-700 kn">ಮುಖ್ಯೋಪಾಧ್ಯಾಯರ ಸಹಿ ಮತ್ತು ಮೊಹರು</p>
-          <p class="text-[10px] text-slate-500">Headmaster Signature & Seal</p>
+        <div class="pt-6">
+          <p class="kn">ಮುಖ್ಯೋಪಾಧ್ಯಾಯರ ಸಹಿ ಮತ್ತು ಮೊಹರು</p>
+          <p class="text-[9px] font-normal">Headmaster Signature & Seal</p>
+        </div>
+        <div class="pt-6">
+          <p class="kn">ಅಕ್ಷರ ದಾಸೋಹ ಸಹಾಯಕ ನಿರ್ದೇಶಕರ ಸಹಿ</p>
+          <p class="text-[9px] font-normal">AD / Nodal Officer, Taluk Panchayat</p>
         </div>
       </div>
     </div>
 
   </main>
 
+  <footer class="bg-white border-t border-slate-200 py-3.5 px-4 text-center text-xs text-slate-500 no-print">
+    ಅಕ್ಷರ ದಾಸೋಹ (PM POSHAN Karnataka) • Offline Browser Storage (`localStorage`) • A4 Landscape Print & CSV Export Ready
+  </footer>
+
   <script>
-    const DAYS_OF_WEEK = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-    const DAYS_KANNADA = ['ಭಾನುವಾರ', 'ಸೋಮವಾರ', 'ಮಂಗಳವಾರ', 'ಬುಧವಾರ', 'ಗುರುವಾರ', 'ಶುಕ್ರವಾರ', 'ಶನಿವಾರ'];
+    const STORAGE_KEY = 'pm_poshan_ka_mis_v1';
     const MONTH_NAMES = [
       'January', 'February', 'March', 'April', 'May', 'June',
       'July', 'August', 'September', 'October', 'November', 'December'
     ];
-    const REPORT_TITLES = {
-      mis: 'ಶಾಲಾ ಮಾಸಿಕ ( ಎಂ.ಐ.ಎಸ್ ) ವರದಿ / Monthly MIS Report',
-      attendance: 'ಮಾಸಿಕ ಮಧ್ಯಾಹ್ನದ ಬಿಸಿಯೂಟ ಹಾಜರಾತಿ ವರದಿ / Meal Attendance Report',
-      egg_banana: 'ಪೂರಕ ಪೌಷ್ಠಿಕ ಆಹಾರ ವರದಿ — ಮೊಟ್ಟೆ ಮತ್ತು ಬಾಳೆಹಣ್ಣು / Egg & Banana Report',
-      milk: 'ಕ್ಷೀರ ಭಾಗ್ಯ ಹಾಲು ಫಲಾನುಭವಿಗಳ ವರದಿ / Milk Beneficiaries Report',
-      ragi: 'ರಾಗಿ / ಗೋಧಿ / ಅಕ್ಕಿ ಧಾನ್ಯ ವರದಿ / Ragi & Grain Report',
-      food_items: 'ಆಹಾರ ಧಾನ್ಯ ಮತ್ತು ಸಾಮಗ್ರಿ ದಾಸ್ತಾನು ವರದಿ / Food Items & Stock Report'
-    };
-
-    // Exact November 2026 data extracted from GMK BADAMI-Attendence Report-November-2026.pdf
-    const GMK_NOV_2026_SAMPLE = [
-      [1,  'Rice',  '',     2,  3,  7,  5,  4, 29,   0,  0,  0,   0,  0,   0,   7,  7, 36,  0, 0, 0],
-      [2,  'Rice',  'GOVT', 6,  5, 18, 28, 27, 92,   0,  0,  0,   0,  0,   0,  34, 32,110,  0, 0, 0],
-      [3,  'Rice',  'APF', 12,  8, 33, 58, 42,104,   0,  0,  0,   0,  0,   0,  70, 50,137,  0, 0, 0],
-      [4,  'Rice',  'APF', 11,  9, 37, 57, 44,109,   0,  0,  0,   0,  0,   0,  68, 53,146,  0, 0, 0],
-      [5,  'Rice',  'APF', 11, 10, 38, 61, 39,121,   0,  0,  0,   0,  0,   0,  72, 49,159,  0, 0, 0],
-      [6,  'Rice',  'APF', 11, 12, 31, 62, 40, 94,   0,  0,  0,   0,  0,   0,  73, 52,125,  0, 0, 0],
-      [7,  'Wheat', 'APF', 13, 10, 36, 71, 43, 89,   0,  0,  0,   0,  0,   0,  84, 53,125,  0, 0, 0],
-      [8,  '',      '',     0,  0,  0,  0,  0,  0,   0,  0,  0,   0,  0,   0,   0,  0,  0,  0, 0, 0],
-      [9,  'Rice',  'APF',  0,  0,  0,  0,  0,  0,   0,  0,  0,   0,  0,   0,   0,  0,  0,  0, 0, 0],
-      [10, 'Rice',  'APF',  0,  0,  0,  0,  0,  0,   0,  0,  0,   0,  0,   0,   0,  0,  0,  0, 0, 0],
-      [11, 'Rice',  'APF',  2,  1, 11, 17, 15, 76,   0,  0,  0,   0,  0,   0,  19, 16, 87,  0, 0, 0],
-      [12, 'Rice',  'APF',  9,  7, 40, 64, 40, 84,   0,  0,  0,   0,  0,   0,  73, 47,124,  0, 0, 0],
-      [13, 'Rice',  'APF', 16, 10, 26, 65, 43,106,   0,  0,  0,   0,  0,   0,  81, 53,132,  0, 0, 0],
-      [14, 'Wheat', 'APF',  7,  6, 27, 54, 35, 52,   0,  0,  0,   0,  0,   0,  61, 41, 79,  0, 0, 0],
-      [15, '',      '',     0,  0,  0,  0,  0,  0,   0,  0,  0,   0,  0,   0,   0,  0,  0,  0, 0, 0],
-      [16, 'Rice',  'GOVT',11,  9, 37, 55, 40, 94,   0,  0,  0,   0,  0,   0,  66, 49,131,  0, 0, 0],
-      [17, 'Rice',  'GOVT',13, 11, 38, 76, 44,111,   0,  0,  0,   0,  0,   0,  89, 55,149,  0, 0, 0],
-      [18, 'Rice',  'APF', 13, 11, 36, 78, 45,117,  13, 11, 36,  78, 45, 117,  91, 56,153,  0, 0, 0],
-      [19, 'Rice',  'APF', 12, 13, 46, 77, 44,129,  12, 13, 46,  77, 44, 129,  89, 57,175,  0, 0, 0],
-      [20, 'Rice',  'APF', 11, 12, 39, 72, 42,118,  11, 12, 39,  72, 42, 118,  83, 54,157,  0, 0, 0],
-      [21, 'Wheat', 'APF',  8,  7, 45, 43, 23, 72,   0,  0,  0,   0,  0,   0,  51, 30,117,  0, 0, 0],
-      [22, '',      'APF',  0,  0,  0,  0,  0,  0,   0,  0,  0,   0,  0,   0,   0,  0,  0,  0, 0, 0],
-      [23, 'Rice',  'GOVT', 9,  7, 44, 61, 39,120,   9,  7, 44,  61, 39, 120,  70, 46,164,  0, 0, 0],
-      [24, 'Rice',  'APF', 13, 10, 35, 68, 40,127,  13, 10, 35,  68, 40, 127,  81, 50,162,  0, 0, 0],
-      [25, 'Rice',  'APF', 13, 11, 37, 74, 43,114,  13, 11, 37,  74, 43, 114,  87, 54,151,  0, 0, 0],
-      [26, 'Rice',  'APF',  0,  0,  0,  0,  0,  0,   0,  0,  0,   0,  0,   0,   0,  0,  0,  0, 0, 0],
-      [27, 'Rice',  'APF',  0,  0,  0,  0,  0,  0,   0,  0,  0,   0,  0,   0,   0,  0,  0,  0, 0, 0],
-      [28, 'Wheat', 'APF',  0,  0,  0,  0,  0,  0,   0,  0,  0,   0,  0,   0,   0,  0,  0,  0, 0, 0],
-      [29, '',      '',     0,  0,  0,  0,  0,  0,   0,  0,  0,   0,  0,   0,   0,  0,  0,  0, 0, 0],
-      [30, 'Rice',  'GOVT',12, 10, 32, 71, 43, 96,  12, 10, 32,  71, 43,  96,  83, 53,128,  0, 0, 0]
+    const MONTH_KN = [
+      'ಜನವರಿ', 'ಫೆಬ್ರವರಿ', 'ಮಾರ್ಚ್', 'ಏಪ್ರಿಲ್', 'ಮೇ', 'ಜೂನ್',
+      'ಜುಲೈ', 'ಆಗಸ್ಟ್', 'ಸೆಪ್ಟೆಂಬರ್', 'ಅಕ್ಟೋಬರ್', 'ನವೆಂಬರ್', 'ಡಿಸೆಂಬರ್'
     ];
+    const DAY_EN = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    const DAY_KN = ['ಭಾನುವಾರ', 'ಸೋಮವಾರ', 'ಮಂಗಳವಾರ', 'ಬುಧವಾರ', 'ಗುರುವಾರ', 'ಶುಕ್ರವಾರ', 'ಶನಿವಾರ'];
 
-    let appState = {
+    let state = {
+      langMode: 'dual', // 'dual' | 'kn' | 'en'
+      activeReport: 'mis',
       profile: {
         schoolName: 'ಜಿ.ಎಂ.ಕೆ ಪ್ರೌಢಶಾಲೆ ಬಾದಾಮಿ (G.M.K High School Badami)',
         talukName: 'ಬಾದಾಮಿ (Badami)',
         districtName: 'ಬಾಗಲಕೋಟೆ (Bagalkote)',
-        month: 10,
+        month: 10, // November
         year: 2026
       },
-      activeReport: 'mis',
-      langMode: 'dual',
-      activeModalRowIndex: null,
-      rows: [],
-      stock: {
-        rice: { opening: 120, received: 500 },
-        wheat: { opening: 40, received: 150 },
-        ragi: { opening: 30, received: 100 },
-        dal: { opening: 25, received: 120 },
-        oil: { opening: 10, received: 35 },
-        salt: { opening: 12, received: 25 },
-        milkPowder: { opening: 15, received: 60 },
-        eggs: { opening: 0, received: 5000 },
-        bananas: { opening: 0, received: 500 }
-      }
+      recordsByPeriod: {} // key: "YYYY-M" -> { [day]: dayObj }
     };
 
-    const STORAGE_KEY = 'akshara_dasoha_mis_v2';
-    let toastTimeout = null;
+    let activeModalDay = null;
+    let confirmCallback = null;
 
-    function initApp() {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        try {
-          const parsed = JSON.parse(saved);
-          if (parsed && Array.isArray(parsed.rows) && parsed.rows.length > 0) {
-            appState = {
-              ...appState,
-              ...parsed,
-              stock: { ...appState.stock, ...(parsed.stock || {}) }
-            };
-          } else {
-            loadSampleNovember2026();
-          }
-        } catch (e) {
-          loadSampleNovember2026();
-        }
-      } else {
-        loadSampleNovember2026();
-      }
-
-      document.getElementById('schoolName').value = appState.profile.schoolName;
-      document.getElementById('talukName').value = appState.profile.talukName;
-      document.getElementById('districtName').value = appState.profile.districtName;
-      document.getElementById('monthSelect').value = appState.profile.month;
-      document.getElementById('yearSelect').value = appState.profile.year;
-
-      syncPrintHeaders();
-      renderTable();
-      recalculateAll();
-      switchReport(appState.activeReport || 'mis', false);
+    function getPeriodKey(year = state.profile.year, month = state.profile.month) {
+      return `${year}-${month}`;
     }
 
-    function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-      } catch (e) {
-        console.warn('Local storage save failed:', e);
-      }
+    function getDaysInMonth(year, month) {
+      return new Date(year, month + 1, 0).getDate();
     }
 
-    function loadSampleNovember2026() {
-      appState.profile = {
-        schoolName: 'ಜಿ.ಎಂ.ಕೆ ಪ್ರೌಢಶಾಲೆ ಬಾದಾಮಿ (G.M.K High School Badami)',
-        talukName: 'ಬಾದಾಮಿ (Badami)',
-        districtName: 'ಬಾಗಲಕೋಟೆ (Bagalkote)',
-        month: 10,
-        year: 2026
-      };
-      appState.rows = GMK_NOV_2026_SAMPLE.map(item => {
-        const dateObj = new Date(2026, 10, item[0]);
-        const dayIdx = dateObj.getDay();
-        const dd = String(item[0]).padStart(2, '0');
-        return {
-          dayNum: item[0],
-          dateStr: `${dd}-11-26`,
-          dayIdx: dayIdx,
-          grain: item[1],
-          source: item[2],
-          meal: {
-            p_sc: item[3], p_st: item[4], p_obc: item[5],
-            h_sc: item[6], h_st: item[7], h_obc: item[8]
-          },
-          milk: {
-            p_sc: item[9], p_st: item[10], p_obc: item[11],
-            h_sc: item[12], h_st: item[13], h_obc: item[14]
-          },
-          egg: { sc: item[15], st: item[16], obc: item[17] },
-          ban: { sc: item[18], st: item[19], obc: item[20] }
-        };
-      });
-    }
-
-    function generateEmptyMonthRows(year, month) {
-      const daysInMonth = new Date(year, month + 1, 0).getDate();
+    function formatDisplayDate(year, month, day) {
+      const dd = String(day).padStart(2, '0');
       const mm = String(month + 1).padStart(2, '0');
       const yy = String(year).slice(-2);
-      const rows = [];
-      for (let d = 1; d <= daysInMonth; d++) {
-        const dateObj = new Date(year, month, d);
-        const dayIdx = dateObj.getDay();
-        const dd = String(d).padStart(2, '0');
-        const isSunday = dayIdx === 0;
-        const isSaturday = dayIdx === 6;
-        rows.push({
-          dayNum: d,
-          dateStr: `${dd}-${mm}-${yy}`,
-          dayIdx: dayIdx,
-          grain: isSunday ? '' : (isSaturday ? 'Wheat' : 'Rice'),
-          source: isSunday ? '' : 'APF',
-          meal: { p_sc: 0, p_st: 0, p_obc: 0, h_sc: 0, h_st: 0, h_obc: 0 },
-          milk: { p_sc: 0, p_st: 0, p_obc: 0, h_sc: 0, h_st: 0, h_obc: 0 },
-          egg: { sc: 0, st: 0, obc: 0 },
-          ban: { sc: 0, st: 0, obc: 0 }
-        });
-      }
-      return rows;
-    }
-
-    function showToast(msg, type = 'success') {
-      const box = document.getElementById('toastBox');
-      const icon = document.getElementById('toastIcon');
-      const text = document.getElementById('toastMessage');
-      text.textContent = msg;
-      icon.textContent = type === 'warn' ? '⚠️' : '✔';
-      icon.className = type === 'warn' ? 'text-amber-400 text-lg' : 'text-emerald-400 text-lg';
-      box.classList.remove('hidden');
-      clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => box.classList.add('hidden'), 3200);
-    }
-
-    function showConfirm(title, text, onConfirm) {
-      const modal = document.getElementById('confirmModal');
-      document.getElementById('confirmTitle').textContent = title;
-      document.getElementById('confirmText').textContent = text;
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-
-      const cleanup = () => {
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
-      };
-      document.getElementById('confirmCancelBtn').onclick = cleanup;
-      document.getElementById('confirmOkBtn').onclick = () => {
-        cleanup();
-        onConfirm();
-      };
+      return `${dd}-${mm}-${yy}`; }  function emptyDayRecord(year, month, day) { const dow = new Date(year, month, day).getDay(); const isHoliday = dow === 0; const defaultGrain = isHoliday ? '' : (dow === 6 ? 'Wheat' : (dow === 3 \vert{}\vert{} dow === 5 ? 'Ragi' : 'Rice')); return { day, grain: defaultGrain, source: isHoliday ? '' : 'GOVT', meal: { p_sc: 0, p_st: 0, p_obc: 0, h_sc: 0, h_st: 0, h_obc: 0 }, milk: { p_sc: 0, p_st: 0, p_obc: 0, h_sc: 0, h_st: 0, h_obc: 0 }, egg:  { sc: 0, st: 0, obc: 0 }, ban:  { sc: 0, st: 0, obc: 0 } }; }  function ensurePeriodData(year = state.profile.year, month = state.profile.month) { const key = getPeriodKey(year, month); if (!state.recordsByPeriod[key]) { state.recordsByPeriod[key] = {}; } const totalDays = getDaysInMonth(year, month); for (let d = 1; d <= totalDays; d++) { if (!state.recordsByPeriod[key][d]) { state.recordsByPeriod[key][d] = emptyDayRecord(year, month, d); } } return state.recordsByPeriod[key]; }  function buildSampleNov2026() { const days = {}; const totalDays = getDaysInMonth(2026, 10); for (let d = 1; d <= totalDays; d++) { const rec = emptyDayRecord(2026, 10, d); const dow = new Date(2026, 10, d).getDay(); if (dow === 0) { days[d] = rec; continue; } const pSc = 14 + (d \% 4); const pSt = 9 + (d \% 3); const pObc = 26 + (d \% 5); const hSc = 18 + (d \% 4); const hSt = 11 + (d \% 3); const hObc = 34 + (d \% 6);  rec.meal = { p_sc: pSc, p_st: pSt, p_obc: pObc, h_sc: hSc, h_st: hSt, h_obc: hObc }; rec.milk = { p_sc: pSc, p_st: pSt, p_obc: pObc, h_sc: hSc, h_st: hSt, h_obc: hObc };  if (dow === 2 \vert{}\vert{} dow === 5) { // Tue / Fri Eggs rec.egg = { sc: pSc + hSc, st: pSt + hSt, obc: pObc + hObc }; rec.ban = { sc: 0, st: 0, obc: 0 }; } else { rec.egg = { sc: 0, st: 0, obc: 0 }; rec.ban = { sc: pSc + hSc, st: pSt + hSt, obc: pObc + hObc }; } days[d] = rec; } return days; }  function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { console.warn('Could not save state to localStorage:', e); } }  function loadState() { try { const raw = localStorage.getItem(STORAGE_KEY); if (raw) { const parsed = JSON.parse(raw); state = { ...state, ...parsed, profile: { ...state.profile, ...(parsed.profile \vert{}\vert{} {}) }, recordsByPeriod: parsed.recordsByPeriod \vert{}\vert{} {} }; } } catch (e) { console.warn('Failed to parse saved state:', e); } if (!state.recordsByPeriod['2026-10']) { state.recordsByPeriod['2026-10'] = buildSampleNov2026(); } ensurePeriodData(state.profile.year, state.profile.month); }  function showToast(message, isError = false) { const box = document.getElementById('toastBox'); const inner = document.getElementById('toastInner'); const icon = document.getElementById('toastIcon'); const msg = document.getElementById('toastMessage'); msg.textContent = message; icon.textContent = isError ? '⚠' : '✔'; icon.className = isError ? 'text-rose-400 text-lg' : 'text-emerald-400 text-lg'; inner.className = isError ? 'bg-rose-950 text-white px-4 py-3 rounded-xl shadow-xl flex items-center gap-3 border border-rose-700 max-w-sm' : 'bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl flex items-center gap-3 border border-slate-700 max-w-sm'; box.classList.remove('hidden'); clearTimeout(showToast._timer); showToast._timer = setTimeout(() => box.classList.add('hidden'), 2800); }  function openConfirm(title, text, onOk) { document.getElementById('confirmTitle').textContent = title; document.getElementById('confirmText').textContent = text; confirmCallback = onOk; const modal = document.getElementById('confirmModal'); modal.classList.remove('hidden'); modal.classList.add('flex'); }  document.getElementById('confirmCancelBtn').addEventListener('click', () => { document.getElementById('confirmModal').classList.add('hidden'); document.getElementById('confirmModal').classList.remove('flex'); confirmCallback = null; });  document.getElementById('confirmOkBtn').addEventListener('click', () => { const fn = confirmCallback; document.getElementById('confirmModal').classList.add('hidden'); document.getElementById('confirmModal').classList.remove('flex'); confirmCallback = null; if (typeof fn === 'function') fn(); });  function syncProfileInputs() { document.getElementById('schoolName').value = state.profile.schoolName; document.getElementById('talukName').value = state.profile.talukName; document.getElementById('districtName').value = state.profile.districtName; document.getElementById('monthSelect').value = String(state.profile.month); document.getElementById('yearSelect').value = String(state.profile.year); syncPrintHeader(); }  function syncPrintHeader() { const mName = MONTH_NAMES[state.profile.month] \vert{}\vert{} ''; const mKn = MONTH_KN[state.profile.month] \vert{}\vert{} ''; document.getElementById('printSchoolName').textContent = state.profile.schoolName; document.getElementById('printTaluk').textContent = state.profile.talukName; document.getElementById('printTalukTop').textContent = state.profile.talukName; document.getElementById('printDistrict').textContent = state.profile.districtName; document.getElementById('printYear').textContent = state.profile.year; document.getElementById('printMonth').textContent = `${mKn} (${mName})`; document.getElementById('tableSubtitle').textContent = `${mKn} / ${mName}${state.profile.year}`;
     }
 
     function saveProfileAndSync() {
-      appState.profile.schoolName = document.getElementById('schoolName').value;
-      appState.profile.talukName = document.getElementById('talukName').value;
-      appState.profile.districtName = document.getElementById('districtName').value;
-      syncPrintHeaders();
+      state.profile.schoolName = document.getElementById('schoolName').value.trim();
+      state.profile.talukName = document.getElementById('talukName').value.trim();
+      state.profile.districtName = document.getElementById('districtName').value.trim();
+      syncPrintHeader();
       saveState();
-    }
-
-    function syncPrintHeaders() {
-      const { schoolName, talukName, districtName, month, year } = appState.profile;
-      document.getElementById('printSchoolName').textContent = schoolName;
-      document.getElementById('printTaluk').textContent = talukName;
-      document.getElementById('printTalukTop').textContent = talukName.split(' ')[0];
-      document.getElementById('printDistrict').textContent = districtName;
-      document.getElementById('printYear').textContent = year;
-      document.getElementById('printMonth').textContent = MONTH_NAMES[month];
-      document.getElementById('printReportTitle').textContent = REPORT_TITLES[appState.activeReport] || REPORT_TITLES.mis;
-      document.getElementById('tableSubtitle').textContent = `${MONTH_NAMES[month]} ${year}`;
     }
 
     function handlePeriodChange() {
-      const newMonth = parseInt(document.getElementById('monthSelect').value, 10);
-      const newYear = parseInt(document.getElementById('yearSelect').value, 10);
-
-      showConfirm(
-        'Change Month / ತಿಂಗಳು ಬದಲಾಯಿಸಿ',
-        `Switch register to ${MONTH_NAMES[newMonth]} ${newYear}? Current unsaved month entries will be replaced.`,
-        () => {
-          appState.profile.month = newMonth;
-          appState.profile.year = newYear;
-          if (newYear === 2026 && newMonth === 10) {
-            loadSampleNovember2026();
-          } else {
-            appState.rows = generateEmptyMonthRows(newYear, newMonth);
-          }
-          syncPrintHeaders();
-          renderTable();
-          recalculateAll();
-          saveState();
-          showToast(`Loaded ${MONTH_NAMES[newMonth]} ${newYear}`);
-        }
-      );
-    }
-
-    function resetToSampleData() {
-      showConfirm(
-        'Reset to GMK Badami Nov 2026 Sample',
-        'Restore the exact GMK High School Badami November 2026 data from the official report?',
-        () => {
-          loadSampleNovember2026();
-          document.getElementById('schoolName').value = appState.profile.schoolName;
-          document.getElementById('talukName').value = appState.profile.talukName;
-          document.getElementById('districtName').value = appState.profile.districtName;
-          document.getElementById('monthSelect').value = appState.profile.month;
-          document.getElementById('yearSelect').value = appState.profile.year;
-          syncPrintHeaders();
-          renderTable();
-          recalculateAll();
-          saveState();
-          showToast('Restored GMK Badami Nov 2026 report data');
-        }
-      );
-    }
-
-    function clearMonthData() {
-      showConfirm(
-        'Clear All Attendance Numbers',
-        'Set all meal, milk, egg, and banana counts for this month to 0?',
-        () => {
-          appState.rows.forEach(r => {
-            r.meal = { p_sc: 0, p_st: 0, p_obc: 0, h_sc: 0, h_st: 0, h_obc: 0 };
-            r.milk = { p_sc: 0, p_st: 0, p_obc: 0, h_sc: 0, h_st: 0, h_obc: 0 };
-            r.egg = { sc: 0, st: 0, obc: 0 };
-            r.ban = { sc: 0, st: 0, obc: 0 };
-          });
-          renderTable();
-          recalculateAll();
-          saveState();
-          showToast('All numbers cleared to 0', 'warn');
-        }
-      );
+      state.profile.month = parseInt(document.getElementById('monthSelect').value, 10);
+      state.profile.year = parseInt(document.getElementById('yearSelect').value, 10);
+      ensurePeriodData(state.profile.year, state.profile.month);
+      saveState();
+      renderAll();
     }
 
     function toggleLanguageMode() {
-      const modes = ['dual', 'kn', 'en'];
-      const labels = {
-        dual: 'Dual: ಕನ್ನಡ + EN',
-        kn: 'ಕನ್ನಡ ಮಾತ್ರ (Kannada)',
-        en: 'English Only'
-      };
-      const nextIdx = (modes.indexOf(appState.langMode) + 1) % modes.length;
-      appState.langMode = modes[nextIdx];
-      document.getElementById('langLabel').textContent = labels[appState.langMode];
-
-      document.querySelectorAll('.bilingual-label').forEach(el => {
-        const kn = el.getAttribute('data-kn');
-        const en = el.getAttribute('data-en');
-        if (appState.langMode === 'kn') {
-          el.innerHTML = kn;
-        } else if (appState.langMode === 'en') {
-          el.innerHTML = en;
-        } else {
-          el.innerHTML = `${kn}<br><span class="text-[10px] font-normal text-slate-300">${en}</span>`;
-        }
-      });
-      renderTable();
-      renderActiveSubReport();
-    }
-
-    function switchReport(reportKey, persist = true) {
-      appState.activeReport = reportKey;
-      if (persist) saveState();
-      syncPrintHeaders();
-
-      const keys = ['mis', 'attendance', 'egg_banana', 'milk', 'ragi', 'food_items'];
-      keys.forEach(k => {
-        const panel = document.getElementById(`report-${k}`);
-        const tab = document.getElementById(`tab-${k}`);
-        if (k === reportKey) {
-          panel.classList.remove('hidden');
-          panel.classList.remove('print-hidden-report');
-          tab.className = 'report-tab px-3.5 py-2 rounded-lg text-xs font-bold bg-white text-indigo-900 shadow-xs transition kn';
-        } else {
-          panel.classList.add('hidden');
-          panel.classList.add('print-hidden-report');
-          tab.className = 'report-tab px-3.5 py-2 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition kn';
-        }
-      });
-
-      renderActiveSubReport();
-    }
-
-    function renderActiveSubReport() {
-      const k = appState.activeReport;
-      if (k === 'attendance') renderAttendanceReport();
-      else if (k === 'egg_banana') renderEggBananaReport();
-      else if (k === 'milk') renderMilkReport();
-      else if (k === 'ragi') renderRagiReport();
-      else if (k === 'food_items') renderFoodItemsReport();
-    }
-
-    function numVal(v) {
-      const n = parseInt(v, 10);
-      return isNaN(n) || n < 0 ? 0 : n;
-    }
-
-    function displayNum(n) {
-      return n === 0 ? '' : n;
-    }
-
-    function formatDayLabel(dayIdx) {
-      if (appState.langMode === 'kn') return DAYS_KANNADA[dayIdx];
-      if (appState.langMode === 'en') return DAYS_OF_WEEK[dayIdx];
-      return `${DAYS_OF_WEEK[dayIdx]} (${DAYS_KANNADA[dayIdx]})`;
-    }
-
-    // =========================================================================
-    // MIS REGISTER RENDERING & INLINE EDITING
-    // =========================================================================
-    function renderTable() {
-      const tbody = document.getElementById('misTableBody');
-      tbody.innerHTML = '';
-
-      appState.rows.forEach((r, idx) => {
-        const isSunday = r.dayIdx === 0;
-        const isWheat = r.grain === 'Wheat';
-        const rowBg = isSunday
-          ? 'bg-rose-50/70 hover:bg-rose-100/60'
-          : (isWheat ? 'bg-amber-50/40 hover:bg-indigo-50/50' : 'bg-white hover:bg-indigo-50/50');
-
-        const dayText = appState.langMode === 'kn' ? DAYS_KANNADA[r.dayIdx] : DAYS_OF_WEEK[r.dayIdx];
-        const mealTotal = r.meal.p_sc + r.meal.p_st + r.meal.p_obc + r.meal.h_sc + r.meal.h_st + r.meal.h_obc;
-        const milkTotal = r.milk.p_sc + r.milk.p_st + r.milk.p_obc + r.milk.h_sc + r.milk.h_st + r.milk.h_obc;
-        const eggTotal = r.egg.sc + r.egg.st + r.egg.obc;
-        const banTotal = r.ban.sc + r.ban.st + r.ban.obc;
-
-        const tr = document.createElement('tr');
-        tr.className = `${rowBg} transition-colors`;
-        tr.innerHTML = `
-          <td class="border border-slate-300 px-1.5 py-1 sticky left-0 z-10 ${isSunday ? 'bg-rose-50' : 'bg-white'} sticky-col font-bold text-slate-800 whitespace-nowrap">
-            <button type="button" onclick="openDailyModal(${idx})" class="w-full text-left px-1.5 py-0.5 rounded hover:bg-indigo-100 hover:text-indigo-800 flex items-center justify-between gap-1 transition" title="Click to open Quick Entry">
-              <span>${r.dateStr}</span>
-              <span class="text-[10px] text-indigo-500 no-print">✎</span>
-            </button>
-          </td>
-          <td class="border border-slate-300 px-1.5 py-1 font-medium ${isSunday ? 'text-rose-700 font-bold' : 'text-slate-700'} whitespace-nowrap">${dayText}</td>
-          <td class="border border-slate-300 p-0.5">
-            <select onchange="updateMeta(${idx}, 'grain', this.value)" class="w-full bg-transparent text-center font-semibold text-slate-800 py-1 rounded focus:bg-white focus:ring-1 focus:ring-indigo-500">
-              <option value="" ${r.grain === '' ? 'selected' : ''}>-</option>
-              <option value="Rice" ${r.grain === 'Rice' ? 'selected' : ''}>Rice</option>
-              <option value="Wheat" ${r.grain === 'Wheat' ? 'selected' : ''}>Wheat</option>
-              <option value="Ragi" ${r.grain === 'Ragi' ? 'selected' : ''}>Ragi</option>
-            </select>
-          </td>
-          <td class="border border-slate-300 p-0.5">
-            <select onchange="updateMeta(${idx}, 'source', this.value)" class="w-full bg-transparent text-center font-semibold ${r.source === 'GOVT' ? 'text-emerald-700' : 'text-indigo-700'} py-1 rounded focus:bg-white focus:ring-1 focus:ring-indigo-500">
-              <option value="" ${r.source === '' ? 'selected' : ''}>-</option>
-              <option value="APF" ${r.source === 'APF' ? 'selected' : ''}>APF</option>
-              <option value="GOVT" ${r.source === 'GOVT' ? 'selected' : ''}>GOVT</option>
-            </select>
-          </td>
-
-          ${cellInput(idx, 'meal', 'p_sc', r.meal.p_sc, 'bg-blue-50/30')}
-          ${cellInput(idx, 'meal', 'p_st', r.meal.p_st, 'bg-blue-50/30')}
-          ${cellInput(idx, 'meal', 'p_obc', r.meal.p_obc, 'bg-blue-50/30')}
-          ${cellInput(idx, 'meal', 'h_sc', r.meal.h_sc, 'bg-blue-100/20')}
-          ${cellInput(idx, 'meal', 'h_st', r.meal.h_st, 'bg-blue-100/20')}
-          ${cellInput(idx, 'meal', 'h_obc', r.meal.h_obc, 'bg-blue-100/20')}
-          <td id="row_meal_tot_${idx}" class="border border-slate-300 px-1.5 py-1 text-center font-extrabold bg-blue-50 text-blue-900">${mealTotal || '-'}</td>
-
-          ${cellInput(idx, 'milk', 'p_sc', r.milk.p_sc, 'bg-amber-50/30')}
-          ${cellInput(idx, 'milk', 'p_st', r.milk.p_st, 'bg-amber-50/30')}
-          ${cellInput(idx, 'milk', 'p_obc', r.milk.p_obc, 'bg-amber-50/30')}
-          ${cellInput(idx, 'milk', 'h_sc', r.milk.h_sc, 'bg-amber-100/20')}
-          ${cellInput(idx, 'milk', 'h_st', r.milk.h_st, 'bg-amber-100/20')}
-          ${cellInput(idx, 'milk', 'h_obc', r.milk.h_obc, 'bg-amber-100/20')}
-          <td id="row_milk_tot_${idx}" class="border border-slate-300 px-1.5 py-1 text-center font-extrabold bg-amber-50 text-amber-900">${milkTotal || '-'}</td>
-
-          ${cellInput(idx, 'egg', 'sc', r.egg.sc, 'bg-emerald-50/30')}
-          ${cellInput(idx, 'egg', 'st', r.egg.st, 'bg-emerald-50/30')}
-          ${cellInput(idx, 'egg', 'obc', r.egg.obc, 'bg-emerald-50/30')}
-          <td id="row_egg_tot_${idx}" class="border border-slate-300 px-1.5 py-1 text-center font-extrabold bg-emerald-50 text-emerald-900">${eggTotal || '-'}</td>
-
-          ${cellInput(idx, 'ban', 'sc', r.ban.sc, 'bg-teal-50/30')}
-          ${cellInput(idx, 'ban', 'st', r.ban.st, 'bg-teal-50/30')}
-          ${cellInput(idx, 'ban', 'obc', r.ban.obc, 'bg-teal-50/30')}
-          <td id="row_ban_tot_${idx}" class="border border-slate-300 px-1.5 py-1 text-center font-extrabold bg-teal-50 text-teal-900">${banTotal || '-'}</td>
-        `;
-        tbody.appendChild(tr);
-      });
-    }
-
-    function cellInput(rowIdx, group, field, val, bgClass) {
-      return `
-        <td class="border border-slate-300 p-0 ${bgClass}">
-          <input type="number" min="0" value="${displayNum(val)}" placeholder="·"
-            oninput="updateCell(${rowIdx}, '${group}', '${field}', this.value)"
-            class="w-full h-7 text-center font-semibold text-slate-800 bg-transparent focus:bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none transition">
-        </td>
-      `;
-    }
-
-    function updateMeta(rowIdx, key, val) {
-      appState.rows[rowIdx][key] = val;
-      renderTable();
-      recalculateAll();
-      saveState();
-    }
-
-    function updateCell(rowIdx, group, field, rawVal) {
-      appState.rows[rowIdx][group][field] = numVal(rawVal);
-      const r = appState.rows[rowIdx];
-
-      const mealTotal = r.meal.p_sc + r.meal.p_st + r.meal.p_obc + r.meal.h_sc + r.meal.h_st + r.meal.h_obc;
-      const milkTotal = r.milk.p_sc + r.milk.p_st + r.milk.p_obc + r.milk.h_sc + r.milk.h_st + r.milk.h_obc;
-      const eggTotal = r.egg.sc + r.egg.st + r.egg.obc;
-      const banTotal = r.ban.sc + r.ban.st + r.ban.obc;
-
-      document.getElementById(`row_meal_tot_${rowIdx}`).textContent = mealTotal || '-';
-      document.getElementById(`row_milk_tot_${rowIdx}`).textContent = milkTotal || '-';
-      document.getElementById(`row_egg_tot_${rowIdx}`).textContent = eggTotal || '-';
-      document.getElementById(`row_ban_tot_${rowIdx}`).textContent = banTotal || '-';
-
-      recalculateAll();
-      saveState();
-    }
-
-    // =========================================================================
-    // SHARED AGGREGATION & KPI ENGINE
-    // =========================================================================
-    function getTotals() {
-      const t = {
-        workingDays: 0,
-        milkDays: 0,
-        eggDays: 0,
-        bananaDays: 0,
-        riceDays: 0,
-        wheatDays: 0,
-        ragiDays: 0,
-        apfDays: 0,
-        govtDays: 0,
-        meal: { p_sc: 0, p_st: 0, p_obc: 0, h_sc: 0, h_st: 0, h_obc: 0, totalP: 0, totalH: 0, grand: 0 },
-        milk: { p_sc: 0, p_st: 0, p_obc: 0, h_sc: 0, h_st: 0, h_obc: 0, totalP: 0, totalH: 0, grand: 0 },
-        egg:  { sc: 0, st: 0, obc: 0, grand: 0, apf: 0, govt: 0 },
-        ban:  { sc: 0, st: 0, obc: 0, grand: 0, apf: 0, govt: 0 },
-        riceMealsP: 0, riceMealsH: 0,
-        wheatMealsP: 0, wheatMealsH: 0,
-        ragiMealsP: 0, ragiMealsH: 0
-      };
-
-      appState.rows.forEach(r => {
-        const dayMealsP = r.meal.p_sc + r.meal.p_st + r.meal.p_obc;
-        const dayMealsH = r.meal.h_sc + r.meal.h_st + r.meal.h_obc;
-        const dayMeals = dayMealsP + dayMealsH;
-        const dayMilk = r.milk.p_sc + r.milk.p_st + r.milk.p_obc + r.milk.h_sc + r.milk.h_st + r.milk.h_obc;
-        const dayEgg = r.egg.sc + r.egg.st + r.egg.obc;
-        const dayBan = r.ban.sc + r.ban.st + r.ban.obc;
-
-        if (dayMeals > 0) {
-          t.workingDays++;
-          if (r.grain === 'Wheat') {
-            t.wheatDays++;
-            t.wheatMealsP += dayMealsP;
-            t.wheatMealsH += dayMealsH;
-          } else if (r.grain === 'Ragi') {
-            t.ragiDays++;
-            t.ragiMealsP += dayMealsP;
-            t.ragiMealsH += dayMealsH;
-          } else {
-            t.riceDays++;
-            t.riceMealsP += dayMealsP;
-            t.riceMealsH += dayMealsH;
-          }
-          if (r.source === 'GOVT') t.govtDays++;
-          else if (r.source === 'APF') t.apfDays++;
-        }
-        if (dayMilk > 0) t.milkDays++;
-        if (dayEgg > 0) {
-          t.eggDays++;
-          if (r.source === 'GOVT') t.egg.govt += dayEgg;
-          else t.egg.apf += dayEgg;
-        }
-        if (dayBan > 0) {
-          t.bananaDays++;
-          if (r.source === 'GOVT') t.ban.govt += dayBan;
-          else t.ban.apf += dayBan;
-        }
-
-        t.meal.p_sc += r.meal.p_sc;
-        t.meal.p_st += r.meal.p_st;
-        t.meal.p_obc += r.meal.p_obc;
-        t.meal.h_sc += r.meal.h_sc;
-        t.meal.h_st += r.meal.h_st;
-        t.meal.h_obc += r.meal.h_obc;
-
-        t.milk.p_sc += r.milk.p_sc;
-        t.milk.p_st += r.milk.p_st;
-        t.milk.p_obc += r.milk.p_obc;
-        t.milk.h_sc += r.milk.h_sc;
-        t.milk.h_st += r.milk.h_st;
-        t.milk.h_obc += r.milk.h_obc;
-
-        t.egg.sc += r.egg.sc;
-        t.egg.st += r.egg.st;
-        t.egg.obc += r.egg.obc;
-
-        t.ban.sc += r.ban.sc;
-        t.ban.st += r.ban.st;
-        t.ban.obc += r.ban.obc;
-      });
-
-      t.meal.totalP = t.meal.p_sc + t.meal.p_st + t.meal.p_obc;
-      t.meal.totalH = t.meal.h_sc + t.meal.h_st + t.meal.h_obc;
-      t.meal.grand = t.meal.totalP + t.meal.totalH;
-
-      t.milk.totalP = t.milk.p_sc + t.milk.p_st + t.milk.p_obc;
-      t.milk.totalH = t.milk.h_sc + t.milk.h_st + t.milk.h_obc;
-      t.milk.grand = t.milk.totalP + t.milk.totalH;
-
-      t.egg.grand = t.egg.sc + t.egg.st + t.egg.obc;
-      t.ban.grand = t.ban.sc + t.ban.st + t.ban.obc;
-
-      return t;
-    }
-
-    function recalculateAll() {
-      const t = getTotals();
-
-      document.getElementById('misTableFoot').innerHTML = `
-        <tr>
-          <td colspan="4" class="border border-slate-700 px-2 py-2 text-right kn sticky left-0 bg-slate-900 sticky-col">
-            ಮಾಸಿಕ ಒಟ್ಟು / GRAND TOTAL (${t.workingDays} Days):
-          </td>
-          <td class="border border-slate-700 px-1 py-2 text-center bg-blue-950">${t.meal.p_sc}</td>
-          <td class="border border-slate-700 px-1 py-2 text-center bg-blue-950">${t.meal.p_st}</td>
-          <td class="border border-slate-700 px-1 py-2 text-center bg-blue-950">${t.meal.p_obc}</td>
-          <td class="border border-slate-700 px-1 py-2 text-center bg-blue-900">${t.meal.h_sc}</td>
-          <td class="border border-slate-700 px-1 py-2 text-center bg-blue-900">${t.meal.h_st}</td>
-          <td class="border border-slate-700 px-1 py-2 text-center bg-blue-900">${t.meal.h_obc}</td>
-          <td class="border border-slate-700 px-1.5 py-2 text-center bg-blue-700 text-amber-300 text-sm">${t.meal.grand}</td>
-
-          <td class="border border-slate-700 px-1 py-2 text-center bg-amber-950">${t.milk.p_sc}</td>
-          <td class="border border-slate-700 px-1 py-2 text-center bg-amber-950">${t.milk.p_st}</td>
-          <td class="border border-slate-700 px-1 py-2 text-center bg-amber-950">${t.milk.p_obc}</td>
-          <td class="border border-slate-700 px-1 py-2 text-center bg-amber-900">${t.milk.h_sc}</td>
-          <td class="border border-slate-700 px-1 py-2 text-center bg-amber-900">${t.milk.h_st}</td>
-          <td class="border border-slate-700 px-1 py-2 text-center bg-amber-900">${t.milk.h_obc}</td>
-          <td class="border border-slate-700 px-1.5 py-2 text-center bg-amber-700 text-white text-sm">${t.milk.grand}</td>
-
-          <td class="border border-slate-700 px-1 py-2 text-center bg-emerald-950">${t.egg.sc}</td>
-          <td class="border border-slate-700 px-1 py-2 text-center bg-emerald-950">${t.egg.st}</td>
-          <td class="border border-slate-700 px-1 py-2 text-center bg-emerald-950">${t.egg.obc}</td>
-          <td class="border border-slate-700 px-1.5 py-2 text-center bg-emerald-700 text-white text-sm">${t.egg.grand}</td>
-
-          <td class="border border-slate-700 px-1 py-2 text-center bg-teal-950">${t.ban.sc}</td>
-          <td class="border border-slate-700 px-1 py-2 text-center bg-teal-950">${t.ban.st}</td>
-          <td class="border border-slate-700 px-1 py-2 text-center bg-teal-950">${t.ban.obc}</td>
-          <td class="border border-slate-700 px-1.5 py-2 text-center bg-teal-700 text-white text-sm">${t.ban.grand}</td>
-        </tr>
-      `;
-
-      document.getElementById('kpi_days').textContent = t.workingDays;
-      document.getElementById('kpi_grain_split').textContent = `Rice: ${t.riceDays}d | Wheat: ${t.wheatDays}d | Ragi: ${t.ragiDays}d`;
-
-      document.getElementById('kpi_meals').textContent = t.meal.grand.toLocaleString();
-      document.getElementById('kpi_meals_split').textContent = `1-5/8: ${t.meal.totalP} | 6-7/9-10: ${t.meal.totalH}`;
-
-      const milkNorm = parseFloat(document.getElementById('norm_milk')?.value || 18);
-      const milkKg = ((t.milk.grand * milkNorm) / 1000).toFixed(2);
-      document.getElementById('kpi_milk').textContent = t.milk.grand.toLocaleString();
-      document.getElementById('kpi_milk_powder').textContent = `Powder: ${milkKg} kg (@${milkNorm}g)`;
-
-      document.getElementById('kpi_eggs').textContent = t.egg.grand.toLocaleString();
-      document.getElementById('kpi_eggs_cat').textContent = `SC:${t.egg.sc} ST:${t.egg.st} OBC:${t.egg.obc}`;
-
-      document.getElementById('kpi_bananas').textContent = t.ban.grand.toLocaleString();
-      document.getElementById('kpi_ban_cat').textContent = `SC:${t.ban.sc} ST:${t.ban.st} OBC:${t.ban.obc}`;
-
-      document.getElementById('kpi_cat_sc').textContent = (t.meal.p_sc + t.meal.h_sc).toLocaleString();
-      document.getElementById('kpi_cat_st').textContent = (t.meal.p_st + t.meal.h_st).toLocaleString();
-      document.getElementById('kpi_cat_obc').textContent = (t.meal.p_obc + t.meal.h_obc).toLocaleString();
-
-      renderActiveSubReport();
-    }
-
-    // =========================================================================
-    // SUB-REPORT 2: ATTENDANCE REPORT
-    // =========================================================================
-    function renderAttendanceReport() {
-      const t = getTotals();
-      const avgDaily = t.workingDays > 0 ? (t.meal.grand / t.workingDays).toFixed(1) : '0.0';
-      const avgP = t.workingDays > 0 ? (t.meal.totalP / t.workingDays).toFixed(1) : '0.0';
-      const avgH = t.workingDays > 0 ? (t.meal.totalH / t.workingDays).toFixed(1) : '0.0';
-
-      document.getElementById('att_summary_pills').innerHTML = `
-        <span class="px-3 py-1.5 rounded-xl bg-indigo-50 text-indigo-800 border border-indigo-200">Active Days: ${t.workingDays}</span>
-        <span class="px-3 py-1.5 rounded-xl bg-blue-50 text-blue-800 border border-blue-200">Daily Avg: ${avgDaily}</span>
-        <span class="px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200">Total Meals: ${t.meal.grand}</span>
-      `;
-
-      document.getElementById('att_breakdown_grid').innerHTML = `
-        <div class="p-4 rounded-xl bg-blue-50/70 border border-blue-200">
-          <p class="text-xs font-bold text-blue-900 kn">1-5 / 8ನೇ ತರಗತಿ ಹಾಜರಾತಿ</p>
-          <p class="text-2xl font-extrabold text-blue-950 mt-1">${t.meal.totalP.toLocaleString()}</p>
-          <p class="text-xs text-blue-700 mt-1">Avg/Day: ${avgP} • SC:${t.meal.p_sc} | ST:${t.meal.p_st} | OBC:${t.meal.p_obc}</p>
-        </div>
-        <div class="p-4 rounded-xl bg-indigo-50/70 border border-indigo-200">
-          <p class="text-xs font-bold text-indigo-900 kn">6-7 / 9-10ನೇ ತರಗತಿ ಹಾಜರಾತಿ</p>
-          <p class="text-2xl font-extrabold text-indigo-950 mt-1">${t.meal.totalH.toLocaleString()}</p>
-          <p class="text-xs text-indigo-700 mt-1">Avg/Day: ${avgH} • SC:${t.meal.h_sc} | ST:${t.meal.h_st} | OBC:${t.meal.h_obc}</p>
-        </div>
-        <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200">
-          <p class="text-xs font-bold text-amber-900 kn">ವರ್ಗವಾರು ಒಟ್ಟು ಹಾಜರಾತಿ (Category Total)</p>
-          <p class="text-2xl font-extrabold text-amber-950 mt-1">${t.meal.grand.toLocaleString()}</p>
-          <p class="text-xs text-amber-800 mt-1">SC: ${t.meal.p_sc + t.meal.h_sc} • ST: ${t.meal.p_st + t.meal.h_st} • OBC: ${t.meal.p_obc + t.meal.h_obc}</p>
-        </div>
-      `;
-
-      const tbody = document.getElementById('attendanceTableBody');
-      tbody.innerHTML = appState.rows.map(r => {
-        const pTot = r.meal.p_sc + r.meal.p_st + r.meal.p_obc;
-        const hTot = r.meal.h_sc + r.meal.h_st + r.meal.h_obc;
-        const scTot = r.meal.p_sc + r.meal.h_sc;
-        const stTot = r.meal.p_st + r.meal.h_st;
-        const obcTot = r.meal.p_obc + r.meal.h_obc;
-        const dayTot = pTot + hTot;
-        const isHoliday = dayTot === 0;
-
-        return `
-          <tr class="${isHoliday ? 'bg-slate-50 text-slate-400' : 'hover:bg-indigo-50/40'}">
-            <td class="border border-slate-300 px-2 py-1.5 font-bold whitespace-nowrap">${r.dateStr}</td>
-            <td class="border border-slate-300 px-2 py-1.5 whitespace-nowrap">${formatDayLabel(r.dayIdx)}</td>
-            <td class="border border-slate-300 px-2 py-1.5">${r.grain || '-'}</td>
-            <td class="border border-slate-300 px-2 py-1.5">${r.source || '-'}</td>
-            <td class="border border-slate-300 px-2 py-1.5">${r.meal.p_sc || '-'}</td>
-            <td class="border border-slate-300 px-2 py-1.5">${r.meal.p_st || '-'}</td>
-            <td class="border border-slate-300 px-2 py-1.5">${r.meal.p_obc || '-'}</td>
-            <td class="border border-slate-300 px-2 py-1.5 font-bold bg-indigo-50/60">${pTot || '-'}</td>
-            <td class="border border-slate-300 px-2 py-1.5">${r.meal.h_sc || '-'}</td>
-            <td class="border border-slate-300 px-2 py-1.5">${r.meal.h_st || '-'}</td>
-            <td class="border border-slate-300 px-2 py-1.5">${r.meal.h_obc || '-'}</td>
-            <td class="border border-slate-300 px-2 py-1.5 font-bold bg-indigo-50/60">${hTot || '-'}</td>
-            <td class="border border-slate-300 px-2 py-1.5 font-semibold">${scTot || '-'}</td>
-            <td class="border border-slate-300 px-2 py-1.5 font-semibold">${stTot || '-'}</td>
-            <td class="border border-slate-300 px-2 py-1.5 font-semibold">${obcTot || '-'}</td>
-            <td class="border border-slate-300 px-2 py-1.5 font-extrabold bg-amber-50 text-slate-900">${dayTot || '-'}</td>
-          </tr>
-        `;
-      }).join('');
-
-      document.getElementById('attendanceTableFoot').innerHTML = `
-        <tr>
-          <td colspan="4" class="border border-slate-700 px-2 py-2 text-right kn">ಒಟ್ಟು / TOTAL (Avg: ${avgDaily}/day):</td>
-          <td class="border border-slate-700 px-2 py-2">${t.meal.p_sc}</td>
-          <td class="border border-slate-700 px-2 py-2">${t.meal.p_st}</td>
-          <td class="border border-slate-700 px-2 py-2">${t.meal.p_obc}</td>
-          <td class="border border-slate-700 px-2 py-2 bg-indigo-900">${t.meal.totalP}</td>
-          <td class="border border-slate-700 px-2 py-2">${t.meal.h_sc}</td>
-          <td class="border border-slate-700 px-2 py-2">${t.meal.h_st}</td>
-          <td class="border border-slate-700 px-2 py-2">${t.meal.h_obc}</td>
-          <td class="border border-slate-700 px-2 py-2 bg-indigo-900">${t.meal.totalH}</td>
-          <td class="border border-slate-700 px-2 py-2">${t.meal.p_sc + t.meal.h_sc}</td>
-          <td class="border border-slate-700 px-2 py-2">${t.meal.p_st + t.meal.h_st}</td>
-          <td class="border border-slate-700 px-2 py-2">${t.meal.p_obc + t.meal.h_obc}</td>
-          <td class="border border-slate-700 px-2 py-2 bg-amber-500 text-slate-950">${t.meal.grand}</td>
-        </tr>
-      `;
-    }
-
-    // =========================================================================
-    // SUB-REPORT 3: EGG / BANANA REPORT
-    // =========================================================================
-    function renderEggBananaReport() {
-      const t = getTotals();
-      const eggRate = parseFloat(document.getElementById('rate_egg')?.value) || 0;
-      const banRate = parseFloat(document.getElementById('rate_banana')?.value) || 0;
-      const totalCost = (t.egg.grand * eggRate) + (t.ban.grand * banRate);
-
-      document.getElementById('eggBananaSummaryCards').innerHTML = `
-        <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200">
-          <p class="text-xs font-bold text-emerald-900 kn">ಒಟ್ಟು ಮೊಟ್ಟೆ / Total Eggs (${t.eggDays} days)</p>
-          <p class="text-2xl font-extrabold text-emerald-950 mt-1">${t.egg.grand.toLocaleString()}</p>
-          <p class="text-xs text-emerald-700 mt-1">SC:${t.egg.sc} • ST:${t.egg.st} • OBC:${t.egg.obc}</p>
-        </div>
-        <div class="p-4 rounded-xl bg-teal-50 border border-teal-200">
-          <p class="text-xs font-bold text-teal-900 kn">ಒಟ್ಟು ಬಾಳೆಹಣ್ಣು / Total Bananas (${t.bananaDays} days)</p>
-          <p class="text-2xl font-extrabold text-teal-950 mt-1">${t.ban.grand.toLocaleString()}</p>
-          <p class="text-xs text-teal-700 mt-1">SC:${t.ban.sc} • ST:${t.ban.st} • OBC:${t.ban.obc}</p>
-        </div>
-        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
-          <p class="text-xs font-bold text-slate-800 kn">ಸರಬರಾಜು ವಿವರ / Supply Split</p>
-          <p class="text-sm font-extrabold text-slate-900 mt-1.5">Egg — APF: ${t.egg.apf} | GOVT: ${t.egg.govt}</p>
-          <p class="text-xs font-semibold text-slate-600 mt-1">Banana — APF: ${t.ban.apf} | GOVT: ${t.ban.govt}</p>
-        </div>
-        <div class="p-4 rounded-xl bg-amber-50 border border-amber-200">
-          <p class="text-xs font-bold text-amber-900 kn">ಅಂದಾಜು ವೆಚ್ಚ / Est. Amount</p>
-          <p class="text-2xl font-extrabold text-amber-950 mt-1">₹ ${totalCost.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</p>
-          <p class="text-xs text-amber-700 mt-1">Egg @₹${eggRate} + Banana @₹${banRate}</p>
-        </div>
-      `;
-
-      let grandRowCost = 0;
-      const tbody = document.getElementById('eggBananaTableBody');
-      tbody.innerHTML = appState.rows.map(r => {
-        const eTot = r.egg.sc + r.egg.st + r.egg.obc;
-        const bTot = r.ban.sc + r.ban.st + r.ban.obc;
-        const itemTot = eTot + bTot;
-        const rowCost = (eTot * eggRate) + (bTot * banRate);
-        grandRowCost += rowCost;
-
-        return `
-          <tr class="${itemTot === 0 ? 'bg-slate-50 text-slate-400' : 'hover:bg-emerald-50/40'}">
-            <td class="border border-slate-300 px-2 py-1.5 font-bold whitespace-nowrap">${r.dateStr}</td>
-            <td class="border border-slate-300 px-2 py-1.5 whitespace-nowrap">${formatDayLabel(r.dayIdx)}</td>
-            <td class="border border-slate-300 px-2 py-1.5">${r.source || '-'}</td>
-            <td class="border border-slate-300 px-2 py-1.5">${r.egg.sc || '-'}</td>
-            <td class="border border-slate-300 px-2 py-1.5">${r.egg.st || '-'}</td>
-            <td class="border border-slate-300 px-2 py-1.5">${r.egg.obc || '-'}</td>
-            <td class="border border-slate-300 px-2 py-1.5 font-bold bg-emerald-50">${eTot || '-'}</td>
-            <td class="border border-slate-300 px-2 py-1.5">${r.ban.sc || '-'}</td>
-            <td class="border border-slate-300 px-2 py-1.5">${r.ban.st || '-'}</td>
-            <td class="border border-slate-300 px-2 py-1.5">${r.ban.obc || '-'}</td>
-            <td class="border border-slate-300 px-2 py-1.5 font-bold bg-teal-50">${bTot || '-'}</td>
-            <td class="border border-slate-300 px-2 py-1.5 font-extrabold">${itemTot || '-'}</td>
-            <td class="border border-slate-300 px-2 py-1.5 font-semibold text-right">${rowCost > 0 ? rowCost.toFixed(2) : '-'}</td>
-          </tr>
-        `;
-      }).join('');
-
-      document.getElementById('eggBananaTableFoot').innerHTML = `
-        <tr>
-          <td colspan="3" class="border border-slate-700 px-2 py-2 text-right kn">ಒಟ್ಟು / TOTAL:</td>
-          <td class="border border-slate-700 px-2 py-2">${t.egg.sc}</td>
-          <td class="border border-slate-700 px-2 py-2">${t.egg.st}</td>
-          <td class="border border-slate-700 px-2 py-2">${t.egg.obc}</td>
-          <td class="border border-slate-700 px-2 py-2 bg-emerald-700">${t.egg.grand}</td>
-          <td class="border border-slate-700 px-2 py-2">${t.ban.sc}</td>
-          <td class="border border-slate-700 px-2 py-2">${t.ban.st}</td>
-          <td class="border border-slate-700 px-2 py-2">${t.ban.obc}</td>
-          <td class="border border-slate-700 px-2 py-2 bg-teal-700">${t.ban.grand}</td>
-          <td class="border border-slate-700 px-2 py-2 bg-slate-800">${t.egg.grand + t.ban.grand}</td>
-          <td class="border border-slate-700 px-2 py-2 text-right bg-amber-500 text-slate-950">₹ ${grandRowCost.toFixed(2)}</td>
-        </tr>
-      `;
-    }
-
-    // =========================================================================
-    // SUB-REPORT 4: MILK REPORT (KSHEERA BHAGYA)
-    // =========================================================================
-    function renderMilkReport() {
-      const t = getTotals();
-      const normG = parseFloat(document.getElementById('milk_report_norm')?.value) || 18;
-      const totalPowderKg = (t.milk.grand * normG) / 1000;
-      const mkStock = appState.stock.milkPowder || { opening: 0, received: 0 };
-      const closingPowderKg = (mkStock.opening + mkStock.received) - totalPowderKg;
-
-      document.getElementById('milkSummaryCards').innerHTML = `
-        <div class="p-4 rounded-xl bg-amber-50 border border-amber-200">
-          <p class="text-xs font-bold text-amber-900 kn">ಒಟ್ಟು ಹಾಲು ಫಲಾನುಭವಿಗಳು / Milk Beneficiaries</p>
-          <p class="text-2xl font-extrabold text-amber-950 mt-1">${t.milk.grand.toLocaleString()}</p>
-          <p class="text-xs text-amber-800 mt-1">Milk Serving Days: ${t.milkDays}</p>
-        </div>
-        <div class="p-4 rounded-xl bg-orange-50 border border-orange-200">
-          <p class="text-xs font-bold text-orange-900 kn">ಹಂತವಾರು ವಿವರ / Stage Split</p>
-          <p class="text-lg font-extrabold text-orange-950 mt-1">1-5/8: ${t.milk.totalP} | 6-7/9-10: ${t.milk.totalH}</p>
-          <p class="text-xs text-orange-800 mt-1">SC:${t.milk.p_sc + t.milk.h_sc} ST:${t.milk.p_st + t.milk.h_st} OBC:${t.milk.p_obc + t.milk.h_obc}</p>
-        </div>
-        <div class="p-4 rounded-xl bg-yellow-50 border border-yellow-200">
-          <p class="text-xs font-bold text-yellow-900 kn">ಬಳಕೆಯಾದ ಹಾಲಿನ ಪುಡಿ / Powder Consumed</p>
-          <p class="text-2xl font-extrabold text-yellow-950 mt-1">${totalPowderKg.toFixed(2)} kg</p>
-          <p class="text-xs text-yellow-800 mt-1">At ${normG}g per child</p>
-        </div>
-        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
-          <p class="text-xs font-bold text-slate-800 kn">ಅಂತಿಮ ಪುಡಿ ಶಿಲ್ಕು / Closing Powder Stock</p>
-          <p class="text-2xl font-extrabold ${closingPowderKg < 0 ? 'text-rose-600' : 'text-emerald-700'} mt-1">${closingPowderKg.toFixed(2)} kg</p>
-          <p class="text-xs text-slate-600 mt-1">Avail: ${(mkStock.opening + mkStock.received).toFixed(2)} kg</p>
-        </div>
-      `;
-
-      const tbody = document.getElementById('milkTableBody');
-      tbody.innerHTML = appState.rows.map(r => {
-        const pTot = r.milk.p_sc + r.milk.p_st + r.milk.p_obc;
-        const hTot = r.milk.h_sc + r.milk.h_st + r.milk.h_obc;
-        const mTot = pTot + hTot;
-        const powderKg = (mTot * normG) / 1000;
-
-        return `
-          <tr class="${mTot === 0 ? 'bg-slate-50 text-slate-400' : 'hover:bg-amber-50/40'}">
-            <td class="border border-slate-300 px-2 py-1.5 font-bold whitespace-nowrap">${r.dateStr}</td>
-            <td class="border border-slate-300 px-2 py-1.5 whitespace-nowrap">${formatDayLabel(r.dayIdx)}</td>
-            <td class="border border-slate-300 px-2 py-1.5">${r.milk.p_sc || '-'}</td>
-            <td class="border border-slate-300 px-2 py-1.5">${r.milk.p_st || '-'}</td>
-            <td class="border border-slate-300 px-2 py-1.5">${r.milk.p_obc || '-'}</td>
-            <td class="border border-slate-300 px-2 py-1.5">${r.milk.h_sc || '-'}</td>
-            <td class="border border-slate-300 px-2 py-1.5">${r.milk.h_st || '-'}</td>
-            <td class="border border-slate-300 px-2 py-1.5">${r.milk.h_obc || '-'}</td>
-            <td class="border border-slate-300 px-2 py-1.5 font-extrabold bg-amber-50">${mTot || '-'}</td>
-            <td class="border border-slate-300 px-2 py-1.5 font-bold text-right">${powderKg > 0 ? powderKg.toFixed(2) : '-'}</td>
-          </tr>
-        `;
-      }).join('');
-
-      document.getElementById('milkTableFoot').innerHTML = `
-        <tr>
-          <td colspan="2" class="border border-slate-700 px-2 py-2 text-right kn">ಒಟ್ಟು / TOTAL (${t.milkDays} Days):</td>
-          <td class="border border-slate-700 px-2 py-2">${t.milk.p_sc}</td>
-          <td class="border border-slate-700 px-2 py-2">${t.milk.p_st}</td>
-          <td class="border border-slate-700 px-2 py-2">${t.milk.p_obc}</td>
-          <td class="border border-slate-700 px-2 py-2">${t.milk.h_sc}</td>
-          <td class="border border-slate-700 px-2 py-2">${t.milk.h_st}</td>
-          <td class="border border-slate-700 px-2 py-2">${t.milk.h_obc}</td>
-          <td class="border border-slate-700 px-2 py-2 bg-amber-600 text-white">${t.milk.grand}</td>
-          <td class="border border-slate-700 px-2 py-2 text-right bg-orange-700 text-white">${totalPowderKg.toFixed(2)} kg</td>
-        </tr>
-      `;
-    }
-
-    // =========================================================================
-    // SUB-REPORT 5: RAGI & GRAIN REPORT
-    // =========================================================================
-    function renderRagiReport() {
-      const t = getTotals();
-      const gP = parseFloat(document.getElementById('ragi_norm_p')?.value) || 100;
-      const gH = parseFloat(document.getElementById('ragi_norm_h')?.value) || 150;
-      const maltNorm = parseFloat(document.getElementById('ragi_malt_norm')?.value) || 15;
-
-      const riceKg = (t.riceMealsP * gP + t.riceMealsH * gH) / 1000;
-      const wheatKg = (t.wheatMealsP * gP + t.wheatMealsH * gH) / 1000;
-      const ragiGrainKg = (t.ragiMealsP * gP + t.ragiMealsH * gH) / 1000;
-      const totalGrainKg = riceKg + wheatKg + ragiGrainKg;
-      const totalMaltKg = (t.meal.grand * maltNorm) / 1000;
-
-      document.getElementById('ragiSummaryCards').innerHTML = `
-        <div class="p-4 rounded-xl bg-orange-50 border border-orange-200">
-          <p class="text-xs font-bold text-orange-900 kn">ರಾಗಿ ದಿನಗಳು / Ragi Days</p>
-          <p class="text-2xl font-extrabold text-orange-950 mt-1">${t.ragiDays} Days</p>
-          <p class="text-xs text-orange-800 mt-1">Ragi Grain Used: ${ragiGrainKg.toFixed(2)} kg</p>
-        </div>
-        <div class="p-4 rounded-xl bg-amber-50 border border-amber-200">
-          <p class="text-xs font-bold text-amber-900 kn">ಗೋಧಿ ದಿನಗಳು / Wheat Days</p>
-          <p class="text-2xl font-extrabold text-amber-950 mt-1">${t.wheatDays} Days</p>
-          <p class="text-xs text-amber-800 mt-1">Wheat Used: ${wheatKg.toFixed(2)} kg</p>
-        </div>
-        <div class="p-4 rounded-xl bg-blue-50 border border-blue-200">
-          <p class="text-xs font-bold text-blue-900 kn">ಅಕ್ಕಿ ದಿನಗಳು / Rice Days</p>
-          <p class="text-2xl font-extrabold text-blue-950 mt-1">${t.riceDays} Days</p>
-          <p class="text-xs text-blue-800 mt-1">Rice Used: ${riceKg.toFixed(2)} kg</p>
-        </div>
-        <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200">
-          <p class="text-xs font-bold text-emerald-900 kn">ಒಟ್ಟು ಧಾನ್ಯ & ರಾಗಿ ಮಾಲ್ಟ್</p>
-          <p class="text-2xl font-extrabold text-emerald-950 mt-1">${totalGrainKg.toFixed(2)} kg</p>
-          <p class="text-xs text-emerald-800 mt-1">Ragi Malt (@${maltNorm}g): ${totalMaltKg.toFixed(2)} kg</p>
-        </div>
-      `;
-
-      let sumGrainKg = 0;
-      let sumMaltKg = 0;
-      const tbody = document.getElementById('ragiTableBody');
-      tbody.innerHTML = appState.rows.map(r => {
-        const pTot = r.meal.p_sc + r.meal.p_st + r.meal.p_obc;
-        const hTot = r.meal.h_sc + r.meal.h_st + r.meal.h_obc;
-        const tot = pTot + hTot;
-        const dayGrainKg = tot > 0 ? ((pTot * gP + hTot * gH) / 1000) : 0;
-        const dayMaltKg = (tot * maltNorm) / 1000;
-        sumGrainKg += dayGrainKg;
-        sumMaltKg += dayMaltKg;
-
-        const badgeClass = r.grain === 'Ragi'
-          ? 'bg-orange-100 text-orange-900 font-bold'
-          : (r.grain === 'Wheat' ? 'bg-amber-100 text-amber-900 font-bold' : '');
-
-        return `
-          <tr class="${tot === 0 ? 'bg-slate-50 text-slate-400' : 'hover:bg-orange-50/40'}">
-            <td class="border border-slate-300 px-2 py-1.5 font-bold whitespace-nowrap">${r.dateStr}</td>
-            <td class="border border-slate-300 px-2 py-1.5 whitespace-nowrap">${formatDayLabel(r.dayIdx)}</td>
-            <td class="border border-slate-300 px-2 py-1.5 ${badgeClass}">${r.grain || '-'}</td>
-            <td class="border border-slate-300 px-2 py-1.5">${r.source || '-'}</td>
-            <td class="border border-slate-300 px-2 py-1.5">${pTot || '-'}</td>
-            <td class="border border-slate-300 px-2 py-1.5">${hTot || '-'}</td>
-            <td class="border border-slate-300 px-2 py-1.5 font-bold">${tot || '-'}</td>
-            <td class="border border-slate-300 px-2 py-1.5 font-bold text-right bg-orange-50/60">${dayGrainKg > 0 ? dayGrainKg.toFixed(2) : '-'}</td>
-            <td class="border border-slate-300 px-2 py-1.5 font-semibold text-right">${dayMaltKg > 0 ? dayMaltKg.toFixed(2) : '-'}</td>
-          </tr>
-        `;
-      }).join('');
-
-      document.getElementById('ragiTableFoot').innerHTML = `
-        <tr>
-          <td colspan="4" class="border border-slate-700 px-2 py-2 text-right kn">ಒಟ್ಟು / TOTAL:</td>
-          <td class="border border-slate-700 px-2 py-2">${t.meal.totalP}</td>
-          <td class="border border-slate-700 px-2 py-2">${t.meal.totalH}</td>
-          <td class="border border-slate-700 px-2 py-2">${t.meal.grand}</td>
-          <td class="border border-slate-700 px-2 py-2 text-right bg-orange-700">${sumGrainKg.toFixed(2)} kg</td>
-          <td class="border border-slate-700 px-2 py-2 text-right bg-amber-600 text-slate-950">${sumMaltKg.toFixed(2)} kg</td>
-        </tr>
-      `;
-    }
-
-    // =========================================================================
-    // SUB-REPORT 6: FOOD ITEMS & STOCK REPORT
-    // =========================================================================
-    function resetRationNorms() {
-      document.getElementById('norm_grain_p').value = 100;
-      document.getElementById('norm_grain_h').value = 150;
-      document.getElementById('norm_dal_p').value = 20;
-      document.getElementById('norm_dal_h').value = 30;
-      document.getElementById('norm_oil').value = 6.5;
-      document.getElementById('norm_salt').value = 5;
-      document.getElementById('norm_milk').value = 18;
-      recalculateAll();
-      showToast('Reset to standard Karnataka PM POSHAN norms');
-    }
-
-    function renderFoodItemsReport() {
-      const t = getTotals();
-      const gP = parseFloat(document.getElementById('norm_grain_p')?.value) || 0;
-      const gH = parseFloat(document.getElementById('norm_grain_h')?.value) || 0;
-      const dP = parseFloat(document.getElementById('norm_dal_p')?.value) || 0;
-      const dH = parseFloat(document.getElementById('norm_dal_h')?.value) || 0;
-      const oilN = parseFloat(document.getElementById('norm_oil')?.value) || 0;
-      const saltN = parseFloat(document.getElementById('norm_salt')?.value) || 0;
-      const milkN = parseFloat(document.getElementById('norm_milk')?.value) || 0;
-
-      const riceUsed = (t.riceMealsP * gP + t.riceMealsH * gH) / 1000;
-      const wheatUsed = (t.wheatMealsP * gP + t.wheatMealsH * gH) / 1000;
-      const ragiUsed = (t.ragiMealsP * gP + t.ragiMealsH * gH) / 1000;
-      const dalUsed = (t.meal.totalP * dP + t.meal.totalH * dH) / 1000;
-      const oilUsed = (t.meal.grand * oilN) / 1000;
-      const saltUsed = (t.meal.grand * saltN) / 1000;
-      const milkUsed = (t.milk.grand * milkN) / 1000;
-
-      const items = [
-        { key: 'rice', name: 'ಅಕ್ಕಿ / Rice', unit: 'kg', used: riceUsed, dec: 2 },
-        { key: 'wheat', name: 'ಗೋಧಿ / Wheat', unit: 'kg', used: wheatUsed, dec: 2 },
-        { key: 'ragi', name: 'ರಾಗಿ / Ragi', unit: 'kg', used: ragiUsed, dec: 2 },
-        { key: 'dal', name: 'ತೊಗರಿ ಬೇಳೆ / Tur Dal', unit: 'kg', used: dalUsed, dec: 2 },
-        { key: 'oil', name: 'ಅಡುಗೆ ಎಣ್ಣೆ / Cooking Oil', unit: 'L / kg', used: oilUsed, dec: 2 },
-        { key: 'salt', name: 'ಉಪ್ಪು ಮತ್ತು ಮಸಾಲೆ / Salt & Condiments', unit: 'kg', used: saltUsed, dec: 2 },
-        { key: 'milkPowder', name: 'ಹಾಲಿನ ಪುಡಿ / Milk Powder (Ksheera Bhagya)', unit: 'kg', used: milkUsed, dec: 2 },
-        { key: 'eggs', name: 'ಮೊಟ್ಟೆ / Eggs', unit: 'Nos', used: t.egg.grand, dec: 0 },
-        { key: 'bananas', name: 'ಬಾಳೆಹಣ್ಣು / Bananas', unit: 'Nos', used: t.ban.grand, dec: 0 }
-      ];
-
-      const tbody = document.getElementById('foodItemsTableBody');
-      tbody.innerHTML = items.map(item => {
-        const st = appState.stock[item.key] || { opening: 0, received: 0 };
-        const totalAvail = st.opening + st.received;
-        const closing = totalAvail - item.used;
-        const isNegative = closing < 0;
-
-        return `
-          <tr class="hover:bg-slate-50">
-            <td class="border border-slate-200 px-3 py-2 font-bold text-slate-800 text-left kn">${item.name}</td>
-            <td class="border border-slate-200 px-3 py-2 text-center text-xs font-semibold text-slate-500">${item.unit}</td>
-            <td class="border border-slate-200 px-2 py-1.5 text-right">
-              <input type="number" step="0.01" value="${st.opening}"
-                oninput="updateStock('${item.key}', 'opening', this.value)"
-                class="w-24 px-2 py-1 text-right border border-slate-300 rounded-lg font-semibold text-slate-800">
-            </td>
-            <td class="border border-slate-200 px-2 py-1.5 text-right">
-              <input type="number" step="0.01" value="${st.received}"
-                oninput="updateStock('${item.key}', 'received', this.value)"
-                class="w-24 px-2 py-1 text-right border border-slate-300 rounded-lg font-semibold text-slate-800">
-            </td>
-            <td class="border border-slate-200 px-3 py-2 text-right font-bold text-slate-700">${totalAvail.toFixed(item.dec)}</td>
-            <td class="border border-slate-200 px-3 py-2 text-right font-extrabold text-indigo-700">${item.used.toFixed(item.dec)}</td>
-            <td class="border border-slate-200 px-3 py-2 text-right font-extrabold ${isNegative ? 'text-rose-600 bg-rose-50' : 'text-emerald-700 bg-emerald-50/50'}">
-              ${closing.toFixed(item.dec)}
-            </td>
-          </tr>
-        `;
-      }).join('');
-    }
-
-    function updateStock(key, field, val) {
-      const n = parseFloat(val);
-      if (!appState.stock[key]) appState.stock[key] = { opening: 0, received: 0 };
-      appState.stock[key][field] = isNaN(n) ? 0 : n;
-      saveState();
-      renderFoodItemsReport();
-      if (appState.activeReport === 'milk') renderMilkReport();
-    }
-
-    // =========================================================================
-    // QUICK DAILY ENTRY MODAL & BULK SMART ACTIONS
-    // =========================================================================
-    function openDailyModal(idx) {
-      appState.activeModalRowIndex = idx;
-      const r = appState.rows[idx];
-      document.getElementById('modalDateHeader').textContent = `ದಿನಾಂಕ: ${r.dateStr} (${DAYS_OF_WEEK[r.dayIdx]} / ${DAYS_KANNADA[r.dayIdx]})`;
-      document.getElementById('m_date').value = `${r.dateStr} (${DAYS_OF_WEEK[r.dayIdx]})`;
-      document.getElementById('m_grain').value = r.grain;
-      document.getElementById('m_source').value = r.source;
-
-      document.getElementById('m_meal_p_sc').value = r.meal.p_sc;
-      document.getElementById('m_meal_p_st').value = r.meal.p_st;
-      document.getElementById('m_meal_p_obc').value = r.meal.p_obc;
-      document.getElementById('m_meal_h_sc').value = r.meal.h_sc;
-      document.getElementById('m_meal_h_st').value = r.meal.h_st;
-      document.getElementById('m_meal_h_obc').value = r.meal.h_obc;
-
-      document.getElementById('m_milk_p_sc').value = r.milk.p_sc;
-      document.getElementById('m_milk_p_st').value = r.milk.p_st;
-      document.getElementById('m_milk_p_obc').value = r.milk.p_obc;
-      document.getElementById('m_milk_h_sc').value = r.milk.h_sc;
-      document.getElementById('m_milk_h_st').value = r.milk.h_st;
-      document.getElementById('m_milk_h_obc').value = r.milk.h_obc;
-
-      document.getElementById('m_egg_sc').value = r.egg.sc;
-      document.getElementById('m_egg_st').value = r.egg.st;
-      document.getElementById('m_egg_obc').value = r.egg.obc;
-
-      document.getElementById('m_ban_sc').value = r.ban.sc;
-      document.getElementById('m_ban_st').value = r.ban.st;
-      document.getElementById('m_ban_obc').value = r.ban.obc;
-
-      updateModalPreviewTotals();
-      const modal = document.getElementById('dailyModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeDailyModal() {
-      const modal = document.getElementById('dailyModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-      appState.activeModalRowIndex = null;
-    }
-
-    function updateModalPreviewTotals() {
-      const pSc = numVal(document.getElementById('m_meal_p_sc').value);
-      const pSt = numVal(document.getElementById('m_meal_p_st').value);
-      const pObc = numVal(document.getElementById('m_meal_p_obc').value);
-      const hSc = numVal(document.getElementById('m_meal_h_sc').value);
-      const hSt = numVal(document.getElementById('m_meal_h_st').value);
-      const hObc = numVal(document.getElementById('m_meal_h_obc').value);
-
-      const mkTotal = numVal(document.getElementById('m_milk_p_sc').value) +
-                      numVal(document.getElementById('m_milk_p_st').value) +
-                      numVal(document.getElementById('m_milk_p_obc').value) +
-                      numVal(document.getElementById('m_milk_h_sc').value) +
-                      numVal(document.getElementById('m_milk_h_st').value) +
-                      numVal(document.getElementById('m_milk_h_obc').value);
-
-      const eggTotal = numVal(document.getElementById('m_egg_sc').value) +
-                       numVal(document.getElementById('m_egg_st').value) +
-                       numVal(document.getElementById('m_egg_obc').value);
-
-      const banTotal = numVal(document.getElementById('m_ban_sc').value) +
-                       numVal(document.getElementById('m_ban_st').value) +
-                       numVal(document.getElementById('m_ban_obc').value);
-
-      document.getElementById('m_meal_total_badge').textContent = `Total: ${pSc + pSt + pObc + hSc + hSt + hObc}`;
-      document.getElementById('m_milk_total_badge').textContent = `Total: ${mkTotal}`;
-      document.getElementById('m_supp_total_badge').textContent = `Egg: ${eggTotal} | Banana: ${banTotal}`;
-    }
-
-    function modalCopyMealToMilkAndEgg() {
-      const pSc = numVal(document.getElementById('m_meal_p_sc').value);
-      const pSt = numVal(document.getElementById('m_meal_p_st').value);
-      const pObc = numVal(document.getElementById('m_meal_p_obc').value);
-      const hSc = numVal(document.getElementById('m_meal_h_sc').value);
-      const hSt = numVal(document.getElementById('m_meal_h_st').value);
-      const hObc = numVal(document.getElementById('m_meal_h_obc').value);
-
-      document.getElementById('m_milk_p_sc').value = pSc;
-      document.getElementById('m_milk_p_st').value = pSt;
-      document.getElementById('m_milk_p_obc').value = pObc;
-      document.getElementById('m_milk_h_sc').value = hSc;
-      document.getElementById('m_milk_h_st').value = hSt;
-      document.getElementById('m_milk_h_obc').value = hObc;
-
-      document.getElementById('m_egg_sc').value = pSc + hSc;
-      document.getElementById('m_egg_st').value = pSt + hSt;
-      document.getElementById('m_egg_obc').value = pObc + hObc;
-
-      updateModalPreviewTotals();
-      showToast('Copied Meal counts to Milk & Egg');
-    }
-
-    function modalClearDay() {
-      document.getElementById('m_grain').value = '';
-      document.getElementById('m_source').value = '';
-      ['m_meal_p_sc','m_meal_p_st','m_meal_p_obc','m_meal_h_sc','m_meal_h_st','m_meal_h_obc',
-       'm_milk_p_sc','m_milk_p_st','m_milk_p_obc','m_milk_h_sc','m_milk_h_st','m_milk_h_obc',
-       'm_egg_sc','m_egg_st','m_egg_obc','m_ban_sc','m_ban_st','m_ban_obc'].forEach(id => {
-        document.getElementById(id).value = 0;
-      });
-      updateModalPreviewTotals();
-    }
-
-    function saveDailyModal() {
-      const idx = appState.activeModalRowIndex;
-      if (idx === null) return;
-      const r = appState.rows[idx];
-
-      r.grain = document.getElementById('m_grain').value;
-      r.source = document.getElementById('m_source').value;
-
-      r.meal.p_sc = numVal(document.getElementById('m_meal_p_sc').value);
-      r.meal.p_st = numVal(document.getElementById('m_meal_p_st').value);
-      r.meal.p_obc = numVal(document.getElementById('m_meal_p_obc').value);
-      r.meal.h_sc = numVal(document.getElementById('m_meal_h_sc').value);
-      r.meal.h_st = numVal(document.getElementById('m_meal_h_st').value);
-      r.meal.h_obc = numVal(document.getElementById('m_meal_h_obc').value);
-
-      r.milk.p_sc = numVal(document.getElementById('m_milk_p_sc').value);
-      r.milk.p_st = numVal(document.getElementById('m_milk_p_st').value);
-      r.milk.p_obc = numVal(document.getElementById('m_milk_p_obc').value);
-      r.milk.h_sc = numVal(document.getElementById('m_milk_h_sc').value);
-      r.milk.h_st = numVal(document.getElementById('m_milk_h_st').value);
-      r.milk.h_obc = numVal(document.getElementById('m_milk_h_obc').value);
-
-      r.egg.sc = numVal(document.getElementById('m_egg_sc').value);
-      r.egg.st = numVal(document.getElementById('m_egg_st').value);
-      r.egg.obc = numVal(document.getElementById('m_egg_obc').value);
-
-      r.ban.sc = numVal(document.getElementById('m_ban_sc').value);
-      r.ban.st = numVal(document.getElementById('m_ban_st').value);
-      r.ban.obc = numVal(document.getElementById('m_ban_obc').value);
-
-      closeDailyModal();
-      renderTable();
-      recalculateAll();
-      saveState();
-      showToast(`Saved entry for ${r.dateStr}`);
-    }
-
-    function bulkFillMilkEggFromMeals() {
-      let updatedRows = 0;
-      appState.rows.forEach(r => {
-        const mealSum = r.meal.p_sc + r.meal.p_st + r.meal.p_obc + r.meal.h_sc + r.meal.h_st + r.meal.h_obc;
-        const milkSum = r.milk.p_sc + r.milk.p_st + r.milk.p_obc + r.milk.h_sc + r.milk.h_st + r.milk.h_obc;
-        const eggSum = r.egg.sc + r.egg.st + r.egg.obc;
-
-        if (mealSum > 0 && milkSum === 0) {
-          r.milk = { ...r.meal };
-          updatedRows++;
-        }
-        if (mealSum > 0 && eggSum === 0) {
-          r.egg = {
-            sc: r.meal.p_sc + r.meal.h_sc,
-            st: r.meal.p_st + r.meal.h_st,
-            obc: r.meal.p_obc + r.meal.h_obc
-          };
-        }
-      });
-
-      renderTable();
-      recalculateAll();
-      saveState();
-      showToast(updatedRows > 0 ? `Auto-filled Milk/Egg for ${updatedRows} working days` : 'All working days already have Milk/Egg data');
-    }
-
-    // =========================================================================
-    // CONTEXT-AWARE CSV EXPORT FOR ACTIVE REPORT
-    // =========================================================================
-    function downloadCSVFile(filename, rowsArr) {
-      const { schoolName, talukName, districtName, month, year } = appState.profile;
-      const headerMeta = [
-        [`"${schoolName}"`, `"Taluk: ${talukName}"`, `"District: ${districtName}"`, `"Period: ${MONTH_NAMES[month]} ${year}"`],
-        []
-      ];
-      const csvContent = '\uFEFF' + [...headerMeta, ...rowsArr].map(r => r.join(',')).join('\n');
-      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-    }
-
-    function exportActiveReportCSV() {
-      const { month, year } = appState.profile;
-      const mName = MONTH_NAMES[month];
-      const rep = appState.activeReport;
-      const t = getTotals();
-
-      if (rep === 'attendance') {
-        const rows = [
-          ['Date', 'Day', 'Grain', 'Source', '1-5/8_SC', '1-5/8_ST', '1-5/8_OBC', '1-5/8_Total', '6-7/9-10_SC', '6-7/9-10_ST', '6-7/9-10_OBC', '6-7/9-10_Total', 'Total_SC', 'Total_ST', 'Total_OBC', 'Grand_Total']
-        ];
-        appState.rows.forEach(r => {
-          const pTot = r.meal.p_sc + r.meal.p_st + r.meal.p_obc;
-          const hTot = r.meal.h_sc + r.meal.h_st + r.meal.h_obc;
-          rows.push([r.dateStr, DAYS_OF_WEEK[r.dayIdx], r.grain, r.source, r.meal.p_sc, r.meal.p_st, r.meal.p_obc, pTot, r.meal.h_sc, r.meal.h_st, r.meal.h_obc, hTot, r.meal.p_sc + r.meal.h_sc, r.meal.p_st + r.meal.h_st, r.meal.p_obc + r.meal.h_obc, pTot + hTot]);
-        });
-        rows.push(['TOTAL', `${t.workingDays} Days`, '', '', t.meal.p_sc, t.meal.p_st, t.meal.p_obc, t.meal.totalP, t.meal.h_sc, t.meal.h_st, t.meal.h_obc, t.meal.totalH, t.meal.p_sc + t.meal.h_sc, t.meal.p_st + t.meal.h_st, t.meal.p_obc + t.meal.h_obc, t.meal.grand]);
-        downloadCSVFile(`Attendance_Report_${mName}_${year}.csv`, rows);
-      } else if (rep === 'egg_banana') {
-        const eggRate = parseFloat(document.getElementById('rate_egg')?.value) || 0;
-        const banRate = parseFloat(document.getElementById('rate_banana')?.value) || 0;
-        const rows = [['Date', 'Day', 'Source', 'Egg_SC', 'Egg_ST', 'Egg_OBC', 'Egg_Total', 'Banana_SC', 'Banana_ST', 'Banana_OBC', 'Banana_Total', 'Combined_Total', 'Est_Cost_INR']];
-        let costSum = 0;
-        appState.rows.forEach(r => {
-          const eTot = r.egg.sc + r.egg.st + r.egg.obc;
-          const bTot = r.ban.sc + r.ban.st + r.ban.obc;
-          const cost = (eTot * eggRate) + (bTot * banRate);
-          costSum += cost;
-          rows.push([r.dateStr, DAYS_OF_WEEK[r.dayIdx], r.source, r.egg.sc, r.egg.st, r.egg.obc, eTot, r.ban.sc, r.ban.st, r.ban.obc, bTot, eTot + bTot, cost.toFixed(2)]);
-        });
-        rows.push(['TOTAL', '', '', t.egg.sc, t.egg.st, t.egg.obc, t.egg.grand, t.ban.sc, t.ban.st, t.ban.obc, t.ban.grand, t.egg.grand + t.ban.grand, costSum.toFixed(2)]);
-        downloadCSVFile(`Egg_Banana_Report_${mName}_${year}.csv`, rows);
-      } else if (rep === 'milk') {
-        const normG = parseFloat(document.getElementById('milk_report_norm')?.value) || 18;
-        const rows = [['Date', 'Day', '1-5/8_SC', '1-5/8_ST', '1-5/8_OBC', '6-7/9-10_SC', '6-7/9-10_ST', '6-7/9-10_OBC', 'Total_Milk', 'Powder_kg']];
-        appState.rows.forEach(r => {
-          const mTot = r.milk.p_sc + r.milk.p_st + r.milk.p_obc + r.milk.h_sc + r.milk.h_st + r.milk.h_obc;
-          rows.push([r.dateStr, DAYS_OF_WEEK[r.dayIdx], r.milk.p_sc, r.milk.p_st, r.milk.p_obc, r.milk.h_sc, r.milk.h_st, r.milk.h_obc, mTot, ((mTot * normG) / 1000).toFixed(2)]);
-        });
-        rows.push(['TOTAL', `${t.milkDays} Days`, t.milk.p_sc, t.milk.p_st, t.milk.p_obc, t.milk.h_sc, t.milk.h_st, t.milk.h_obc, t.milk.grand, ((t.milk.grand * normG) / 1000).toFixed(2)]);
-        downloadCSVFile(`Milk_Report_${mName}_${year}.csv`, rows);
-      } else if (rep === 'ragi') {
-        const gP = parseFloat(document.getElementById('ragi_norm_p')?.value) || 100;
-        const gH = parseFloat(document.getElementById('ragi_norm_h')?.value) || 150;
-        const maltNorm = parseFloat(document.getElementById('ragi_malt_norm')?.value) || 15;
-        const rows = [['Date', 'Day', 'Grain', 'Source', '1-5/8_Count', '6-7/9-10_Count', 'Total_Count', 'Grain_kg', 'Ragi_Malt_kg']];
-        let gSum = 0, mSum = 0;
-        appState.rows.forEach(r => {
-          const pTot = r.meal.p_sc + r.meal.p_st + r.meal.p_obc;
-          const hTot = r.meal.h_sc + r.meal.h_st + r.meal.h_obc;
-          const tot = pTot + hTot;
-          const gKg = tot > 0 ? ((pTot * gP + hTot * gH) / 1000) : 0;
-          const mKg = (tot * maltNorm) / 1000;
-          gSum += gKg; mSum += mKg;
-          rows.push([r.dateStr, DAYS_OF_WEEK[r.dayIdx], r.grain, r.source, pTot, hTot, tot, gKg.toFixed(2), mKg.toFixed(2)]);
-        });
-        rows.push(['TOTAL', '', '', '', t.meal.totalP, t.meal.totalH, t.meal.grand, gSum.toFixed(2), mSum.toFixed(2)]);
-        downloadCSVFile(`Ragi_Grain_Report_${mName}_${year}.csv`, rows);
-      } else if (rep === 'food_items') {
-        const gP = parseFloat(document.getElementById('norm_grain_p')?.value) || 0;
-        const gH = parseFloat(document.getElementById('norm_grain_h')?.value) || 0;
-        const dP = parseFloat(document.getElementById('norm_dal_p')?.value) || 0;
-        const dH = parseFloat(document.getElementById('norm_dal_h')?.value) || 0;
-        const oilN = parseFloat(document.getElementById('norm_oil')?.value) || 0;
-        const saltN = parseFloat(document.getElementById('norm_salt')?.value) || 0;
-        const milkN = parseFloat(document.getElementById('norm_milk')?.value) || 0;
-
-        const defs = [
-          ['Rice', 'kg', 'rice', (t.riceMealsP * gP + t.riceMealsH * gH) / 1000],
-          ['Wheat', 'kg', 'wheat', (t.wheatMealsP * gP + t.wheatMealsH * gH) / 1000],
-          ['Ragi', 'kg', 'ragi', (t.ragiMealsP * gP + t.ragiMealsH * gH) / 1000],
-          ['Tur Dal', 'kg', 'dal', (t.meal.totalP * dP + t.meal.totalH * dH) / 1000],
-          ['Cooking Oil', 'L/kg', 'oil', (t.meal.grand * oilN) / 1000],
-          ['Salt & Condiments', 'kg', 'salt', (t.meal.grand * saltN) / 1000],
-          ['Milk Powder', 'kg', 'milkPowder', (t.milk.grand * milkN) / 1000],
-          ['Eggs', 'Nos', 'eggs', t.egg.grand],
-          ['Bananas', 'Nos', 'bananas', t.ban.grand]
-        ];
-        const rows = [['Food_Item', 'Unit', 'Opening', 'Received', 'Total_Available', 'Consumed', 'Closing_Balance']];
-        defs.forEach(([label, unit, key, used]) => {
-          const st = appState.stock[key] || { opening: 0, received: 0 };
-          const avail = st.opening + st.received;
-          rows.push([`"${label}"`, unit, st.opening, st.received, avail.toFixed(2), used.toFixed(2), (avail - used).toFixed(2)]);
-        });
-        downloadCSVFile(`Food_Items_Stock_${mName}_${year}.csv`, rows);
+      const order = ['dual', 'kn', 'en'];
+      const next = order[(order.indexOf(state.langMode) + 1) % order.length];
+      state.langMode = next;
+      document.body.classList.remove('lang-dual', 'lang-kn-only', 'lang-en-only');
+      if (next === 'kn') {
+        document.body.classList.add('lang-kn-only');
+        document.getElementById('langLabel').textContent = 'ಕನ್ನಡ ಮಾತ್ರ';
+      } else if (next === 'en') {
+        document.body.classList.add('lang-en-only');
+        document.getElementById('langLabel').textContent = 'English Only';
       } else {
-        const rows = [[
-          'Date', 'Day', 'Grain', 'Source',
-          'Meal_1-5/8_SC', 'Meal_1-5/8_ST', 'Meal_1-5/8_OBC',
-          'Meal_6-7/9-10_SC', 'Meal_6-7/9-10_ST', 'Meal_6-7/9-10_OBC', 'Meal_Total',
-          'Milk_1-5/8_SC', 'Milk_1-5/8_ST', 'Milk_1-5/8_OBC',
-          'Milk_6-7/9-10_SC', 'Milk_6-7/9-10_ST', 'Milk_6-7/9-10_OBC', 'Milk_Total',
-          'Egg_SC', 'Egg_ST', 'Egg_OBC', 'Egg_Total',
-          'Banana_SC', 'Banana_ST', 'Banana_OBC', 'Banana_Total'
-        ]];
-        appState.rows.forEach(r => {
-          const mTot = r.meal.p_sc + r.meal.p_st + r.meal.p_obc + r.meal.h_sc + r.meal.h_st + r.meal.h_obc;
-          const kTot = r.milk.p_sc + r.milk.p_st + r.milk.p_obc + r.milk.h_sc + r.milk.h_st + r.milk.h_obc;
-          const eTot = r.egg.sc + r.egg.st + r.egg.obc;
-          const bTot = r.ban.sc + r.ban.st + r.ban.obc;
-          rows.push([r.dateStr, DAYS_OF_WEEK[r.dayIdx], r.grain, r.source, r.meal.p_sc, r.meal.p_st, r.meal.p_obc, r.meal.h_sc, r.meal.h_st, r.meal.h_obc, mTot, r.milk.p_sc, r.milk.p_st, r.milk.p_obc, r.milk.h_sc, r.milk.h_st, r.milk.h_obc, kTot, r.egg.sc, r.egg.st, r.egg.obc, eTot, r.ban.sc, r.ban.st, r.ban.obc, bTot]);
-        });
-        rows.push(['GRAND TOTAL', `${t.workingDays} Days`, '', '', t.meal.p_sc, t.meal.p_st, t.meal.p_obc, t.meal.h_sc, t.meal.h_st, t.meal.h_obc, t.meal.grand, t.milk.p_sc, t.milk.p_st, t.milk.p_obc, t.milk.h_sc, t.milk.h_st, t.milk.h_obc, t.milk.grand, t.egg.sc, t.egg.st, t.egg.obc, t.egg.grand, t.ban.sc, t.ban.st, t.ban.obc, t.ban.grand]);
-        downloadCSVFile(`Akshara_Dasoha_MIS_${mName}_${year}.csv`, rows);
+        document.body.classList.add('lang-dual');
+        document.getElementById('langLabel').textContent = 'Dual: ಕನ್ನಡ + EN';
+      }
+      saveState();
+    }
+
+    function switchReport(reportId) {
+      state.activeReport = reportId;
+      document.querySelectorAll('.report-panel').forEach((el) => {
+        el.classList.add('hidden');
+        el.classList.add('print-hidden-report');
+      });
+      const activePanel = document.getElementById(`report-${reportId}`); if (activePanel) { activePanel.classList.remove('hidden'); activePanel.classList.remove('print-hidden-report'); }  document.querySelectorAll('.report-tab').forEach((btn) => { btn.className = 'report-tab px-3.5 py-2 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition kn'; }); const activeTab = document.getElementById(`tab-${reportId}`);
+      if (activeTab) {
+        activeTab.className = 'report-tab px-3.5 py-2 rounded-lg text-xs font-bold bg-white text-indigo-900 shadow-xs transition kn';
       }
 
-      showToast(`Exported ${rep.replace('_', ' ')} CSV`);
+      const titleMap = {
+        mis: 'ಶಾಲಾ ಮಾಸಿಕ ( ಎಂ.ಐ.ಎಸ್ ) ವರದಿ / Monthly MIS Report',
+        attendance: 'ಮಾಸಿಕ ಹಾಜರಾತಿ ವರದಿ / Monthly Attendance Report',
+        egg_banana: 'ಮೊಟ್ಟೆ ಮತ್ತು ಬಾಳೆಹಣ್ಣು ವರದಿ / Egg & Banana Report',
+        milk: 'ಕ್ಷೀರ ಭಾಗ್ಯ (ಹಾಲು) ವರದಿ / Ksheera Bhagya Milk Report',
+        ragi: 'ರಾಗಿ / ಧಾನ್ಯ ಬಳಕೆ ವರದಿ / Grain Utilization Report',
+        food_items: 'ಆಹಾರ ಸಾಮಗ್ರಿ ಪ್ರಮಾಣ ವರದಿ / Food Items Report'
+      };
+      document.getElementById('printReportTitle').textContent = titleMap[reportId] || titleMap.mis;
+      saveState();
+      renderSecondaryReports();
     }
 
-    window.addEventListener('DOMContentLoaded', initApp);
-  </script>
-</body>
-</html>
+    function computeTotals() {
+      const periodMap = ensurePeriodData();
+      const totalDays = getDaysInMonth(state.profile.year, state.profile.month);
+
+      const summary = {
+        activeDays: 0,
+        grainDays: { Rice: 0, Wheat: 0, Ragi: 0 },
+        sourceDays: { GOVT: 0, APF: 0 },
+        meal: { p_sc: 0, p_st: 0, p_obc: 0, h_sc: 0, h_st: 0, h_obc: 0, p_tot: 0, h_tot: 0, sc: 0, st: 0, obc: 0, grand: 0 },
+        milk: { p_sc: 0, p_st: 0, p_obc: 0, h_sc: 0, h_st: 0, h_obc: 0, p_tot: 0, h_tot: 0, sc: 0, st: 0, obc: 0, grand: 0 },
+        egg:  { sc: 0, st: 0, obc: 0, grand: 0 },
+        ban:  { sc: 0, st: 0, obc: 0, grand: 0 },
+        rows: []
+      };
+
+      for (let d = 1; d <= totalDays; d++) {
+        const r = periodMap[d];
+        const m = r.meal;
+        const k = r.milk;
+        const e = r.egg;
+        const b = r.ban;
+
+        const mPTot = m.p_sc + m.p_st + m.p_obc;
+        const mHTot = m.h_sc + m.h_st + m.h_obc;
+        const mTot = mPTot + mHTot;
+
+        const kPTot = k.p_sc + k.p_st + k.p_obc;
+        const kHTot = k.h_sc + k.h_st + k.h_obc;
+        const kTot = kPTot + kHTot;
+
+        const eTot = e.sc + e.st + e.obc;
+        const bTot = b.sc + b.st + b.obc;
+
+        if (mTot > 0 || kTot > 0 || eTot > 0 || bTot > 0 || r.grain) {
+          if (mTot > 0) summary.activeDays += 1;
+          if (r.grain && summary.grainDays[r.grain] !== undefined && mTot > 0) {
+            summary.grainDays[r.grain] += 1;
+          }
+          if (r.source && summary.sourceDays[r.source] !== undefined && mTot > 0) {
+            summary.sourceDays[r.source] += 1;
+          }
+        }
+
+        summary.meal.p_sc += m.p_sc; summary.meal.p_st += m.p_st; summary.meal.p_obc += m.p_obc;
+        summary.meal.h_sc += m.h_sc; summary.meal.h_st += m.h_st; summary.meal.h_obc += m.h_obc;
+        summary.meal.p_tot += mPTot; summary.meal.h_tot += mHTot;
+        summary.meal.sc += m.p_sc + m.h_sc;
+        summary.meal.st += m.p_st + m.h_st;
+        summary.meal.obc += m.p_obc + m.h_obc;
+        summary.meal.grand += mTot;
+
+        summary.milk.p_sc += k.p_sc; summary.milk.p_st += k.p_st; summary.milk.p_obc += k.p_obc;
+        summary.milk.h_sc += k.h_sc; summary.milk.h_st += k.h_st; summary.milk.h_obc += k.h_obc;
+        summary.milk.p_tot += kPTot; summary.milk.h_tot += kHTot;
+        summary.milk.sc += k.p_sc + k.h_sc;
+        summary.milk.st += k.p_st + k.h_st;
+        summary.milk.obc += k.p_obc + k.h_obc;
+        summary.milk.grand += kTot;
+
+        summary.egg.sc += e.sc; summary.egg.st += e.st; summary.egg.obc += e.obc; summary.egg.grand += eTot;
+        summary.ban.sc += b.sc; summary.ban.st += b.st; summary.ban.obc += b.obc; summary.ban.grand += bTot;
+
+        summary.rows.push({
+          day: d,
+          dateStr: formatDisplayDate(state.profile.year, state.profile.month, d),
+          dow: new Date(state.profile.year, state.profile.month, d).getDay(),
+          rec: r,
+          mPTot, mHTot, mTot,
+          kPTot, kHTot, kTot,
+          eTot, bTot
+        });
+      }
+
+      return summary;
+    }
+
+    function updateKPIs(s) {
+      document.getElementById('kpi_days').textContent = s.activeDays;
+      document.getElementById('kpi_grain_split').textContent =
+        `Rice: ${s.grainDays.Rice} \vert{} Wheat:${s.grainDays.Wheat} | Ragi: ${s.grainDays.Ragi}`;  document.getElementById('kpi_meals').textContent = s.meal.grand.toLocaleString('en-IN'); document.getElementById('kpi_meals_split').textContent = `1-5/8: ${s.meal.p_tot.toLocaleString('en-IN')} | 6-7/9-10: ${s.meal.h_tot.toLocaleString('en-IN')}`;  document.getElementById('kpi_milk').textContent = s.milk.grand.toLocaleString('en-IN'); const powderKg = ((s.milk.p_tot * 0.018) + (s.milk.h_tot * 0.018)); document.getElementById('kpi_milk_powder').textContent = `Powder: ${powderKg.toFixed(2)} kg`;
+
+      document.getElementById('kpi_eggs').textContent = s.egg.grand.toLocaleString('en-IN');
+      document.getElementById('kpi_eggs_cat').textContent = `SC:${s.egg.sc} ST:${s.egg.st} OBC:${s.egg.obc}`;  document.getElementById('kpi_bananas').textContent = s.ban.grand.toLocaleString('en-IN'); document.getElementById('kpi_ban_cat').textContent = `SC:${s.ban.sc} ST:${s.ban.st} OBC:${s.ban.obc}`;
+
+      document.getElementById('kpi_cat_sc').textContent = s.meal.sc.toLocaleString('en-IN');
+      document.getElementById('kpi_cat_st').textContent = s.meal.st.toLocaleString('en-IN');
+      document.getElementById('kpi_cat_obc').textContent = s.meal.obc.toLocaleString('en-IN');
+    }
+
+    function numInputHtml(day, section, field, val, extraClass = '') {
+      const safeVal = val || 0;
+      return `<input type="number" min="0" value="${safeVal}" data-day="${day}" data-section="${section}" data-field="${field}"
+        onchange="handleCellChange(this)"
+        class="w-11 px-1 py-1 text-center font-semibold text-slate-800 bg-transparent border border-transparent hover:border-slate-300 focus:border-indigo-500 focus:bg-white rounded ${extraClass}" />`;
+    }
+
+    function renderMISTable(s) {
+      const tbody = document.getElementById('misTableBody');
+      const tfoot = document.getElementById('misTableFoot');
+
+      tbody.innerHTML = s.rows.map((row) => {
+        const { day, dateStr, dow, rec, mPTot, mHTot, mTot, kTot } = row;
+        const isSun = dow === 0;
+        const isSat = dow === 6;
+        const rowBg = isSun ? 'bg-rose-50/80' : (isSat ? 'bg-amber-50/50' : 'bg-white hover:bg-slate-50/80');
+        const stickyBg = isSun ? 'bg-rose-100/90' : (isSat ? 'bg-amber-100/70' : 'bg-white');
+
+        return `
+          <tr class="${rowBg} border-b border-slate-200 transition">
+            <td class="border border-slate-300 px-1.5 py-1 sticky left-0 z-10 ${stickyBg} sticky-col font-bold text-slate-800 whitespace-nowrap">
+              <button type="button" onclick="openDailyModal(${day})" title="Open quick entry modal"
+                class="px-1.5 py-0.5 rounded bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-[11px] font-bold transition">
+                ${dateStr}
+              </button>
+            </td>
+            <td class="border border-slate-300 px-1.5 py-1 whitespace-nowrap font-semibold ${isSun ? 'text-rose-700' : 'text-slate-700'}">
+              <span class="kn">${DAY_KN[dow]}</span><br><span class="text-[10px] text-slate-400 en-sub">${DAY_EN[dow].slice(0, 3)}</span>
+            </td>
+            <td class="border border-slate-300 px-1 py-1">
+              <select data-day="${day}" data-section="meta" data-field="grain" onchange="handleCellChange(this)"
+                class="w-full py-1 px-0.5 rounded bg-transparent text-[11px] font-bold text-slate-700 focus:bg-white focus:ring-1 focus:ring-indigo-500">
+                <option value="" ${rec.grain === '' ? 'selected' : ''}>--</option>
+                <option value="Rice" ${rec.grain === 'Rice' ? 'selected' : ''}>Rice</option>
+                <option value="Wheat" ${rec.grain === 'Wheat' ? 'selected' : ''}>Wheat</option>
+                <option value="Ragi" ${rec.grain === 'Ragi' ? 'selected' : ''}>Ragi</option>
+              </select>
+            </td>
+            <td class="border border-slate-300 px-1 py-1">
+              <select data-day="${day}" data-section="meta" data-field="source" onchange="handleCellChange(this)"
+                class="w-full py-1 px-0.5 rounded bg-transparent text-[11px] font-bold text-slate-700 focus:bg-white focus:ring-1 focus:ring-indigo-500">
+                <option value="" ${rec.source === '' ? 'selected' : ''}>--</option>
+                <option value="GOVT" ${rec.source === 'GOVT' ? 'selected' : ''}>GOVT</option>
+                <option value="APF" ${rec.source === 'APF' ? 'selected' : ''}>APF</option>
+              </select>
+            </td>
+
+            <!-- Meals -->
+            <td class="border border-slate-300 px-0.5 py-1 bg-blue-50/25">${numInputHtml(day, 'meal', 'p_sc', rec.meal.p_sc)}</td>
+            <td class="border border-slate-300 px-0.5 py-1 bg-blue-50/25">${numInputHtml(day, 'meal', 'p_st', rec.meal.p_st)}</td>
+            <td class="border border-slate-300 px-0.5 py-1 bg-blue-50/25">${numInputHtml(day, 'meal', 'p_obc', rec.meal.p_obc)}</td>
+            <td class="border border-slate-300 px-0.5 py-1 bg-blue-50/40">${numInputHtml(day, 'meal', 'h_sc', rec.meal.h_sc)}</td>
+            <td class="border border-slate-300 px-0.5 py-1 bg-blue-50/40">${numInputHtml(day, 'meal', 'h_st', rec.meal.h_st)}</td>
+            <td class="border border-slate-300 px-0.5 py-1 bg-blue-50/40">${numInputHtml(day, 'meal', 'h_obc', rec.meal.h_obc)}</td>
+            <td class="border border-slate-300 px-1.5 py-1 bg-blue-100/70 font-extrabold text-blue-950">${mTot}</td>
+
+            <!-- Milk -->
+            <td class="border border-slate-300 px-0.5 py-1 bg-amber-50/25">${numInputHtml(day, 'milk', 'p_sc', rec.milk.p_sc)}</td>
+            <td class="border border-slate-300 px-0.5 py-1 bg-amber-50/25">${numInputHtml(day, 'milk', 'p_st', rec.milk.p_st)}</td>
+            <td class="border border-slate-300 px-0.5 py-1 bg-amber-50/25">${numInputHtml(day, 'milk', 'p_obc', rec.milk.p_obc)}</td>
+            <td class="border border-slate-300 px-0.5 py-1 bg-amber-50/40">${numInputHtml(day, 'milk', 'h_sc', rec.milk.h_sc)}</td>
+            <td class="border border-slate-300 px-0.5 py-1 bg-amber-50/40">${numInputHtml(day, 'milk', 'h_st', rec.milk.h_st)}</td>
+            <td class="border border-slate-300 px-0.5 py-1 bg-amber-50/40">${numInputHtml(day, 'milk', 'h_obc', rec.milk.h_obc)}</td>
+            <td class="border border-slate-300 px-1.5 py-1 bg-amber-100/70 font-extrabold text-amber-950">${kTot}</td>
+
+            <!-- Egg -->
+            <td class="border border-slate-300 px-0.5 py-1 bg-emerald-50/30">${numInputHtml(day, 'egg', 'sc', rec.egg.sc)}</td>
+            <td class="border border-slate-300 px-0.5 py-1 bg-emerald-50/30">${numInputHtml(day, 'egg', 'st', rec.egg.st)}</td>
+            <td class="border border-slate-300 px-0.5 py-1 bg-emerald-50/30">${numInputHtml(day, 'egg', 'obc', rec.egg.obc)}</td>
+
+            <!-- Banana -->
+            <td class="border border-slate-300 px-0.5 py-1 bg-yellow-50/30">${numInputHtml(day, 'ban', 'sc', rec.ban.sc)}</td>
+            <td class="border border-slate-300 px-0.5 py-1 bg-yellow-50/30">${numInputHtml(day, 'ban', 'st', rec.ban.st)}</td>
+            <td class="border border-slate-300 px-0.5 py-1 bg-yellow-50/30">${numInputHtml(day, 'ban', 'obc', rec.ban.obc)}</td>
+          </tr>
+        `;
+      }).join('');
+
+      tfoot.innerHTML = `
+        <tr>
+          <td colspan="4" class="border border-slate-500 px-2 py-2 text-right kn">ಒಟ್ಟು ಮೊತ್ತ / Monthly Total (${s.activeDays} Days)</td>
+          <td class="border border-slate-500 px-1 py-2 bg-blue-100">${s.meal.p_sc}</td>
+          <td class="border border-slate-500 px-1 py-2 bg-blue-100">${s.meal.p_st}</td>
+          <td class="border border-slate-500 px-1 py-2 bg-blue-100">${s.meal.p_obc}</td>
+          <td class="border border-slate-500 px-1 py-2 bg-blue-100">${s.meal.h_sc}</td>
+          <td class="border border
