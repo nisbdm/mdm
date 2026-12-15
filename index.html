@@ -45,13 +45,13 @@
 
     @media print {
       @page {
-        size: A4 landscape;
+        size: A4 portrait;
         margin: 5mm;
       }
       body {
         background: #fff !important;
         color: #000 !important;
-        font-size: 8.5px !important;
+        font-size: 7.5px !important;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
@@ -76,14 +76,16 @@
       table.report-table {
         width: 100% !important;
         border-collapse: collapse !important;
-        font-size: 8px !important;
+        font-size: 7px !important;
+        table-layout: fixed;
+        word-wrap: break-word;
       }
       table.mis-table th,
       table.mis-table td,
       table.report-table th,
       table.report-table td {
         border: 1px solid #1e293b !important;
-        padding: 1.5px 2.5px !important;
+        padding: 1px 1.5px !important;
         text-align: center !important;
       }
       table.report-table td.text-left,
@@ -103,7 +105,7 @@
         padding: 0 !important;
         width: 100% !important;
         text-align: center !important;
-        font-size: 8px !important;
+        font-size: 7px !important;
         font-weight: 600;
         color: #000 !important;
         appearance: none;
@@ -391,7 +393,7 @@
             <span>📊</span> Export Report CSV
           </button>
           <button onclick="window.print()" class="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-indigo-950 text-xs font-extrabold shadow-md flex items-center gap-1.5 transition">
-            <span>🖨️</span> Print A4 Report
+            <span>🖨️</span> Print A4 Portrait
           </button>
         </div>
       </div>
@@ -714,11 +716,11 @@
   </main>
 
   <footer class="bg-white border-t border-slate-200 py-3.5 px-4 text-center text-xs text-slate-500 no-print">
-    ಅಕ್ಷರ ದಾಸೋಹ (PM POSHAN Karnataka) • Offline Browser Storage (`localStorage`) • A4 Landscape Print & CSV Export Ready
+    ಅಕ್ಷರ ದಾಸೋಹ (PM POSHAN Karnataka) • Offline Browser Storage (`localStorage`) • A4 Portrait Print & CSV Export Ready
   </footer>
 
   <script>
-    const STORAGE_KEY = 'pm_poshan_ka_mis_v3_apf_govt';
+    const STORAGE_KEY = 'pm_poshan_ka_mis_v4_portrait';
     const MONTH_NAMES = [
       'January', 'February', 'March', 'April', 'May', 'June',
       'July', 'August', 'September', 'October', 'November', 'December'
@@ -1111,7 +1113,7 @@
 
         const eTot = e.sc + e.st + e.obc;
         const bTot = b.sc + b.st + b.obc;
-        const src = r.source === 'APF' ? 'APF' : (r.source === 'GOVT' ? 'GOVT' : 'GOVT');
+        const src = r.source === 'APF' ? 'APF' : 'GOVT';
 
         const dayGovtEgg = src === 'GOVT' ? eTot : 0;
         const dayApfEgg  = src === 'APF'  ? eTot : 0;
