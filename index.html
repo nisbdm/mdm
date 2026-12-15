@@ -375,7 +375,7 @@
               <span class="text-xs text-indigo-200 font-medium">ಅಕ್ಷರ ದಾಸೋಹ (Akshara Dasoha Multi-Report Suite)</span>
             </div>
             <h1 class="text-lg sm:text-xl font-extrabold tracking-tight mt-1 kn">
-              ಶಾಲಾ ಶಿಕ್ಷಣ ಇಲಾಖೆ, ಪಿಎಂ ಪೋಷಣ್ ನಿರ್ಮಾಣ್ ಯೋಜನೆ (ಅಕ್ಷರ ದಾಸೋಹ)
+              ಶಾಲಾ ಶಿಕ್ಷಣ ಇಲಾಖೆ, ಪಿಎಂ ಪೋಷಣೆ ನಿರ್ಮಾಣ್ ಯೋಜನೆ (ಅಕ್ಷರ ದಾಸೋಹ)
             </h1>
             <p class="text-xs text-indigo-200">Department of School Education • Badami / Bagalkot • MIS, Milk & Ragi Malt, Egg/Banana (GOVT & APF), Food Grains & Expenditure</p>
           </div>
@@ -405,7 +405,7 @@
 
     <!-- Official Print Header (Visible ONLY when printing) -->
     <div class="hidden print-only text-center mb-2 border-b-2 border-black pb-1.5">
-      <h2 class="text-sm font-bold kn">ಶಾಲಾ ಶಿಕ್ಷಣ ಇಲಾಖೆ, ಪಿಎಂ ಪೋಷಣ್ ನಿರ್ಮಾಣ್ ಯೋಜನೆ (ಅಕ್ಷರ ದಾಸೋಹ), ತಾಲ್ಲೂಕು ಪಂಚಾಯತ <span id="printTalukTop">ಬಾದಾಮಿ</span></h2>
+      <h2 class="text-sm font-bold kn">ಶಾಲಾ ಶಿಕ್ಷಣ ಇಲಾಖೆ, ಪಿಎಂ ಪೋಷಣೆ ನಿರ್ಮಾಣ್ ಯೋಜನೆ (ಅಕ್ಷರ ದಾಸೋಹ), ತಾಲ್ಲೂಕು ಪಂಚಾಯತ <span id="printTalukTop">ಬಾದಾಮಿ</span></h2>
       <h3 class="text-xs font-bold kn" id="printReportTitle">ಶಾಲಾ ಮಾಸಿಕ ( ಎಂ.ಐ.ಎಸ್ ) ವರದಿ</h3>
       <div class="flex justify-between items-center text-[10px] font-bold mt-1 px-2">
         <span class="kn">ಶಾಲೆಯ ಹೆಸರು: <span id="printSchoolName">ಸರಕಾರಿ ಹಿರಿಯ ಪ್ರಾಥಮಿಕ ಶಾಲೆ ಕರ್ಲಕೊಪ್ಪ</span></span>
@@ -479,40 +479,84 @@
       </div>
 
       <!-- Opening Stock & Balance Bar -->
-      <div class="mt-4 pt-4 border-t border-slate-100">
-        <p class="text-xs font-bold text-slate-700 mb-2.5 kn">ಆರಂಭಿಕ ಶಿಲ್ಕು ವಿವರ / Opening Stock & Balances (ಆರಂಭಿಕ ಶಿಲ್ಕು)</p>
-        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2.5 text-xs">
+      <div class="mt-4 pt-4 border-t border-slate-100 space-y-3">
+        <p class="text-xs font-bold text-slate-700 kn">ಆರಂಭಿಕ ಶಿಲ್ಕು ವಿವರ / Opening Stock & Balances (ಆರಂಭಿಕ ಶಿಲ್ಕು)</p>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
           <div>
-            <label class="block text-[11px] font-semibold text-slate-500 mb-1">ಹಾಲಿನ ಪುಡಿ (kg)</label>
+            <label class="block text-[11px] font-semibold text-slate-500 mb-1">ಹಾಲಿನ ಪುಡಿ / Milk Powder (kg)</label>
             <input type="number" step="0.001" id="op_milk_powder" onchange="handleOpeningChange()" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg font-bold text-slate-800">
           </div>
           <div>
-            <label class="block text-[11px] font-semibold text-slate-500 mb-1">ಸಾದಿಲ್ವಾರು (₹)</label>
-            <input type="number" step="0.01" id="op_sadilwaru" onchange="handleOpeningChange()" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg font-bold text-slate-800">
-          </div>
-          <div>
-            <label class="block text-[11px] font-semibold text-slate-500 mb-1">ರಾಗಿ ಮಾಲ್ಟ್ (kg)</label>
+            <label class="block text-[11px] font-semibold text-slate-500 mb-1">ರಾಗಿ ಮಾಲ್ಟ್ / Ragi Malt (kg)</label>
             <input type="number" step="0.001" id="op_ragi_malt" onchange="handleOpeningChange()" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg font-bold text-slate-800">
           </div>
           <div>
-            <label class="block text-[11px] font-semibold text-slate-500 mb-1">ಅಕ್ಕಿ / Rice (kg)</label>
-            <input type="number" step="0.001" id="op_rice" onchange="handleOpeningChange()" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg font-bold text-slate-800">
-          </div>
-          <div>
-            <label class="block text-[11px] font-semibold text-slate-500 mb-1">ಗೋಧಿ / Wheat (kg)</label>
-            <input type="number" step="0.001" id="op_wheat" onchange="handleOpeningChange()" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg font-bold text-slate-800">
-          </div>
-          <div>
-            <label class="block text-[11px] font-semibold text-slate-500 mb-1">ಬೇಳೆ / Dal (kg)</label>
-            <input type="number" step="0.001" id="op_dal" onchange="handleOpeningChange()" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg font-bold text-slate-800">
-          </div>
-          <div>
-            <label class="block text-[11px] font-semibold text-slate-500 mb-1">ಎಣ್ಣೆ / Oil (kg)</label>
-            <input type="number" step="0.001" id="op_oil" onchange="handleOpeningChange()" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg font-bold text-slate-800">
+            <label class="block text-[11px] font-semibold text-slate-500 mb-1">ಸಾದಿಲ್ವಾರು / Sadilwaru (₹)</label>
+            <input type="number" step="0.01" id="op_sadilwaru" onchange="handleOpeningChange()" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg font-bold text-slate-800">
           </div>
           <div>
             <label class="block text-[11px] font-semibold text-slate-500 mb-1">ಮಾಸಿಕ ದಾಖಲಾತಿ / Enrolment</label>
             <input type="number" min="0" id="op_enrolment" onchange="handleOpeningChange()" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg font-bold text-slate-800">
+          </div>
+        </div>
+
+        <!-- Separate 1-5/8 and 6-8/9-10 Opening Balances for Rice, Wheat, Dal, Oil -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3 text-xs pt-1">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5">
+            <p class="font-bold text-slate-800 mb-1.5 kn">ಅಕ್ಕಿ / Rice (kg)</p>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[10px] font-semibold text-slate-500 mb-0.5">1–5 / 8</label>
+                <input type="number" step="0.001" id="op_rice_p" onchange="handleOpeningChange()" class="w-full px-2 py-1 bg-white border border-slate-300 rounded-lg font-bold text-slate-800">
+              </div>
+              <div>
+                <label class="block text-[10px] font-semibold text-slate-500 mb-0.5">6–8 / 9–10</label>
+                <input type="number" step="0.001" id="op_rice_h" onchange="handleOpeningChange()" class="w-full px-2 py-1 bg-white border border-slate-300 rounded-lg font-bold text-slate-800">
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5">
+            <p class="font-bold text-slate-800 mb-1.5 kn">ಗೋಧಿ / Wheat (kg)</p>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[10px] font-semibold text-slate-500 mb-0.5">1–5 / 8</label>
+                <input type="number" step="0.001" id="op_wheat_p" onchange="handleOpeningChange()" class="w-full px-2 py-1 bg-white border border-slate-300 rounded-lg font-bold text-slate-800">
+              </div>
+              <div>
+                <label class="block text-[10px] font-semibold text-slate-500 mb-0.5">6–8 / 9–10</label>
+                <input type="number" step="0.001" id="op_wheat_h" onchange="handleOpeningChange()" class="w-full px-2 py-1 bg-white border border-slate-300 rounded-lg font-bold text-slate-800">
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5">
+            <p class="font-bold text-slate-800 mb-1.5 kn">ಬೇಳೆ / Dal (kg)</p>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[10px] font-semibold text-slate-500 mb-0.5">1–5 / 8</label>
+                <input type="number" step="0.001" id="op_dal_p" onchange="handleOpeningChange()" class="w-full px-2 py-1 bg-white border border-slate-300 rounded-lg font-bold text-slate-800">
+              </div>
+              <div>
+                <label class="block text-[10px] font-semibold text-slate-500 mb-0.5">6–8 / 9–10</label>
+                <input type="number" step="0.001" id="op_dal_h" onchange="handleOpeningChange()" class="w-full px-2 py-1 bg-white border border-slate-300 rounded-lg font-bold text-slate-800">
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5">
+            <p class="font-bold text-slate-800 mb-1.5 kn">ಎಣ್ಣೆ / Oil (kg)</p>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[10px] font-semibold text-slate-500 mb-0.5">1–5 / 8</label>
+                <input type="number" step="0.001" id="op_oil_p" onchange="handleOpeningChange()" class="w-full px-2 py-1 bg-white border border-slate-300 rounded-lg font-bold text-slate-800">
+              </div>
+              <div>
+                <label class="block text-[10px] font-semibold text-slate-500 mb-0.5">6–8 / 9–10</label>
+                <input type="number" step="0.001" id="op_oil_h" onchange="handleOpeningChange()" class="w-full px-2 py-1 bg-white border border-slate-300 rounded-lg font-bold text-slate-800">
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -650,7 +694,19 @@
       <div class="px-4 py-3 bg-emerald-50 border-b border-emerald-200 flex flex-wrap items-center justify-between gap-2 no-print">
         <div>
           <h3 class="font-bold text-sm text-emerald-950 kn">ಎ.ಪಿ.ಎಫ್ (APF) ಹಾಗೂ ರಾಜ್ಯ ಸರಕಾರದ (GOVT) ಮೊಟ್ಟೆ ಹಾಗೂ ಬಾಳೆಹಣ್ಣಿನ ವಿವರ</h3>
-          <p class="text-xs text-emerald-800">Daily Enrolment, Attendance, GOVT & APF Egg/Banana breakdown, Total Consumed, Not Consumed & Expenditure summary.</p>
+          <p class="text-xs text-emerald-800">Daily Enrolment, Attendance, GOVT & APF Egg/Banana breakdown, Total Consumed, Not Consumed & Editable Unit Rates.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 text-xs">
+          <label class="flex items-center gap-1.5 font-bold text-emerald-950 kn">
+            <span>ಮೊಟ್ಟೆ ದರ / Egg Rate (₹):</span>
+            <input type="number" step="0.01" min="0" id="rate_egg_input" onchange="handleRateChange('rate_egg', this.value)"
+              class="w-20 px-2 py-1 bg-white border border-emerald-300 rounded-lg text-center font-extrabold text-slate-900 focus:ring-2 focus:ring-emerald-500">
+          </label>
+          <label class="flex items-center gap-1.5 font-bold text-emerald-950 kn">
+            <span>ಬಾಳೆಹಣ್ಣು ದರ / Banana Rate (₹):</span>
+            <input type="number" step="0.01" min="0" id="rate_banana_input" onchange="handleRateChange('rate_banana', this.value)"
+              class="w-20 px-2 py-1 bg-white border border-emerald-300 rounded-lg text-center font-extrabold text-slate-900 focus:ring-2 focus:ring-emerald-500">
+          </label>
         </div>
       </div>
       <div id="eggBananaContent" class="overflow-x-auto mis-scroll p-3 sm:p-4 space-y-5"></div>
@@ -688,8 +744,8 @@
     <section id="report-mis_summary" class="report-panel hidden bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-6 space-y-5">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
         <div>
-          <h3 class="text-base font-bold text-slate-900 kn">ಶಾಲಾ ಮಾಸಿಕ (ಎಂ.ಐ.ಎಸ್ ) ಮಾಹಿತಿ — ಸಾರಾಂಶ ಪಟ್ಟಿ</h3>
-          <p class="text-xs text-slate-500">School & nodal teacher info, cook-cum-helper attendance/honorarium, cooking cost, Ksheera Bhagya, State Govt & APF Egg/Banana, Food Grains, Milk/Ragi Malt, Cylinders & Total Expenditure.</p>
+          <h3 class="text-base font-bold text-slate-900 kn">ಜಿಲ್ಲಾ ಪಂಚಾಯತ ಬಾಗಲಕೋಟೆ • ಶಾಲಾ ಮಾಸಿಕ (ಎಂ.ಐ.ಎಸ್ ) ಮಾಹಿತಿ</h3>
+          <p class="text-xs text-slate-500">Matches the official Badami Taluk Panchayat MIS summary format (Page 1 & Page 2 blocks) with editable ledger fields and live MIS totals.</p>
         </div>
       </div>
       <div id="misSummaryContent" class="overflow-x-auto"></div>
@@ -720,7 +776,7 @@
   </footer>
 
   <script>
-    const STORAGE_KEY = 'pm_poshan_ka_mis_v4_portrait';
+    const STORAGE_KEY = 'pm_poshan_ka_mis_v7_gmk_full';
     const MONTH_NAMES = [
       'January', 'February', 'March', 'April', 'May', 'June',
       'July', 'August', 'September', 'October', 'November', 'December'
@@ -764,24 +820,102 @@
       return `${dd}-${mm}-${yy}`;
     }
 
+    function defaultStaffList() {
+      return [
+        { name: 'ಶ್ರೀಮತಿ. ಕಸ್ತೂರಿ ಭಜಂತ್ರಿ', dob: '', category: 'ಪ.ಜಾತಿ', present: 21, absent: 0, honorarium: 4700, remark: '' },
+        { name: 'ಶ್ರೀಮತಿ. ಮಹಾದೇವಿ ಜೂಲಿಕಟ್ಟಿ', dob: '', category: 'ಓಬಿಸಿ', present: 21, absent: 0, honorarium: 4600, remark: '' },
+        { name: 'ಶ್ರೀಮತಿ ಶೋಭಾ ರಾಮದುರ್ಗ', dob: '', category: 'ಓಬಿಸಿ', present: 21, absent: 0, honorarium: 4600, remark: '' },
+        { name: 'ಶ್ರೀಮತಿ ಭಾರತಿ ಭದ್ರಶೆಟ್ಟಿ', dob: '', category: 'ಓಬಿಸಿ', present: 21, absent: 0, honorarium: 4600, remark: '' },
+        { name: 'ಶ್ರೀಮತಿ ಸೀಮಾ ರಜಪೂತ', dob: '', category: 'ಓಬಿಸಿ', present: 21, absent: 0, honorarium: 4600, remark: '' },
+        { name: '', dob: '', category: '', present: 0, absent: 0, honorarium: 0, remark: '' },
+        { name: '', dob: '', category: '', present: 0, absent: 0, honorarium: 0, remark: '' },
+        { name: '', dob: '', category: '', present: 0, absent: 0, honorarium: 0, remark: '' }
+      ];
+    }
+
     function defaultOpening(year, month) {
-      const isKarlakoppaNov26 = year === 2026 && month === 10;
+      const isNov26 = year === 2026 && month === 10;
       return {
-        milk_powder: isKarlakoppaNov26 ? 5.462 : 0,
-        sadilwaru: isKarlakoppaNov26 ? 1479 : 0,
-        ragi_malt: isKarlakoppaNov26 ? 16.0 : 0,
-        rice: isKarlakoppaNov26 ? 631.55 : 0,
-        wheat: isKarlakoppaNov26 ? 337.9 : 0,
-        dal: isKarlakoppaNov26 ? 8.28 : 0,
-        oil: isKarlakoppaNov26 ? 2.565 : 0,
-        enrolment: isKarlakoppaNov26 ? 75 : 0,
+        milk_powder: isNov26 ? 5.462 : 0,
+        ragi_malt: isNov26 ? 16.0 : 0,
+        sadilwaru: isNov26 ? 1479 : 0,
+        enrolment: isNov26 ? 75 : 0,
+        rice_p: isNov26 ? 631.55 : 0,
+        rice_h: 0,
+        wheat_p: isNov26 ? 337.9 : 0,
+        wheat_h: 0,
+        dal_p: isNov26 ? 8.28 : 0,
+        dal_h: 0,
+        oil_p: isNov26 ? 2.565 : 0,
+        oil_h: 0,
+        rate_egg: 6,
+        rate_banana: 6,
+        kitchen_no: '',
+        total_school_days: 21,
         dice_code: '29020105503',
-        hm_info: 'ಮುಖ್ಯ ಶಿಕ್ಷಕರು • 9448636689',
-        nodal_info: 'ನೋಡಲ್ ಶಿಕ್ಷಕರು • 9606385926',
-        cylinders_sanctioned: 11,
-        cylinders_op: 0,
-        cylinders_rc: 0,
-        cylinders_exp: 0
+        hm_info: '9448636689',
+        nodal_info: '9606385926',
+        staff: defaultStaffList(),
+        cook_rate_p: 3.55,
+        cook_rate_h: 3.55,
+        cook_op_p_sc: 88895.95,
+        cook_rc_p_sc: 0,
+        cook_op_p_st: 89144.45,
+        cook_rc_p_st: 0,
+        cook_op_p_obc: 128692.20,
+        cook_rc_p_obc: 0,
+        cook_op_h_sc: 117019.90,
+        cook_rc_h_sc: 0,
+        cook_op_h_st: 0,
+        cook_rc_h_st: 0,
+        cook_op_h_obc: 0,
+        cook_rc_h_obc: 0,
+        milk_rate: 0.44,
+        milk_op_sc: 20000,
+        milk_rc_sc: 0,
+        milk_op_st: 20000,
+        milk_rc_st: 0,
+        milk_op_obc: 33863,
+        milk_rc_obc: 0,
+        govt_egg_op_sc: 9802,
+        govt_egg_rc_sc: 0,
+        govt_egg_op_st: 9904,
+        govt_egg_rc_st: 0,
+        govt_egg_op_obc: 39063,
+        govt_egg_rc_obc: 0,
+        apf_egg_op: 23923,
+        apf_egg_rc: 0,
+        apf_ban_op: 0,
+        apf_ban_rc: 0,
+        grain_rc_rice_p: 200,
+        grain_rc_rice_h: 650,
+        grain_rc_wheat_p: 0,
+        grain_rc_wheat_h: 0,
+        grain_rc_dal_p: 100,
+        grain_rc_dal_h: 200,
+        grain_rc_oil_p: 50,
+        grain_rc_oil_h: 146,
+        mp_sheet_op: 0,
+        mp_sheet_rc: 96,
+        rm_sheet_op: 13.185,
+        rm_sheet_rc: 0,
+        ifa_boys_1_8: 0,
+        ifa_girls_1_8: 0,
+        rbsk_screened: 0,
+        rbsk_referred: 0,
+        cyl_sanctioned: 11,
+        cyl_op: 0,
+        cyl_rc: 0,
+        cyl_exp: 0,
+        steel_vessels: 'ಇದೆ',
+        kitchen_garden: 'ಇದೆ',
+        public_complaints: 'ಇಲ್ಲ',
+        pur_dal_8: 840,
+        pur_oil_8: 0,
+        pur_dal_9_10: 2625,
+        pur_oil_9_10: 0,
+        override_total_mdm_exp: 22597.16,
+        override_total_egg_ban_exp: 30516.00
       };
     }
 
@@ -789,6 +923,13 @@
       const key = getPeriodKey(year, month);
       if (!state.openingsByPeriod[key]) {
         state.openingsByPeriod[key] = defaultOpening(year, month);
+      } else {
+        const base = defaultOpening(year, month);
+        const existing = state.openingsByPeriod[key];
+        const staffList = Array.isArray(existing.staff) && existing.staff.length > 0
+          ? existing.staff
+          : base.staff;
+        state.openingsByPeriod[key] = { ...base, ...existing, staff: staffList };
       }
       return state.openingsByPeriod[key];
     }
@@ -954,27 +1095,79 @@
     function syncOpeningInputs() {
       const op = ensureOpening();
       document.getElementById('op_milk_powder').value = op.milk_powder ?? 0;
-      document.getElementById('op_sadilwaru').value = op.sadilwaru ?? 0;
       document.getElementById('op_ragi_malt').value = op.ragi_malt ?? 0;
-      document.getElementById('op_rice').value = op.rice ?? 0;
-      document.getElementById('op_wheat').value = op.wheat ?? 0;
-      document.getElementById('op_dal').value = op.dal ?? 0;
-      document.getElementById('op_oil').value = op.oil ?? 0;
+      document.getElementById('op_sadilwaru').value = op.sadilwaru ?? 0;
       document.getElementById('op_enrolment').value = op.enrolment ?? 0;
+
+      document.getElementById('op_rice_p').value = op.rice_p ?? 0;
+      document.getElementById('op_rice_h').value = op.rice_h ?? 0;
+      document.getElementById('op_wheat_p').value = op.wheat_p ?? 0;
+      document.getElementById('op_wheat_h').value = op.wheat_h ?? 0;
+      document.getElementById('op_dal_p').value = op.dal_p ?? 0;
+      document.getElementById('op_dal_h').value = op.dal_h ?? 0;
+      document.getElementById('op_oil_p').value = op.oil_p ?? 0;
+      document.getElementById('op_oil_h').value = op.oil_h ?? 0;
+
+      syncRateInputs();
+    }
+
+    function syncRateInputs() {
+      const op = ensureOpening();
+      const eggEl = document.getElementById('rate_egg_input');
+      const banEl = document.getElementById('rate_banana_input');
+      if (eggEl) eggEl.value = op.rate_egg ?? 6;
+      if (banEl) banEl.value = op.rate_banana ?? 6;
+    }
+
+    function handleRateChange(key, rawVal) {
+      const op = ensureOpening();
+      const parsed = Math.max(0, parseFloat(rawVal) || 0);
+      op[key] = parsed;
+      saveState();
+      syncRateInputs();
+      renderSecondaryReports();
     }
 
     function handleOpeningChange() {
       const op = ensureOpening();
       op.milk_powder = parseFloat(document.getElementById('op_milk_powder').value) || 0;
-      op.sadilwaru = parseFloat(document.getElementById('op_sadilwaru').value) || 0;
       op.ragi_malt = parseFloat(document.getElementById('op_ragi_malt').value) || 0;
-      op.rice = parseFloat(document.getElementById('op_rice').value) || 0;
-      op.wheat = parseFloat(document.getElementById('op_wheat').value) || 0;
-      op.dal = parseFloat(document.getElementById('op_dal').value) || 0;
-      op.oil = parseFloat(document.getElementById('op_oil').value) || 0;
+      op.sadilwaru = parseFloat(document.getElementById('op_sadilwaru').value) || 0;
       op.enrolment = parseInt(document.getElementById('op_enrolment').value, 10) || 0;
+
+      op.rice_p = parseFloat(document.getElementById('op_rice_p').value) || 0;
+      op.rice_h = parseFloat(document.getElementById('op_rice_h').value) || 0;
+      op.wheat_p = parseFloat(document.getElementById('op_wheat_p').value) || 0;
+      op.wheat_h = parseFloat(document.getElementById('op_wheat_h').value) || 0;
+      op.dal_p = parseFloat(document.getElementById('op_dal_p').value) || 0;
+      op.dal_h = parseFloat(document.getElementById('op_dal_h').value) || 0;
+      op.oil_p = parseFloat(document.getElementById('op_oil_p').value) || 0;
+      op.oil_h = parseFloat(document.getElementById('op_oil_h').value) || 0;
+
+      op.rice = op.rice_p + op.rice_h;
+      op.wheat = op.wheat_p + op.wheat_h;
+      op.dal = op.dal_p + op.dal_h;
+      op.oil = op.oil_p + op.oil_h;
+
       saveState();
       renderAll();
+    }
+
+    function updateSummaryField(field, val, isNum = false) {
+      const op = ensureOpening();
+      op[field] = isNum ? (parseFloat(val) || 0) : val;
+      saveState();
+      renderSecondaryReports();
+    }
+
+    function updateStaffField(idx, field, val, isNum = false) {
+      const op = ensureOpening();
+      if (!op.staff[idx]) {
+        op.staff[idx] = { name: '', dob: '', category: '', present: 0, absent: 0, honorarium: 0, remark: '' };
+      }
+      op.staff[idx][field] = isNum ? (parseFloat(val) || 0) : val;
+      saveState();
+      renderSecondaryReports();
     }
 
     function syncProfileInputs() {
@@ -1061,7 +1254,7 @@
         egg_banana: 'ಎ.ಪಿ.ಎಫ್ ಹಾಗೂ ರಾಜ್ಯ ಸರಕಾರದ ಮೊಟ್ಟೆ ಹಾಗೂ ಬಾಳೆಹಣ್ಣಿನ ವಿವರ',
         food_grains: 'ಆಹಾರ ಧಾನ್ಯ ಸ್ವೀಕೃತಿ, ಖರ್ಚಿನ ವಿವರ ಹಾಗೂ ಅಂತಿಮ ಶಿಲ್ಕು',
         veg_cost: 'ತರಕಾರಿ, ಸಾಂಬಾರು, ಉಪ್ಪು, ಸಕ್ಕರೆ ಹಾಗೂ ಎಣ್ಣೆ / ಬೇಳೆ ಖರೀದಿ ವಿವರ',
-        mis_summary: 'ಶಾಲಾ ಮಾಸಿಕ (ಎಂ.ಐ.ಎಸ್ ) ಮಾಹಿತಿ — ಸಾರಾಂಶ ಪಟ್ಟಿ'
+        mis_summary: 'ಜಿಲ್ಲಾ ಪಂಚಾಯತ ಬಾಗಲಕೋಟೆ • ಶಾಲಾ ಮಾಸಿಕ (ಎಂ.ಐ.ಎಸ್ ) ಮಾಹಿತಿ'
       };
       document.getElementById('printReportTitle').textContent = titleMap[reportId] || titleMap.mis;
       saveState();
@@ -1072,6 +1265,11 @@
       const periodMap = ensurePeriodData();
       const op = ensureOpening();
       const totalDays = getDaysInMonth(state.profile.year, state.profile.month);
+
+      const totalRiceOp = (op.rice_p || 0) + (op.rice_h || 0);
+      const totalWheatOp = (op.wheat_p || 0) + (op.wheat_h || 0);
+      const totalDalOp = (op.dal_p || 0) + (op.dal_h || 0);
+      const totalOilOp = (op.oil_p || 0) + (op.oil_h || 0);
 
       const summary = {
         activeDays: 0,
@@ -1090,10 +1288,10 @@
 
       let curMilkPowder = op.milk_powder || 0;
       let curRagiMalt = op.ragi_malt || 0;
-      let curRice = op.rice || 0;
-      let curWheat = op.wheat || 0;
-      let curDal = op.dal || 0;
-      let curOil = op.oil || 0;
+      let curRice = totalRiceOp;
+      let curWheat = totalWheatOp;
+      let curDal = totalDalOp;
+      let curOil = totalOilOp;
 
       for (let d = 1; d <= totalDays; d++) {
         const r = periodMap[d];
@@ -1380,8 +1578,15 @@
       renderSecondaryReports(s);
     }
 
+    function fmtNum(n, dec = 2) {
+      return Number(n || 0).toFixed(dec);
+    }
+
     function renderSecondaryReports(s = computeTotals()) {
       const op = ensureOpening();
+      const eggRate = Number.isFinite(op.rate_egg) ? op.rate_egg : 6;
+      const bananaRate = Number.isFinite(op.rate_banana) ? op.rate_banana : 6;
+      syncRateInputs();
 
       // 2. Milk Powder & Ragi Malt Report
       document.getElementById('milkRagiContent').innerHTML = `
@@ -1447,11 +1652,11 @@
         </table>
       `;
 
-      // 3. Egg & Banana Office Report (With APF & GOVT breakdown)
+      // 3. Egg & Banana Office Report
       const govtEggBanCount = s.egg.govt + s.ban.govt;
       const apfEggBanCount = s.egg.apf + s.ban.apf;
-      const govtEggBanAmt = govtEggBanCount * 6;
-      const apfEggBanAmt = apfEggBanCount * 6;
+      const govtEggBanAmt = (s.egg.govt * eggRate) + (s.ban.govt * bananaRate);
+      const apfEggBanAmt = (s.egg.apf * eggRate) + (s.ban.apf * bananaRate);
       const totEggBanAmt = govtEggBanAmt + apfEggBanAmt;
 
       document.getElementById('eggBananaContent').innerHTML = `
@@ -1459,17 +1664,17 @@
           <div class="bg-blue-50 border border-blue-200 rounded-xl p-3.5 text-xs">
             <p class="font-bold text-blue-950 kn">ರಾಜ್ಯ ಸರ್ಕಾರ (GOVT) ಮೊಟ್ಟೆ & ಬಾಳೆಹಣ್ಣು</p>
             <p class="mt-1 text-slate-700">Egg: <span class="font-bold">${s.egg.govt}</span> | Banana: <span class="font-bold">${s.ban.govt}</span> | Total: <span class="font-extrabold">${govtEggBanCount}</span></p>
-            <p class="mt-0.5 font-extrabold text-blue-900">Amount (@₹6): ₹${govtEggBanAmt.toFixed(2)}</p>
+            <p class="mt-0.5 font-extrabold text-blue-900">Amount (Egg @₹${eggRate.toFixed(2)}, Banana @₹${bananaRate.toFixed(2)}): ₹${govtEggBanAmt.toFixed(2)}</p>
           </div>
           <div class="bg-amber-50 border border-amber-200 rounded-xl p-3.5 text-xs">
             <p class="font-bold text-amber-950 kn">ಎ.ಪಿ.ಎಫ್ (APF) ಮೊಟ್ಟೆ & ಬಾಳೆಹಣ್ಣು</p>
             <p class="mt-1 text-slate-700">Egg: <span class="font-bold">${s.egg.apf}</span> | Banana: <span class="font-bold">${s.ban.apf}</span> | Total: <span class="font-extrabold">${apfEggBanCount}</span></p>
-            <p class="mt-0.5 font-extrabold text-amber-900">Amount (@₹6): ₹${apfEggBanAmt.toFixed(2)}</p>
+            <p class="mt-0.5 font-extrabold text-amber-900">Amount (Egg @₹${eggRate.toFixed(2)}, Banana @₹${bananaRate.toFixed(2)}): ₹${apfEggBanAmt.toFixed(2)}</p>
           </div>
           <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3.5 text-xs">
             <p class="font-bold text-emerald-950 kn">ಒಟ್ಟು ಮೊಟ್ಟೆ & ಬಾಳೆಹಣ್ಣು (GOVT + APF)</p>
             <p class="mt-1 text-slate-700">Total Egg: <span class="font-bold">${s.egg.grand}</span> | Total Banana: <span class="font-bold">${s.ban.grand}</span></p>
-            <p class="mt-0.5 font-extrabold text-emerald-900">Total Amount (@₹6): ₹${totEggBanAmt.toFixed(2)}</p>
+            <p class="mt-0.5 font-extrabold text-emerald-900">Total Amount (Egg @₹${eggRate.toFixed(2)}, Banana @₹${bananaRate.toFixed(2)}): ₹${totEggBanAmt.toFixed(2)}</p>
           </div>
         </div>
 
@@ -1589,9 +1794,9 @@
             <tr class="bg-slate-200 font-extrabold">
               <td colspan="2" class="border border-slate-500 px-2 py-1.5 text-right kn">Total / ಒಟ್ಟು</td>
               <td class="border border-slate-500 px-1.5 py-1.5">${s.meal.grand}</td>
-              <td class="border border-slate-500 px-1.5 py-1.5">${(op.rice || 0).toFixed(3)}</td>
-              <td class="border border-slate-500 px-1.5 py-1.5">${(op.wheat || 0).toFixed(3)}</td>
-              <td class="border border-slate-500 px-1.5 py-1.5">${(op.dal || 0).toFixed(3)}</td>
+              <td class="border border-slate-500 px-1.5 py-1.5">${((op.rice_p || 0) + (op.rice_h || 0)).toFixed(3)}</td>
+              <td class="border border-slate-500 px-1.5 py-1.5">${((op.wheat_p || 0) + (op.wheat_h || 0)).toFixed(3)}</td>
+              <td class="border border-slate-500 px-1.5 py-1.5">${((op.dal_p || 0) + (op.dal_h || 0)).toFixed(3)}</td>
               <td class="border border-slate-500 px-1.5 py-1.5">${s.receipts.rice.toFixed(3)}</td>
               <td class="border border-slate-500 px-1.5 py-1.5">${s.receipts.wheat.toFixed(3)}</td>
               <td class="border border-slate-500 px-1.5 py-1.5">${s.receipts.dal.toFixed(3)}</td>
@@ -1696,74 +1901,734 @@
         </div>
       `;
 
-      // 6. Monthly MIS Summary Sheet (Separate GOVT & APF Egg/Banana)
-      const cookingCostTot = totBenef * (3.55 + 3.78 + 1.15);
-      const milkCostTot = s.milk.grand * 0.44;
-      const govtEggBanCost = (s.egg.govt + s.ban.govt) * 6;
-      const apfEggBanCost = (s.egg.apf + s.ban.apf) * 6;
-      const grandExpenditure = cookingCostTot + milkCostTot + govtEggBanCost + apfEggBanCost;
+      // 6. Official Monthly MIS Summary Sheet (GMK Badami PDF Layout)
+      const staffRows = op.staff || defaultStaffList();
+      const totalHonorarium = staffRows.reduce((acc, st) => acc + (parseFloat(st.honorarium) || 0), 0);
+
+      const cRateP = op.cook_rate_p ?? 3.55;
+      const cRateH = op.cook_rate_h ?? 3.55;
+
+      const cOpPSc = op.cook_op_p_sc ?? 0, cRcPSc = op.cook_rc_p_sc ?? 0;
+      const cTotPSc = cOpPSc + cRcPSc, cExpPSc = s.meal.p_sc * cRateP, cClPSc = cTotPSc - cExpPSc;
+
+      const cOpPSt = op.cook_op_p_st ?? 0, cRcPSt = op.cook_rc_p_st ?? 0;
+      const cTotPSt = cOpPSt + cRcPSt, cExpPSt = s.meal.p_st * cRateP, cClPSt = cTotPSt - cExpPSt;
+
+      const cOpPObc = op.cook_op_p_obc ?? 0, cRcPObc = op.cook_rc_p_obc ?? 0;
+      const cTotPObc = cOpPObc + cRcPObc, cExpPObc = s.meal.p_obc * cRateP, cClPObc = cTotPObc - cExpPObc;
+
+      const cTotPOp = cOpPSc + cOpPSt + cOpPObc;
+      const cTotPRc = cRcPSc + cRcPSt + cRcPObc;
+      const cTotPTot = cTotPSc + cTotPSt + cTotPObc;
+      const cTotPExp = cExpPSc + cExpPSt + cExpPObc;
+      const cTotPCl = cClPSc + cClPSt + cClPObc;
+
+      const cOpHSc = op.cook_op_h_sc ?? 0, cRcHSc = op.cook_rc_h_sc ?? 0;
+      const cTotHSc = cOpHSc + cRcHSc, cExpHSc = s.meal.h_sc * cRateH, cClHSc = cTotHSc - cExpHSc;
+
+      const cOpHSt = op.cook_op_h_st ?? 0, cRcHSt = op.cook_rc_h_st ?? 0;
+      const cTotHSt = cOpHSt + cRcHSt, cExpHSt = s.meal.h_st * cRateH, cClHSt = cTotHSt - cExpHSt;
+
+      const cOpHObc = op.cook_op_h_obc ?? 0, cRcHObc = op.cook_rc_h_obc ?? 0;
+      const cTotHObc = cOpHObc + cRcHObc, cExpHObc = s.meal.h_obc * cRateH, cClHObc = cTotHObc - cExpHObc;
+
+      const cTotHOp = cOpHSc + cOpHSt + cOpHObc;
+      const cTotHRc = cRcHSc + cRcHSt + cRcHObc;
+      const cTotHTot = cTotHSc + cTotHSt + cTotHObc;
+      const cTotHExp = cExpHSc + cExpHSt + cExpHObc;
+      const cTotHCl = cClHSc + cClHSt + cClHObc;
+
+      const mRate = op.milk_rate ?? 0.44;
+      const mOpSc = op.milk_op_sc ?? 0, mRcSc = op.milk_rc_sc ?? 0;
+      const mTotSc = mOpSc + mRcSc, mExpSc = s.milk.sc * mRate, mClSc = mTotSc - mExpSc;
+
+      const mOpSt = op.milk_op_st ?? 0, mRcSt = op.milk_rc_st ?? 0;
+      const mTotSt = mOpSt + mRcSt, mExpSt = s.milk.st * mRate, mClSt = mTotSt - mExpSt;
+
+      const mOpObc = op.milk_op_obc ?? 0, mRcObc = op.milk_rc_obc ?? 0;
+      const mTotObc = mOpObc + mRcObc, mExpObc = s.milk.obc * mRate, mClObc = mTotObc - mExpObc;
+
+      const mTotOp = mOpSc + mOpSt + mOpObc;
+      const mTotRc = mRcSc + mRcSt + mRcObc;
+      const mTotAmt = mTotSc + mTotSt + mTotObc;
+      const mTotExp = mExpSc + mExpSt + mExpObc;
+      const mTotCl = mClSc + mClSt + mClObc;
+
+      // GOVT Egg & Banana
+      const gOpSc = op.govt_egg_op_sc ?? 0, gRcSc = op.govt_egg_rc_sc ?? 0;
+      const gTotSc = gOpSc + gRcSc;
+      const gExpSc = (s.egg.govtSc * eggRate) + (s.ban.govtSc * bananaRate);
+      const gClSc = gTotSc - gExpSc;
+
+      const gOpSt = op.govt_egg_op_st ?? 0, gRcSt = op.govt_egg_rc_st ?? 0;
+      const gTotSt = gOpSt + gRcSt;
+      const gExpSt = (s.egg.govtSt * eggRate) + (s.ban.govtSt * bananaRate);
+      const gClSt = gTotSt - gExpSt;
+
+      const gOpObc = op.govt_egg_op_obc ?? 0, gRcObc = op.govt_egg_rc_obc ?? 0;
+      const gTotObc = gOpObc + gRcObc;
+      const gExpObc = (s.egg.govtObc * eggRate) + (s.ban.govtObc * bananaRate);
+      const gClObc = gTotObc - gExpObc;
+
+      const gTotOp = gOpSc + gOpSt + gOpObc;
+      const gTotRc = gRcSc + gRcSt + gRcObc;
+      const gTotAmt = gTotSc + gTotSt + gTotObc;
+      const gTotExp = gExpSc + gExpSt + gExpObc;
+      const gTotCl = gClSc + gClSt + gClObc;
+
+      // APF Egg & Banana
+      const apfEggOp = op.apf_egg_op ?? 0, apfEggRc = op.apf_egg_rc ?? 0;
+      const apfEggTotAmt = apfEggOp + apfEggRc;
+      const apfEggExp = s.egg.apf * eggRate;
+      const apfEggCl = apfEggTotAmt - apfEggExp;
+
+      const apfBanOp = op.apf_ban_op ?? 0, apfBanRc = op.apf_ban_rc ?? 0;
+      const apfBanTotAmt = apfBanOp + apfBanRc;
+      const apfBanExp = s.ban.apf * bananaRate;
+      const apfBanCl = apfBanTotAmt - apfBanExp;
+
+      // Food Grains Stage Split (1-5/8 vs 6-7/9-10)
+      const riceOpP = op.rice_p ?? 0, riceRcP = op.grain_rc_rice_p ?? 0;
+      const riceTotP = riceOpP + riceRcP;
+      const riceExpP = s.rows.reduce((acc, r) => acc + (r.rec.grain === 'Rice' ? r.mPTot * 0.100 : 0), 0);
+      const riceClP = riceTotP - riceExpP;
+
+      const riceOpH = op.rice_h ?? 0, riceRcH = op.grain_rc_rice_h ?? 0;
+      const riceTotH = riceOpH + riceRcH;
+      const riceExpH = s.rows.reduce((acc, r) => acc + (r.rec.grain === 'Rice' ? r.mHTot * 0.150 : 0), 0);
+      const riceClH = riceTotH - riceExpH;
+
+      const wheatOpP = op.wheat_p ?? 0, wheatRcP = op.grain_rc_wheat_p ?? 0;
+      const wheatTotP = wheatOpP + wheatRcP;
+      const wheatExpP = s.rows.reduce((acc, r) => acc + (r.rec.grain === 'Wheat' ? r.mPTot * 0.100 : 0), 0);
+      const wheatClP = wheatTotP - wheatExpP;
+
+      const wheatOpH = op.wheat_h ?? 0, wheatRcH = op.grain_rc_wheat_h ?? 0;
+      const wheatTotH = wheatOpH + wheatRcH;
+      const wheatExpH = s.rows.reduce((acc, r) => acc + (r.rec.grain === 'Wheat' ? r.mHTot * 0.150 : 0), 0);
+      const wheatClH = wheatTotH - wheatExpH;
+
+      const dalOpP = op.dal_p ?? 0, dalRcP = op.grain_rc_dal_p ?? 0;
+      const dalTotP = dalOpP + dalRcP;
+      const dalExpP = s.meal.p_tot * 0.020;
+      const dalClP = dalTotP - dalExpP;
+
+      const dalOpH = op.dal_h ?? 0, dalRcH = op.grain_rc_dal_h ?? 0;
+      const dalTotH = dalOpH + dalRcH;
+      const dalExpH = s.meal.h_tot * 0.030;
+      const dalClH = dalTotH - dalExpH;
+
+      const oilOpP = op.oil_p ?? 0, oilRcP = op.grain_rc_oil_p ?? 0;
+      const oilTotP = oilOpP + oilRcP;
+      const oilExpP = s.meal.p_tot * 0.005;
+      const oilClP = oilTotP - oilExpP;
+
+      const oilOpH = op.oil_h ?? 0, oilRcH = op.grain_rc_oil_h ?? 0;
+      const oilTotH = oilOpH + oilRcH;
+      const oilExpH = s.meal.h_tot * 0.0075;
+      const oilClH = oilTotH - oilExpH;
+
+      // Milk Powder & Ragi Malt Sheet Block
+      const mpSheetOp = op.mp_sheet_op ?? 0;
+      const mpSheetRc = op.mp_sheet_rc ?? 0;
+      const mpSheetExp = s.exp.milk_powder;
+      const mpSheetCl = mpSheetOp + mpSheetRc - mpSheetExp;
+
+      const rmSheetOp = op.rm_sheet_op ?? 0;
+      const rmSheetRc = op.rm_sheet_rc ?? 0;
+      const rmSheetExp = s.exp.ragi_malt;
+      const rmSheetCl = rmSheetOp + rmSheetRc - rmSheetExp;
+
+      // Cylinder Closing
+      const cylCl = (op.cyl_op || 0) + (op.cyl_rc || 0) - (op.cyl_exp || 0);
+
+      // Monthly Totals
+      const calcMdmExp = cTotPExp + cTotHExp + mTotExp;
+      const calcEggBanExp = gTotExp + apfEggExp + apfBanExp;
+      const pur8Total = (op.pur_dal_8 || 0) + (op.pur_oil_8 || 0);
+      const pur910Total = (op.pur_dal_9_10 || 0) + (op.pur_oil_9_10 || 0);
+      const grandTotalAmt = calcMdmExp + calcEggBanExp + pur8Total + pur910Total;
 
       document.getElementById('misSummaryContent').innerHTML = `
-        <div class="space-y-5">
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200 text-xs kn">
-            <div><span class="font-bold">ಶಾಲೆ / ಅಡುಗೆ ಕೇಂದ್ರ ಹೆಸರು:</span> ${state.profile.schoolName}</div>
-            <div><span class="font-bold">ತಿಂಗಳು / ವರ್ಷ:</span> ${MONTH_KN[state.profile.month]} ${state.profile.year}</div>
-            <div><span class="font-bold">ಶಾಲಾ ಡೈಸ್ ಕೋಡ್ ಸಂಖ್ಯೆ:</span> ${op.dice_code || '29020105503'}</div>
-            <div><span class="font-bold">ಬಿಸಿಊಟ ನೀಡಿದ ದಿನಗಳ ಸಂಖ್ಯೆ:</span> ${s.activeDays}</div>
+        <div class="space-y-6 text-xs kn">
+          <!-- Official Banner -->
+          <div class="text-center border-b-2 border-slate-800 pb-2">
+            <p class="font-bold text-sm">ಜಿಲ್ಲಾ ಪಂಚಾಯತ ಬಾಗಲಕೋಟೆ</p>
+            <p class="font-bold text-sm">ಶಾಲಾ ಶಿಕ್ಷಣ ಇಲಾಖೆ, ಪಿಎಂ ಪೋಷಣೆ ನಿರ್ಮಾಣ್ ಯೋಜನೆ (ಅಕ್ಷರ ದಾಸೋಹ)</p>
+            <p class="font-bold text-xs">ಅಕ್ಷರ ದಾಸೋಹ ಯೋಜನೆ ತಾಲ್ಲೂಕು ಪಂಚಾಯತ ಬಾದಾಮಿ • ಶಾಲಾ ಮಾಸಿಕ (ಎಂ.ಐ.ಎಸ್ ) ಮಾಹಿತಿ</p>
           </div>
 
-          <table class="report-table w-full text-xs border border-slate-300 border-collapse">
+          <!-- School Meta Block -->
+          <table class="report-table w-full border border-slate-400 border-collapse">
+            <tbody>
+              <tr>
+                <td class="border border-slate-400 px-2.5 py-1.5 font-bold text-left bg-slate-50 w-1/4">• ಶಾಲೆ/ಅಡುಗೆ ಕೇಂದ್ರ ಹೆಸರು:</td>
+                <td class="border border-slate-400 px-2.5 py-1.5 text-left font-bold w-1/4">${state.profile.schoolName}<br><span class="font-normal">ಜಿ: ${state.profile.districtName} | ತಾ: ${state.profile.talukName}</span></td>
+                <td class="border border-slate-400 px-2.5 py-1.5 font-bold text-left bg-slate-50 w-1/4">• ತಿಂಗಳು:</td>
+                <td class="border border-slate-400 px-2.5 py-1.5 font-bold w-1/4">${MONTH_NAMES[state.profile.month]} ${state.profile.year} (${MONTH_KN[state.profile.month]})</td>
+              </tr>
+              <tr>
+                <td class="border border-slate-400 px-2.5 py-1.5 font-bold text-left bg-slate-50">• ಶಾಲಾ ಡೈಸ್ ಕೋಡ್ ಸಂಖ್ಯೆ:</td>
+                <td class="border border-slate-400 px-2 py-1">
+                  <input type="text" value="${op.dice_code || ''}" onchange="updateSummaryField('dice_code', this.value)" class="w-full px-2 py-1 border border-slate-200 rounded font-bold text-center">
+                </td>
+                <td class="border border-slate-400 px-2.5 py-1.5 font-bold text-left bg-slate-50">ಅಡುಗೆ ಕೇಂದ್ರ ಸಂಖ್ಯೆ:</td>
+                <td class="border border-slate-400 px-2 py-1">
+                  <input type="text" value="${op.kitchen_no || ''}" onchange="updateSummaryField('kitchen_no', this.value)" class="w-full px-2 py-1 border border-slate-200 rounded font-bold text-center">
+                </td>
+              </tr>
+              <tr>
+                <td class="border border-slate-400 px-2.5 py-1.5 font-bold text-left bg-slate-50">• ತಿಂಗಳಲ್ಲಿ ಒಟ್ಟು ಶಾಲಾ ದಿನಗಳ ಸಂಖ್ಯೆ:</td>
+                <td class="border border-slate-400 px-2 py-1">
+                  <input type="number" min="0" value="${op.total_school_days ?? 21}" onchange="updateSummaryField('total_school_days', this.value, true)" class="w-full px-2 py-1 border border-slate-200 rounded font-bold text-center">
+                </td>
+                <td class="border border-slate-400 px-2.5 py-1.5 font-bold text-left bg-slate-50">• ಬಿಸಿಊಟ ನೀಡಿದ ದಿನಗಳ ಸಂಖ್ಯೆ:</td>
+                <td class="border border-slate-400 px-2.5 py-1.5 font-extrabold text-indigo-900">${s.activeDays}</td>
+              </tr>
+              <tr>
+                <td class="border border-slate-400 px-2.5 py-1.5 font-bold text-left bg-slate-50">• ಮುಖ್ಯ ಶಿಕ್ಷಕರ ಹೆಸರು & ಮೊಬೈಲ್ ಸಂಖ್ಯೆ:</td>
+                <td class="border border-slate-400 px-2 py-1">
+                  <input type="text" value="${op.hm_info || ''}" onchange="updateSummaryField('hm_info', this.value)" class="w-full px-2 py-1 border border-slate-200 rounded font-semibold text-center">
+                </td>
+                <td class="border border-slate-400 px-2.5 py-1.5 font-bold text-left bg-slate-50">• ಬಿಸಿಊಟ ನೋಡಲ್ ಶಿಕ್ಷಕರ ಹೆಸರು & ಮೊಬೈಲ್ ಸಂಖ್ಯೆ:</td>
+                <td class="border border-slate-400 px-2 py-1">
+                  <input type="text" value="${op.nodal_info || ''}" onchange="updateSummaryField('nodal_info', this.value)" class="w-full px-2 py-1 border border-slate-200 rounded font-semibold text-center">
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- Cook-cum-Helper Table -->
+          <table class="report-table w-full border border-slate-400 border-collapse">
             <thead>
-              <tr class="bg-slate-800 text-white kn">
-                <th class="border border-slate-600 px-3 py-2 text-left">ಯೋಜನೆ / ವಿಭಾಗ</th>
-                <th class="border border-slate-600 px-3 py-2">SC</th>
-                <th class="border border-slate-600 px-3 py-2">ST</th>
-                <th class="border border-slate-600 px-3 py-2">OBC</th>
-                <th class="border border-slate-600 px-3 py-2">ಫಲಾನುಭವಿಗಳು / ಸಂಖ್ಯೆ</th>
-                <th class="border border-slate-600 px-3 py-2 text-right">ಅಂದಾಜು ವೆಚ್ಚ (₹)</th>
+              <tr class="bg-slate-800 text-white">
+                <th class="border border-slate-600 px-2 py-1.5">ಅ.ನಂ</th>
+                <th class="border border-slate-600 px-2 py-1.5">ಸಿಬ್ಬಂದಿಯ ಹೆಸರು</th>
+                <th class="border border-slate-600 px-2 py-1.5">ಜನ್ಮ ದಿನಾಂಕ</th>
+                <th class="border border-slate-600 px-2 py-1.5">ವರ್ಗ</th>
+                <th class="border border-slate-600 px-2 py-1.5">ಕೆಲಸಕ್ಕೆ ಹಾಜರಾದ ದಿನಗಳ ಸಂಖ್ಯೆ</th>
+                <th class="border border-slate-600 px-2 py-1.5">ರಜೆ/ಗೈರು ಹಾಜರಾದ ದಿನಗಳ ಸಂಖ್ಯೆ</th>
+                <th class="border border-slate-600 px-2 py-1.5">ಮಾಸಿಕ ಗೌರವ ಧನ ಮೊತ್ತ</th>
+                <th class="border border-slate-600 px-2 py-1.5">ಷರಾ</th>
               </tr>
             </thead>
             <tbody>
-              <tr class="bg-white">
-                <td class="border border-slate-300 px-3 py-2 font-bold text-left kn">ಅಡುಗೆ ತಯಾರಿಕ ವೆಚ್ಚ (Cooking Cost @ ₹8.48)</td>
-                <td class="border border-slate-300 px-3 py-2">${s.meal.sc}</td>
-                <td class="border border-slate-300 px-3 py-2">${s.meal.st}</td>
-                <td class="border border-slate-300 px-3 py-2">${s.meal.obc}</td>
-                <td class="border border-slate-300 px-3 py-2 font-bold">${totBenef}</td>
-                <td class="border border-slate-300 px-3 py-2 text-right font-bold">${cookingCostTot.toFixed(2)}</td>
-              </tr>
-              <tr class="bg-slate-50">
-                <td class="border border-slate-300 px-3 py-2 font-bold text-left kn">ಕ್ಷೀರ ಭಾಗ್ಯ ಯೋಜನೆ ವೆಚ್ಚ (@ ₹0.44)</td>
-                <td class="border border-slate-300 px-3 py-2">${s.milk.sc}</td>
-                <td class="border border-slate-300 px-3 py-2">${s.milk.st}</td>
-                <td class="border border-slate-300 px-3 py-2">${s.milk.obc}</td>
-                <td class="border border-slate-300 px-3 py-2 font-bold">${s.milk.grand}</td>
-                <td class="border border-slate-300 px-3 py-2 text-right font-bold">${milkCostTot.toFixed(2)}</td>
-              </tr>
-              <tr class="bg-white">
-                <td class="border border-slate-300 px-3 py-2 font-bold text-left kn">ಪೂರಕ ಪೌಷ್ಟಿಕ — ರಾಜ್ಯ ಸರ್ಕಾರ (GOVT Egg + Banana @ ₹6)</td>
-                <td class="border border-slate-300 px-3 py-2">${s.egg.govtSc + s.ban.govtSc}</td>
-                <td class="border border-slate-300 px-3 py-2">${s.egg.govtSt + s.ban.govtSt}</td>
-                <td class="border border-slate-300 px-3 py-2">${s.egg.govtObc + s.ban.govtObc}</td>
-                <td class="border border-slate-300 px-3 py-2 font-bold">${s.egg.govt + s.ban.govt}</td>
-                <td class="border border-slate-300 px-3 py-2 text-right font-bold">${govtEggBanCost.toFixed(2)}</td>
-              </tr>
-              <tr class="bg-slate-50">
-                <td class="border border-slate-300 px-3 py-2 font-bold text-left kn">ಪೂರಕ ಪೌಷ್ಟಿಕ — ಎ.ಪಿ.ಎಫ್ (APF Egg + Banana @ ₹6)</td>
-                <td class="border border-slate-300 px-3 py-2">${s.egg.apfSc + s.ban.apfSc}</td>
-                <td class="border border-slate-300 px-3 py-2">${s.egg.apfSt + s.ban.apfSt}</td>
-                <td class="border border-slate-300 px-3 py-2">${s.egg.apfObc + s.ban.apfObc}</td>
-                <td class="border border-slate-300 px-3 py-2 font-bold">${s.egg.apf + s.ban.apf}</td>
-                <td class="border border-slate-300 px-3 py-2 text-right font-bold">${apfEggBanCost.toFixed(2)}</td>
-              </tr>
+              ${staffRows.map((st, idx) => `
+                <tr class="${idx % 2 === 0 ? 'bg-white' : 'bg-slate-50/60'}">
+                  <td class="border border-slate-300 px-1.5 py-1 font-bold">${idx + 1}</td>
+                  <td class="border border-slate-300 px-1 py-0.5"><input type="text" value="${st.name || ''}" onchange="updateStaffField(${idx}, 'name', this.value)" class="w-full px-1.5 py-0.5 border border-transparent hover:border-slate-300 rounded text-left font-semibold"></td>
+                  <td class="border border-slate-300 px-1 py-0.5"><input type="text" value="${st.dob || ''}" onchange="updateStaffField(${idx}, 'dob', this.value)" class="w-full px-1.5 py-0.5 border border-transparent hover:border-slate-300 rounded text-center"></td>
+                  <td class="border border-slate-300 px-1 py-0.5"><input type="text" value="${st.category || ''}" onchange="updateStaffField(${idx}, 'category', this.value)" class="w-full px-1.5 py-0.5 border border-transparent hover:border-slate-300 rounded text-center font-semibold"></td>
+                  <td class="border border-slate-300 px-1 py-0.5"><input type="number" min="0" value="${st.present ?? 0}" onchange="updateStaffField(${idx}, 'present', this.value, true)" class="w-full px-1 py-0.5 border border-transparent hover:border-slate-300 rounded text-center font-bold"></td>
+                  <td class="border border-slate-300 px-1 py-0.5"><input type="number" min="0" value="${st.absent ?? 0}" onchange="updateStaffField(${idx}, 'absent', this.value, true)" class="w-full px-1 py-0.5 border border-transparent hover:border-slate-300 rounded text-center font-bold"></td>
+                  <td class="border border-slate-300 px-1 py-0.5"><input type="number" step="0.01" min="0" value="${st.honorarium ?? 0}" onchange="updateStaffField(${idx}, 'honorarium', this.value, true)" class="w-full px-1 py-0.5 border border-transparent hover:border-slate-300 rounded text-right font-bold"></td>
+                  <td class="border border-slate-300 px-1 py-0.5"><input type="text" value="${st.remark || ''}" onchange="updateStaffField(${idx}, 'remark', this.value)" class="w-full px-1.5 py-0.5 border border-transparent hover:border-slate-300 rounded text-left"></td>
+                </tr>
+              `).join('')}
             </tbody>
             <tfoot>
-              <tr class="bg-indigo-100 font-extrabold text-slate-900">
-                <td colspan="4" class="border border-slate-400 px-3 py-2 text-left kn">ಒಟ್ಟು ಮಾಸಿಕ ವೆಚ್ಚ / Total Monthly Expenditure</td>
-                <td class="border border-slate-400 px-3 py-2">${totBenef}</td>
-                <td class="border border-slate-400 px-3 py-2 text-right text-indigo-950">${grandExpenditure.toFixed(2)}</td>
+              <tr class="bg-slate-200 font-extrabold">
+                <td colspan="6" class="border border-slate-500 px-2.5 py-1.5 text-right">ಒಟ್ಟು ಗೌರವ ಧನ ಮೊತ್ತ / Total Honorarium</td>
+                <td class="border border-slate-500 px-2 py-1.5 text-right">${fmtNum(totalHonorarium)}</td>
+                <td class="border border-slate-500 px-2 py-1.5"></td>
               </tr>
             </tfoot>
+          </table>
+
+          <!-- Cooking Cost Block (1-5 / 8 & 6-7 / 9-10) -->
+          <div>
+            <p class="font-bold text-sm text-slate-900 mb-1.5">ಅಡುಗೆ ತಯಾರಿಕ ವೆಚ್ಚ</p>
+            <table class="report-table w-full border border-slate-400 border-collapse">
+              <thead>
+                <tr class="bg-slate-800 text-white">
+                  <th rowspan="2" class="border border-slate-600 px-2 py-1.5">ವರ್ಗ</th>
+                  <th colspan="6" class="border border-slate-600 px-2 py-1 bg-blue-900">1 ರಿಂದ 5 / 8ನೇ ತರಗತಿ ದರ: ${fmtNum(cRateP)}</th>
+                  <th colspan="6" class="border border-slate-600 px-2 py-1 bg-indigo-900">6–7 / 9–10ನೇ ತರಗತಿ ದರ: ${fmtNum(cRateH)}</th>
+                </tr>
+                <tr class="bg-slate-100 text-slate-800 text-[10px] font-bold">
+                  <th class="border border-slate-400 px-1 py-1">ಫಲಾನುಭವಿಗಳ ಸಂಖ್ಯೆ</th>
+                  <th class="border border-slate-400 px-1 py-1">ಆರಂಭಿಕ ಶಿಲ್ಕು</th>
+                  <th class="border border-slate-400 px-1 py-1">ತಿಂಗಳಲ್ಲಿ ಸ್ವೀಕೃತಿ</th>
+                  <th class="border border-slate-400 px-1 py-1">ಒಟ್ಟು</th>
+                  <th class="border border-slate-400 px-1 py-1">ತಿಂಗಳ ಖರ್ಚು</th>
+                  <th class="border border-slate-400 px-1 py-1">ಅಂತಿಮ ಶಿಲ್ಕು</th>
+
+                  <th class="border border-slate-400 px-1 py-1">ಫಲಾನುಭವಿಗಳ ಸಂಖ್ಯೆ</th>
+                  <th class="border border-slate-400 px-1 py-1">ಆರಂಭಿಕ ಶಿಲ್ಕು</th>
+                  <th class="border border-slate-400 px-1 py-1">ತಿಂಗಳಲ್ಲಿ ಸ್ವೀಕೃತಿ</th>
+                  <th class="border border-slate-400 px-1 py-1">ಒಟ್ಟು</th>
+                  <th class="border border-slate-400 px-1 py-1">ತಿಂಗಳ ಖರ್ಚು</th>
+                  <th class="border border-slate-400 px-1 py-1">ಅಂತಿಮ ಶಿಲ್ಕು</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="border border-slate-300 px-2 py-1 font-bold">SC</td>
+                  <td class="border border-slate-300 px-1 py-1 font-bold">${s.meal.p_sc}</td>
+                  <td class="border border-slate-300 px-1 py-0.5"><input type="number" step="0.01" value="${cOpPSc}" onchange="updateSummaryField('cook_op_p_sc', this.value, true)" class="w-full text-right font-semibold"></td>
+                  <td class="border border-slate-300 px-1 py-0.5"><input type="number" step="0.01" value="${cRcPSc}" onchange="updateSummaryField('cook_rc_p_sc', this.value, true)" class="w-full text-right font-semibold"></td>
+                  <td class="border border-slate-300 px-1 py-1 font-semibold">${fmtNum(cTotPSc)}</td>
+                  <td class="border border-slate-300 px-1 py-1 font-bold">${fmtNum(cExpPSc)}</td>
+                  <td class="border border-slate-300 px-1 py-1 font-bold">${fmtNum(cClPSc)}</td>
+
+                  <td class="border border-slate-300 px-1 py-1 font-bold">${s.meal.h_sc}</td>
+                  <td class="border border-slate-300 px-1 py-0.5"><input type="number" step="0.01" value="${cOpHSc}" onchange="updateSummaryField('cook_op_h_sc', this.value, true)" class="w-full text-right font-semibold"></td>
+                  <td class="border border-slate-300 px-1 py-0.5"><input type="number" step="0.01" value="${cRcHSc}" onchange="updateSummaryField('cook_rc_h_sc', this.value, true)" class="w-full text-right font-semibold"></td>
+                  <td class="border border-slate-300 px-1 py-1 font-semibold">${fmtNum(cTotHSc)}</td>
+                  <td class="border border-slate-300 px-1 py-1 font-bold">${fmtNum(cExpHSc)}</td>
+                  <td class="border border-slate-300 px-1 py-1 font-bold">${fmtNum(cClHSc)}</td>
+                </tr>
+                <tr class="bg-slate-50/60">
+                  <td class="border border-slate-300 px-2 py-1 font-bold">ST</td>
+                  <td class="border border-slate-300 px-1 py-1 font-bold">${s.meal.p_st}</td>
+                  <td class="border border-slate-300 px-1 py-0.5"><input type="number" step="0.01" value="${cOpPSt}" onchange="updateSummaryField('cook_op_p_st', this.value, true)" class="w-full text-right font-semibold"></td>
+                  <td class="border border-slate-300 px-1 py-0.5"><input type="number" step="0.01" value="${cRcPSt}" onchange="updateSummaryField('cook_rc_p_st', this.value, true)" class="w-full text-right font-semibold"></td>
+                  <td class="border border-slate-300 px-1 py-1 font-semibold">${fmtNum(cTotPSt)}</td>
+                  <td class="border border-slate-300 px-1 py-1 font-bold">${fmtNum(cExpPSt)}</td>
+                  <td class="border border-slate-300 px-1 py-1 font-bold">${fmtNum(cClPSt)}</td>
+
+                  <td class="border border-slate-300 px-1 py-1 font-bold">${s.meal.h_st}</td>
+                  <td class="border border-slate-300 px-1 py-0.5"><input type="number" step="0.01" value="${cOpHSt}" onchange="updateSummaryField('cook_op_h_st', this.value, true)" class="w-full text-right font-semibold"></td>
+                  <td class="border border-slate-300 px-1 py-0.5"><input type="number" step="0.01" value="${cRcHSt}" onchange="updateSummaryField('cook_rc_h_st', this.value, true)" class="w-full text-right font-semibold"></td>
+                  <td class="border border-slate-300 px-1 py-1 font-semibold">${fmtNum(cTotHSt)}</td>
+                  <td class="border border-slate-300 px-1 py-1 font-bold">${fmtNum(cExpHSt)}</td>
+                  <td class="border border-slate-300 px-1 py-1 font-bold">${fmtNum(cClHSt)}</td>
+                </tr>
+                <tr>
+                  <td class="border border-slate-300 px-2 py-1 font-bold">OBC</td>
+                  <td class="border border-slate-300 px-1 py-1 font-bold">${s.meal.p_obc}</td>
+                  <td class="border border-slate-300 px-1 py-0.5"><input type="number" step="0.01" value="${cOpPObc}" onchange="updateSummaryField('cook_op_p_obc', this.value, true)" class="w-full text-right font-semibold"></td>
+                  <td class="border border-slate-300 px-1 py-0.5"><input type="number" step="0.01" value="${cRcPObc}" onchange="updateSummaryField('cook_rc_p_obc', this.value, true)" class="w-full text-right font-semibold"></td>
+                  <td class="border border-slate-300 px-1 py-1 font-semibold">${fmtNum(cTotPObc)}</td>
+                  <td class="border border-slate-300 px-1 py-1 font-bold">${fmtNum(cExpPObc)}</td>
+                  <td class="border border-slate-300 px-1 py-1 font-bold">${fmtNum(cClPObc)}</td>
+
+                  <td class="border border-slate-300 px-1 py-1 font-bold">${s.meal.h_obc}</td>
+                  <td class="border border-slate-300 px-1 py-0.5"><input type="number" step="0.01" value="${cOpHObc}" onchange="updateSummaryField('cook_op_h_obc', this.value, true)" class="w-full text-right font-semibold"></td>
+                  <td class="border border-slate-300 px-1 py-0.5"><input type="number" step="0.01" value="${cRcHObc}" onchange="updateSummaryField('cook_rc_h_obc', this.value, true)" class="w-full text-right font-semibold"></td>
+                  <td class="border border-slate-300 px-1 py-1 font-semibold">${fmtNum(cTotHObc)}</td>
+                  <td class="border border-slate-300 px-1 py-1 font-bold">${fmtNum(cExpHObc)}</td>
+                  <td class="border border-slate-300 px-1 py-1 font-bold">${fmtNum(cClHObc)}</td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr class="bg-blue-100 font-extrabold">
+                  <td class="border border-slate-500 px-2 py-1.5">Total</td>
+                  <td class="border border-slate-500 px-1 py-1.5">${s.meal.p_tot}</td>
+                  <td class="border border-slate-500 px-1 py-1.5 text-right">${fmtNum(cTotPOp)}</td>
+                  <td class="border border-slate-500 px-1 py-1.5 text-right">${fmtNum(cTotPRc)}</td>
+                  <td class="border border-slate-500 px-1 py-1.5 text-right">${fmtNum(cTotPTot)}</td>
+                  <td class="border border-slate-500 px-1 py-1.5 text-right">${fmtNum(cTotPExp)}</td>
+                  <td class="border border-slate-500 px-1 py-1.5 text-right">${fmtNum(cTotPCl)}</td>
+
+                  <td class="border border-slate-500 px-1 py-1.5">${s.meal.h_tot}</td>
+                  <td class="border border-slate-500 px-1 py-1.5 text-right">${fmtNum(cTotHOp)}</td>
+                  <td class="border border-slate-500 px-1 py-1.5 text-right">${fmtNum(cTotHRc)}</td>
+                  <td class="border border-slate-500 px-1 py-1.5 text-right">${fmtNum(cTotHTot)}</td>
+                  <td class="border border-slate-500 px-1 py-1.5 text-right">${fmtNum(cTotHExp)}</td>
+                  <td class="border border-slate-500 px-1 py-1.5 text-right">${fmtNum(cTotHCl)}</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+
+          <!-- Ksheera Bhagya Expenditure Block -->
+          <div>
+            <p class="font-bold text-sm text-slate-900 mb-1.5">ಕ್ಷೀರ ಭಾಗ್ಯ ಯೋಜನೆ ವೆಚ್ಚ (1ರಿಂದ10ನೇ ತರಗತಿ) ದರ: ${fmtNum(mRate)}</p>
+            <table class="report-table w-full border border-slate-400 border-collapse">
+              <thead>
+                <tr class="bg-amber-900 text-white text-[10px]">
+                  <th class="border border-amber-700 px-2 py-1.5">ವರ್ಗ</th>
+                  <th class="border border-amber-700 px-2 py-1.5">ಫಲಾನುಭವಿಗಳ ಸಂಖ್ಯೆ</th>
+                  <th class="border border-amber-700 px-2 py-1.5">ಆರಂಭಿಕ ಶಿಲ್ಕು</th>
+                  <th class="border border-amber-700 px-2 py-1.5">ತಿಂಗಳಲ್ಲಿ ಸ್ವೀಕೃತಿ</th>
+                  <th class="border border-amber-700 px-2 py-1.5">ಒಟ್ಟು</th>
+                  <th class="border border-amber-700 px-2 py-1.5">ತಿಂಗಳ ಖರ್ಚು</th>
+                  <th class="border border-amber-700 px-2 py-1.5">ಅಂತಿಮ ಶಿಲ್ಕು</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="border border-slate-300 px-2 py-1 font-bold">SC</td>
+                  <td class="border border-slate-300 px-2 py-1 font-bold">${s.milk.sc}</td>
+                  <td class="border border-slate-300 px-2 py-0.5"><input type="number" step="0.01" value="${mOpSc}" onchange="updateSummaryField('milk_op_sc', this.value, true)" class="w-full text-right font-semibold"></td>
+                  <td class="border border-slate-300 px-2 py-0.5"><input type="number" step="0.01" value="${mRcSc}" onchange="updateSummaryField('milk_rc_sc', this.value, true)" class="w-full text-right font-semibold"></td>
+                  <td class="border border-slate-300 px-2 py-1 text-right font-semibold">${fmtNum(mTotSc)}</td>
+                  <td class="border border-slate-300 px-2 py-1 text-right font-bold">${fmtNum(mExpSc)}</td>
+                  <td class="border border-slate-300 px-2 py-1 text-right font-bold">${fmtNum(mClSc)}</td>
+                </tr>
+                <tr class="bg-slate-50/60">
+                  <td class="border border-slate-300 px-2 py-1 font-bold">ST</td>
+                  <td class="border border-slate-300 px-2 py-1 font-bold">${s.milk.st}</td>
+                  <td class="border border-slate-300 px-2 py-0.5"><input type="number" step="0.01" value="${mOpSt}" onchange="updateSummaryField('milk_op_st', this.value, true)" class="w-full text-right font-semibold"></td>
+                  <td class="border border-slate-300 px-2 py-0.5"><input type="number" step="0.01" value="${mRcSt}" onchange="updateSummaryField('milk_rc_st', this.value, true)" class="w-full text-right font-semibold"></td>
+                  <td class="border border-slate-300 px-2 py-1 text-right font-semibold">${fmtNum(mTotSt)}</td>
+                  <td class="border border-slate-300 px-2 py-1 text-right font-bold">${fmtNum(mExpSt)}</td>
+                  <td class="border border-slate-300 px-2 py-1 text-right font-bold">${fmtNum(mClSt)}</td>
+                </tr>
+                <tr>
+                  <td class="border border-slate-300 px-2 py-1 font-bold">OBC</td>
+                  <td class="border border-slate-300 px-2 py-1 font-bold">${s.milk.obc}</td>
+                  <td class="border border-slate-300 px-2 py-0.5"><input type="number" step="0.01" value="${mOpObc}" onchange="updateSummaryField('milk_op_obc', this.value, true)" class="w-full text-right font-semibold"></td>
+                  <td class="border border-slate-300 px-2 py-0.5"><input type="number" step="0.01" value="${mRcObc}" onchange="updateSummaryField('milk_rc_obc', this.value, true)" class="w-full text-right font-semibold"></td>
+                  <td class="border border-slate-300 px-2 py-1 text-right font-semibold">${fmtNum(mTotObc)}</td>
+                  <td class="border border-slate-300 px-2 py-1 text-right font-bold">${fmtNum(mExpObc)}</td>
+                  <td class="border border-slate-300 px-2 py-1 text-right font-bold">${fmtNum(mClObc)}</td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr class="bg-amber-100 font-extrabold">
+                  <td class="border border-slate-500 px-2 py-1.5">Total</td>
+                  <td class="border border-slate-500 px-2 py-1.5">${s.milk.grand}</td>
+                  <td class="border border-slate-500 px-2 py-1.5 text-right">${fmtNum(mTotOp)}</td>
+                  <td class="border border-slate-500 px-2 py-1.5 text-right">${fmtNum(mTotRc)}</td>
+                  <td class="border border-slate-500 px-2 py-1.5 text-right">${fmtNum(mTotAmt)}</td>
+                  <td class="border border-slate-500 px-2 py-1.5 text-right">${fmtNum(mTotExp)}</td>
+                  <td class="border border-slate-500 px-2 py-1.5 text-right">${fmtNum(mTotCl)}</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+
+          <!-- Supplementary Nutrition: State Govt (1-10) -->
+          <div>
+            <p class="font-bold text-sm text-slate-900 mb-1.5">ಪೂರಕ ಪೌಷ್ಟಿಕ ಯೋಜನೆ ವೆಚ್ಚ ರಾಜ್ಯ ಸರ್ಕಾರ (1ರಿಂದ10ನೇ ತರಗತಿ) • Egg @₹${fmtNum(eggRate)} | Banana @₹${fmtNum(bananaRate)}</p>
+            <table class="report-table w-full border border-slate-400 border-collapse">
+              <thead>
+                <tr class="bg-emerald-900 text-white text-[10px]">
+                  <th class="border border-emerald-700 px-2 py-1.5">ವರ್ಗ</th>
+                  <th class="border border-emerald-700 px-2 py-1.5">ಮೊಟ್ಟೆ ಸೇವಿಸಿದ ಮಕ್ಕಳ ಸಂಖ್ಯೆ</th>
+                  <th class="border border-emerald-700 px-2 py-1.5">ಬಾಳೆ ಹಣ್ಣು ಸೇವಿಸಿದ ಮಕ್ಕಳ ಸಂಖ್ಯೆ</th>
+                  <th class="border border-emerald-700 px-2 py-1.5">ಒಟ್ಟು ಫಲಾನುಭವಿಗಳ ಸಂಖ್ಯೆ</th>
+                  <th class="border border-emerald-700 px-2 py-1.5">ಆರಂಭಿಕ ಶಿಲ್ಕು</th>
+                  <th class="border border-emerald-700 px-2 py-1.5">ತಿಂಗಳಲ್ಲಿ ಸ್ವೀಕೃತಿ</th>
+                  <th class="border border-emerald-700 px-2 py-1.5">ಒಟ್ಟು</th>
+                  <th class="border border-emerald-700 px-2 py-1.5">ತಿಂಗಳ ಖರ್ಚು</th>
+                  <th class="border border-emerald-700 px-2 py-1.5">ಅಂತಿಮ ಶಿಲ್ಕು</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="border border-slate-300 px-2 py-1 font-bold">SC</td>
+                  <td class="border border-slate-300 px-2 py-1 font-bold">${s.egg.govtSc}</td>
+                  <td class="border border-slate-300 px-2 py-1 font-bold">${s.ban.govtSc}</td>
+                  <td class="border border-slate-300 px-2 py-1 font-bold">${s.egg.govtSc + s.ban.govtSc}</td>
+                  <td class="border border-slate-300 px-2 py-0.5"><input type="number" step="0.01" value="${gOpSc}" onchange="updateSummaryField('govt_egg_op_sc', this.value, true)" class="w-full text-right font-semibold"></td>
+                  <td class="border border-slate-300 px-2 py-0.5"><input type="number" step="0.01" value="${gRcSc}" onchange="updateSummaryField('govt_egg_rc_sc', this.value, true)" class="w-full text-right font-semibold"></td>
+                  <td class="border border-slate-300 px-2 py-1 text-right font-semibold">${fmtNum(gTotSc)}</td>
+                  <td class="border border-slate-300 px-2 py-1 text-right font-bold">${fmtNum(gExpSc)}</td>
+                  <td class="border border-slate-300 px-2 py-1 text-right font-bold">${fmtNum(gClSc)}</td>
+                </tr>
+                <tr class="bg-slate-50/60">
+                  <td class="border border-slate-300 px-2 py-1 font-bold">ST</td>
+                  <td class="border border-slate-300 px-2 py-1 font-bold">${s.egg.govtSt}</td>
+                  <td class="border border-slate-300 px-2 py-1 font-bold">${s.ban.govtSt}</td>
+                  <td class="border border-slate-300 px-2 py-1 font-bold">${s.egg.govtSt + s.ban.govtSt}</td>
+                  <td class="border border-slate-300 px-2 py-0.5"><input type="number" step="0.01" value="${gOpSt}" onchange="updateSummaryField('govt_egg_op_st', this.value, true)" class="w-full text-right font-semibold"></td>
+                  <td class="border border-slate-300 px-2 py-0.5"><input type="number" step="0.01" value="${gRcSt}" onchange="updateSummaryField('govt_egg_rc_st', this.value, true)" class="w-full text-right font-semibold"></td>
+                  <td class="border border-slate-300 px-2 py-1 text-right font-semibold">${fmtNum(gTotSt)}</td>
+                  <td class="border border-slate-300 px-2 py-1 text-right font-bold">${fmtNum(gExpSt)}</td>
+                  <td class="border border-slate-300 px-2 py-1 text-right font-bold">${fmtNum(gClSt)}</td>
+                </tr>
+                <tr>
+                  <td class="border border-slate-300 px-2 py-1 font-bold">OBC</td>
+                  <td class="border border-slate-300 px-2 py-1 font-bold">${s.egg.govtObc}</td>
+                  <td class="border border-slate-300 px-2 py-1 font-bold">${s.ban.govtObc}</td>
+                  <td class="border border-slate-300 px-2 py-1 font-bold">${s.egg.govtObc + s.ban.govtObc}</td>
+                  <td class="border border-slate-300 px-2 py-0.5"><input type="number" step="0.01" value="${gOpObc}" onchange="updateSummaryField('govt_egg_op_obc', this.value, true)" class="w-full text-right font-semibold"></td>
+                  <td class="border border-slate-300 px-2 py-0.5"><input type="number" step="0.01" value="${gRcObc}" onchange="updateSummaryField('govt_egg_rc_obc', this.value, true)" class="w-full text-right font-semibold"></td>
+                  <td class="border border-slate-300 px-2 py-1 text-right font-semibold">${fmtNum(gTotObc)}</td>
+                  <td class="border border-slate-300 px-2 py-1 text-right font-bold">${fmtNum(gExpObc)}</td>
+                  <td class="border border-slate-300 px-2 py-1 text-right font-bold">${fmtNum(gClObc)}</td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr class="bg-emerald-100 font-extrabold">
+                  <td class="border border-slate-500 px-2 py-1.5">Total</td>
+                  <td class="border border-slate-500 px-2 py-1.5">${s.egg.govt}</td>
+                  <td class="border border-slate-500 px-2 py-1.5">${s.ban.govt}</td>
+                  <td class="border border-slate-500 px-2 py-1.5">${s.egg.govt + s.ban.govt}</td>
+                  <td class="border border-slate-500 px-2 py-1.5 text-right">${fmtNum(gTotOp)}</td>
+                  <td class="border border-slate-500 px-2 py-1.5 text-right">${fmtNum(gTotRc)}</td>
+                  <td class="border border-slate-500 px-2 py-1.5 text-right">${fmtNum(gTotAmt)}</td>
+                  <td class="border border-slate-500 px-2 py-1.5 text-right">${fmtNum(gTotExp)}</td>
+                  <td class="border border-slate-500 px-2 py-1.5 text-right">${fmtNum(gTotCl)}</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+
+          <!-- Supplementary Nutrition: APF (1-10) -->
+          <div>
+            <p class="font-bold text-sm text-slate-900 mb-1.5">ಪೂರಕ ಪೌಷ್ಟಿಕ ಯೋಜನೆ ವೆಚ್ಚ ಎ.ಪಿ.ಎಫ್ (1ರಿಂದ 10ನೇ ತರಗತಿ)</p>
+            <table class="report-table w-full border border-slate-400 border-collapse">
+              <thead>
+                <tr class="bg-slate-800 text-white text-[10px]">
+                  <th class="border border-slate-600 px-2 py-1.5">ವರ್ಗ</th>
+                  <th class="border border-slate-600 px-2 py-1.5">ಮೊಟ್ಟೆ ಸೇವಿಸಿದ ಮಕ್ಕಳ ಸಂಖ್ಯೆ</th>
+                  <th class="border border-slate-600 px-2 py-1.5">ಬಾಳೆ ಹಣ್ಣು ಸೇವಿಸಿದ ಮಕ್ಕಳ ಸಂಖ್ಯೆ</th>
+                  <th class="border border-slate-600 px-2 py-1.5">ಒಟ್ಟು ಫಲಾನುಭವಿಗಳ ಸಂಖ್ಯೆ</th>
+                  <th class="border border-slate-600 px-2 py-1.5">ಆರಂಭಿಕ ಶಿಲ್ಕು</th>
+                  <th class="border border-slate-600 px-2 py-1.5">ತಿಂಗಳಲ್ಲಿ ಸ್ವೀಕೃತಿ</th>
+                  <th class="border border-slate-600 px-2 py-1.5">ಒಟ್ಟು</th>
+                  <th class="border border-slate-600 px-2 py-1.5">ತಿಂಗಳ ಖರ್ಚು</th>
+                  <th class="border border-slate-600 px-2 py-1.5">ಅಂತಿಮ ಶಿಲ್ಕು</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="border border-slate-300 px-2 py-1 font-bold">ಮೊಟ್ಟೆ / Egg</td>
+                  <td class="border border-slate-300 px-2 py-1 font-bold">${s.egg.apf}</td>
+                  <td class="border border-slate-300 px-2 py-1">0</td>
+                  <td class="border border-slate-300 px-2 py-1 font-bold">${s.egg.apf}</td>
+                  <td class="border border-slate-300 px-2 py-0.5"><input type="number" step="0.01" value="${apfEggOp}" onchange="updateSummaryField('apf_egg_op', this.value, true)" class="w-full text-right font-semibold"></td>
+                  <td class="border border-slate-300 px-2 py-0.5"><input type="number" step="0.01" value="${apfEggRc}" onchange="updateSummaryField('apf_egg_rc', this.value, true)" class="w-full text-right font-semibold"></td>
+                  <td class="border border-slate-300 px-2 py-1 text-right font-semibold">${fmtNum(apfEggTotAmt)}</td>
+                  <td class="border border-slate-300 px-2 py-1 text-right font-bold">${fmtNum(apfEggExp)}</td>
+                  <td class="border border-slate-300 px-2 py-1 text-right font-bold">${fmtNum(apfEggCl)}</td>
+                </tr>
+                <tr class="bg-slate-50/60">
+                  <td class="border border-slate-300 px-2 py-1 font-bold">ಬಾಳೆಹಣ್ಣು / Banana</td>
+                  <td class="border border-slate-300 px-2 py-1">0</td>
+                  <td class="border border-slate-300 px-2 py-1 font-bold">${s.ban.apf}</td>
+                  <td class="border border-slate-300 px-2 py-1 font-bold">${s.ban.apf}</td>
+                  <td class="border border-slate-300 px-2 py-0.5"><input type="number" step="0.01" value="${apfBanOp}" onchange="updateSummaryField('apf_ban_op', this.value, true)" class="w-full text-right font-semibold"></td>
+                  <td class="border border-slate-300 px-2 py-0.5"><input type="number" step="0.01" value="${apfBanRc}" onchange="updateSummaryField('apf_ban_rc', this.value, true)" class="w-full text-right font-semibold"></td>
+                  <td class="border border-slate-300 px-2 py-1 text-right font-semibold">${fmtNum(apfBanTotAmt)}</td>
+                  <td class="border border-slate-300 px-2 py-1 text-right font-bold">${fmtNum(apfBanExp)}</td>
+                  <td class="border border-slate-300 px-2 py-1 text-right font-bold">${fmtNum(apfBanCl)}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Food Grains Details Block (Page 2 Top) -->
+          <div>
+            <p class="font-bold text-sm text-slate-900 mb-1.5">ಆಹಾರ ಧಾನ್ಯದ ವಿವರ (ಪ್ರಾಥಮಿಕ ಮತ್ತು ಪ್ರೌಢ)</p>
+            <table class="report-table w-full border border-slate-400 border-collapse">
+              <thead>
+                <tr class="bg-slate-800 text-white">
+                  <th rowspan="2" class="border border-slate-600 px-2 py-1.5">ಆಹಾರ ಧಾನ್ಯ</th>
+                  <th colspan="5" class="border border-slate-600 px-2 py-1 bg-blue-900">1 ರಿಂದ 5 / 8ನೇ ತರಗತಿ</th>
+                  <th colspan="5" class="border border-slate-600 px-2 py-1 bg-indigo-900">6–7 / 9–10ನೇ ತರಗತಿ</th>
+                </tr>
+                <tr class="bg-slate-100 text-slate-800 text-[10px] font-bold">
+                  <th class="border border-slate-400 px-1 py-1">ಆರಂಭಿಕ ಶಿಲ್ಕು</th>
+                  <th class="border border-slate-400 px-1 py-1">ತಿಂಗಳಲ್ಲಿ ಸ್ವೀಕೃತಿ</th>
+                  <th class="border border-slate-400 px-1 py-1">ಒಟ್ಟು</th>
+                  <th class="border border-slate-400 px-1 py-1">ತಿಂಗಳ ಖರ್ಚು</th>
+                  <th class="border border-slate-400 px-1 py-1">ಅಂತಿಮ ಶಿಲ್ಕು</th>
+
+                  <th class="border border-slate-400 px-1 py-1">ಆರಂಭಿಕ ಶಿಲ್ಕು</th>
+                  <th class="border border-slate-400 px-1 py-1">ತಿಂಗಳಲ್ಲಿ ಸ್ವೀಕೃತಿ</th>
+                  <th class="border border-slate-400 px-1 py-1">ಒಟ್ಟು</th>
+                  <th class="border border-slate-400 px-1 py-1">ತಿಂಗಳ ಖರ್ಚು</th>
+                  <th class="border border-slate-400 px-1 py-1">ಅಂತಿಮ ಶಿಲ್ಕು</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="border border-slate-300 px-2 py-1 font-bold text-left">• ಅಕ್ಕಿ / Rice</td>
+                  <td class="border border-slate-300 px-1 py-1">${fmtNum(riceOpP, 3)}</td>
+                  <td class="border border-slate-300 px-1 py-0.5"><input type="number" step="0.001" value="${riceRcP}" onchange="updateSummaryField('grain_rc_rice_p', this.value, true)" class="w-full text-center font-semibold"></td>
+                  <td class="border border-slate-300 px-1 py-1 font-semibold">${fmtNum(riceTotP, 3)}</td>
+                  <td class="border border-slate-300 px-1 py-1 font-bold">${fmtNum(riceExpP, 3)}</td>
+                  <td class="border border-slate-300 px-1 py-1 font-bold">${fmtNum(riceClP, 3)}</td>
+
+                  <td class="border border-slate-300 px-1 py-1">${fmtNum(riceOpH, 3)}</td>
+                  <td class="border border-slate-300 px-1 py-0.5"><input type="number" step="0.001" value="${riceRcH}" onchange="updateSummaryField('grain_rc_rice_h', this.value, true)" class="w-full text-center font-semibold"></td>
+                  <td class="border border-slate-300 px-1 py-1 font-semibold">${fmtNum(riceTotH, 3)}</td>
+                  <td class="border border-slate-300 px-1 py-1 font-bold">${fmtNum(riceExpH, 3)}</td>
+                  <td class="border border-slate-300 px-1 py-1 font-bold">${fmtNum(riceClH, 3)}</td>
+                </tr>
+                <tr class="bg-slate-50/60">
+                  <td class="border border-slate-300 px-2 py-1 font-bold text-left">• ಗೋಧಿ / Wheat</td>
+                  <td class="border border-slate-300 px-1 py-1">${fmtNum(wheatOpP, 3)}</td>
+                  <td class="border border-slate-300 px-1 py-0.5"><input type="number" step="0.001" value="${wheatRcP}" onchange="updateSummaryField('grain_rc_wheat_p', this.value, true)" class="w-full text-center font-semibold"></td>
+                  <td class="border border-slate-300 px-1 py-1 font-semibold">${fmtNum(wheatTotP, 3)}</td>
+                  <td class="border border-slate-300 px-1 py-1 font-bold">${fmtNum(wheatExpP, 3)}</td>
+                  <td class="border border-slate-300 px-1 py-1 font-bold">${fmtNum(wheatClP, 3)}</td>
+
+                  <td class="border border-slate-300 px-1 py-1">${fmtNum(wheatOpH, 3)}</td>
+                  <td class="border border-slate-300 px-1 py-0.5"><input type="number" step="0.001" value="${wheatRcH}" onchange="updateSummaryField('grain_rc_wheat_h', this.value, true)" class="w-full text-center font-semibold"></td>
+                  <td class="border border-slate-300 px-1 py-1 font-semibold">${fmtNum(wheatTotH, 3)}</td>
+                  <td class="border border-slate-300 px-1 py-1 font-bold">${fmtNum(wheatExpH, 3)}</td>
+                  <td class="border border-slate-300 px-1 py-1 font-bold">${fmtNum(wheatClH, 3)}</td>
+                </tr>
+                <tr>
+                  <td class="border border-slate-300 px-2 py-1 font-bold text-left">• ಬೇಳೆ / Dal</td>
+                  <td class="border border-slate-300 px-1 py-1">${fmtNum(dalOpP, 3)}</td>
+                  <td class="border border-slate-300 px-1 py-0.5"><input type="number" step="0.001" value="${dalRcP}" onchange="updateSummaryField('grain_rc_dal_p', this.value, true)" class="w-full text-center font-semibold"></td>
+                  <td class="border border-slate-300 px-1 py-1 font-semibold">${fmtNum(dalTotP, 3)}</td>
+                  <td class="border border-slate-300 px-1 py-1 font-bold">${fmtNum(dalExpP, 3)}</td>
+                  <td class="border border-slate-300 px-1 py-1 font-bold">${fmtNum(dalClP, 3)}</td>
+
+                  <td class="border border-slate-300 px-1 py-1">${fmtNum(dalOpH, 3)}</td>
+                  <td class="border border-slate-300 px-1 py-0.5"><input type="number" step="0.001" value="${dalRcH}" onchange="updateSummaryField('grain_rc_dal_h', this.value, true)" class="w-full text-center font-semibold"></td>
+                  <td class="border border-slate-300 px-1 py-1 font-semibold">${fmtNum(dalTotH, 3)}</td>
+                  <td class="border border-slate-300 px-1 py-1 font-bold">${fmtNum(dalExpH, 3)}</td>
+                  <td class="border border-slate-300 px-1 py-1 font-bold">${fmtNum(dalClH, 3)}</td>
+                </tr>
+                <tr class="bg-slate-50/60">
+                  <td class="border border-slate-300 px-2 py-1 font-bold text-left">• ಅಡುಗೆ ಎಣ್ಣೆ / Oil</td>
+                  <td class="border border-slate-300 px-1 py-1">${fmtNum(oilOpP, 3)}</td>
+                  <td class="border border-slate-300 px-1 py-0.5"><input type="number" step="0.001" value="${oilRcP}" onchange="updateSummaryField('grain_rc_oil_p', this.value, true)" class="w-full text-center font-semibold"></td>
+                  <td class="border border-slate-300 px-1 py-1 font-semibold">${fmtNum(oilTotP, 3)}</td>
+                  <td class="border border-slate-300 px-1 py-1 font-bold">${fmtNum(oilExpP, 3)}</td>
+                  <td class="border border-slate-300 px-1 py-1 font-bold">${fmtNum(oilClP, 3)}</td>
+
+                  <td class="border border-slate-300 px-1 py-1">${fmtNum(oilOpH, 3)}</td>
+                  <td class="border border-slate-300 px-1 py-0.5"><input type="number" step="0.001" value="${oilRcH}" onchange="updateSummaryField('grain_rc_oil_h', this.value, true)" class="w-full text-center font-semibold"></td>
+                  <td class="border border-slate-300 px-1 py-1 font-semibold">${fmtNum(oilTotH, 3)}</td>
+                  <td class="border border-slate-300 px-1 py-1 font-bold">${fmtNum(oilExpH, 3)}</td>
+                  <td class="border border-slate-300 px-1 py-1 font-bold">${fmtNum(oilClH, 3)}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Milk Powder & Ragi Malt Information Block -->
+          <div>
+            <p class="font-bold text-sm text-slate-900 mb-1.5">ಕ್ಷೀರ ಭಾಗ್ಯ ಯೋಜನೆ ಮತ್ತು ರಾಗಿ ಮಾಲ್ಟ್ ಮಾಹಿತಿ (1ರಿಂದ10ನೇ ತರಗತಿ)</p>
+            <table class="report-table w-full border border-slate-400 border-collapse">
+              <thead>
+                <tr class="bg-slate-800 text-white">
+                  <th colspan="4" class="border border-slate-600 px-2 py-1 bg-amber-900">ಹಾಲಿನ ಪುಡಿ ಪ್ರಾಥಮಿಕ / ಪ್ರೌಢ (1ರಿಂದ 10ನೇ ತರಗತಿ)</th>
+                  <th colspan="4" class="border border-slate-600 px-2 py-1 bg-indigo-900">ರಾಗಿ ಮಾಲ್ಟ್ ಪ್ರಾಥಮಿಕ / ಪ್ರೌಢ (1ರಿಂದ 10ನೇ ತರಗತಿ)</th>
+                </tr>
+                <tr class="bg-slate-100 text-slate-800 text-[10px] font-bold">
+                  <th class="border border-slate-400 px-1.5 py-1">ಆರಂಭಿಕ ಶಿಲ್ಕು</th>
+                  <th class="border border-slate-400 px-1.5 py-1">ತಿಂಗಳಲ್ಲಿ ಸ್ವೀಕೃತಿ</th>
+                  <th class="border border-slate-400 px-1.5 py-1">ತಿಂಗಳ ಖರ್ಚು</th>
+                  <th class="border border-slate-400 px-1.5 py-1">ಅಂತಿಮ ಶಿಲ್ಕು</th>
+
+                  <th class="border border-slate-400 px-1.5 py-1">ಆರಂಭಿಕ ಶಿಲ್ಕು</th>
+                  <th class="border border-slate-400 px-1.5 py-1">ತಿಂಗಳಲ್ಲಿ ಸ್ವೀಕೃತಿ</th>
+                  <th class="border border-slate-400 px-1.5 py-1">ತಿಂಗಳ ಖರ್ಚು</th>
+                  <th class="border border-slate-400 px-1.5 py-1">ಅಂತಿಮ ಶಿಲ್ಕು</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="border border-slate-300 px-1.5 py-0.5"><input type="number" step="0.001" value="${mpSheetOp}" onchange="updateSummaryField('mp_sheet_op', this.value, true)" class="w-full text-center font-semibold"></td>
+                  <td class="border border-slate-300 px-1.5 py-0.5"><input type="number" step="0.001" value="${mpSheetRc}" onchange="updateSummaryField('mp_sheet_rc', this.value, true)" class="w-full text-center font-semibold"></td>
+                  <td class="border border-slate-300 px-1.5 py-1 font-bold">${fmtNum(mpSheetExp, 3)}</td>
+                  <td class="border border-slate-300 px-1.5 py-1 font-bold">${fmtNum(mpSheetCl, 3)}</td>
+
+                  <td class="border border-slate-300 px-1.5 py-0.5"><input type="number" step="0.001" value="${rmSheetOp}" onchange="updateSummaryField('rm_sheet_op', this.value, true)" class="w-full text-center font-semibold"></td>
+                  <td class="border border-slate-300 px-1.5 py-0.5"><input type="number" step="0.001" value="${rmSheetRc}" onchange="updateSummaryField('rm_sheet_rc', this.value, true)" class="w-full text-center font-semibold"></td>
+                  <td class="border border-slate-300 px-1.5 py-1 font-bold">${fmtNum(rmSheetExp, 3)}</td>
+                  <td class="border border-slate-300 px-1.5 py-1 font-bold">${fmtNum(rmSheetCl, 3)}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- IFA Tablets & RBSK Block -->
+          <div>
+            <p class="font-bold text-sm text-slate-900 mb-1.5">ಮಾತ್ರೆಗಳ ಮಾಹಿತಿ ಹಾಗೂ ಮೊಬೈಲ್ ಆರೋಗ್ಯ (RBSK)</p>
+            <table class="report-table w-full border border-slate-400 border-collapse">
+              <tbody>
+                <tr>
+                  <td class="border border-slate-300 px-2.5 py-1.5 text-left font-semibold bg-slate-50 w-2/3">• 4 ಐಎಫ್‌ಎ ಮಾತ್ರೆಗಳನ್ನು ಪಡೆದಿರುವ ವರ್ಗ 1 ರಿಂದ 8 ರವರೆಗಿನ ಮಕ್ಕಳ ಸಂಖ್ಯೆ (ಗಂಡು)</td>
+                  <td class="border border-slate-300 px-2 py-0.5"><input type="number" min="0" value="${op.ifa_boys_1_8 ?? 0}" onchange="updateSummaryField('ifa_boys_1_8', this.value, true)" class="w-full text-center font-bold"></td>
+                </tr>
+                <tr>
+                  <td class="border border-slate-300 px-2.5 py-1.5 text-left font-semibold bg-slate-50">• 4 ಐಎಫ್‌ಎ ಮಾತ್ರೆಗಳನ್ನು ಪಡೆದಿರುವ ವರ್ಗ 1 ರಿಂದ 8 ರವರೆಗಿನ ಮಕ್ಕಳ ಸಂಖ್ಯೆ (ಹೆಣ್ಣು)</td>
+                  <td class="border border-slate-300 px-2 py-0.5"><input type="number" min="0" value="${op.ifa_girls_1_8 ?? 0}" onchange="updateSummaryField('ifa_girls_1_8', this.value, true)" class="w-full text-center font-bold"></td>
+                </tr>
+                <tr>
+                  <td class="border border-slate-300 px-2.5 py-1.5 text-left font-semibold bg-slate-50">ಮೊಬೈಲ್ ಆರೋಗ್ಯ (RBSK) ತಂಡವು ಪ್ರದರ್ಶಿಸಿದ ಮಕ್ಕಳ ಸಂಖ್ಯೆ</td>
+                  <td class="border border-slate-300 px-2 py-0.5"><input type="number" min="0" value="${op.rbsk_screened ?? 0}" onchange="updateSummaryField('rbsk_screened', this.value, true)" class="w-full text-center font-bold"></td>
+                </tr>
+                <tr>
+                  <td class="border border-slate-300 px-2.5 py-1.5 text-left font-semibold bg-slate-50">ಮೊಬೈಲ್ ಆರೋಗ್ಯ (RBSK) ತಂಡವು ಉಲ್ಲೇಖಿಸಿದ ಮಕ್ಕಳ ಸಂಖ್ಯೆ</td>
+                  <td class="border border-slate-300 px-2 py-0.5"><input type="number" min="0" value="${op.rbsk_referred ?? 0}" onchange="updateSummaryField('rbsk_referred', this.value, true)" class="w-full text-center font-bold"></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Cylinder & Other Info Block -->
+          <div>
+            <p class="font-bold text-sm text-slate-900 mb-1.5">ಸಿಲಿಂಡರ್ ಮಾಹಿತಿ ಹಾಗೂ ಇತರೆ</p>
+            <table class="report-table w-full border border-slate-400 border-collapse">
+              <thead>
+                <tr class="bg-slate-800 text-white text-[10px]">
+                  <th class="border border-slate-600 px-2 py-1.5">ಮಂಜೂರಾದ ಸಿಲಿಂಡರ್‌ಗಳ ಸಂಖ್ಯೆ</th>
+                  <th class="border border-slate-600 px-2 py-1.5">ಆರಂಭಿಕ ಶಿಲ್ಕು ಸಿಲಿಂಡರ್ ತುಂಬಿದ್ದು</th>
+                  <th class="border border-slate-600 px-2 py-1.5">ತಿಂಗಳಲ್ಲಿ ಸ್ವೀಕೃತಿ</th>
+                  <th class="border border-slate-600 px-2 py-1.5">ತಿಂಗಳ ಖರ್ಚು</th>
+                  <th class="border border-slate-600 px-2 py-1.5">ಅಂತಿಮ ಶಿಲ್ಕು</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="border border-slate-300 px-2 py-0.5"><input type="number" min="0" value="${op.cyl_sanctioned ?? 11}" onchange="updateSummaryField('cyl_sanctioned', this.value, true)" class="w-full text-center font-bold"></td>
+                  <td class="border border-slate-300 px-2 py-0.5"><input type="number" min="0" value="${op.cyl_op ?? 0}" onchange="updateSummaryField('cyl_op', this.value, true)" class="w-full text-center font-semibold"></td>
+                  <td class="border border-slate-300 px-2 py-0.5"><input type="number" min="0" value="${op.cyl_rc ?? 0}" onchange="updateSummaryField('cyl_rc', this.value, true)" class="w-full text-center font-semibold"></td>
+                  <td class="border border-slate-300 px-2 py-0.5"><input type="number" min="0" value="${op.cyl_exp ?? 0}" onchange="updateSummaryField('cyl_exp', this.value, true)" class="w-full text-center font-semibold"></td>
+                  <td class="border border-slate-300 px-2 py-1 font-bold">${cylCl}</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <table class="report-table w-full border border-slate-400 border-collapse mt-3">
+              <thead>
+                <tr class="bg-slate-100 text-slate-800 text-[10px] font-bold">
+                  <th class="border border-slate-400 px-2 py-1">ಸ್ಟೀಲ್ ಪಾತ್ರೆಗಳು</th>
+                  <th class="border border-slate-400 px-2 py-1">ಶಾಲಾ ಪೌಷ್ಟಿಕ ವನ</th>
+                  <th class="border border-slate-400 px-2 py-1">ಸಾರ್ವಜನಿಕ ದೂರುಗಳು</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="border border-slate-300 px-2 py-0.5"><input type="text" value="${op.steel_vessels || ''}" onchange="updateSummaryField('steel_vessels', this.value)" class="w-full text-center font-semibold"></td>
+                  <td class="border border-slate-300 px-2 py-0.5"><input type="text" value="${op.kitchen_garden || ''}" onchange="updateSummaryField('kitchen_garden', this.value)" class="w-full text-center font-semibold"></td>
+                  <td class="border border-slate-300 px-2 py-0.5"><input type="text" value="${op.public_complaints || ''}" onchange="updateSummaryField('public_complaints', this.value)" class="w-full text-center font-semibold"></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Monthly Expenditure & Purchase Summary -->
+          <table class="report-table w-full border border-slate-500 border-collapse">
+            <tbody>
+              <tr>
+                <td class="border border-slate-400 px-3 py-1.5 text-left font-bold bg-slate-50 w-2/3">Total Mid day Meal Expenditure for this Month is:</td>
+                <td class="border border-slate-400 px-3 py-1.5 text-right font-extrabold text-indigo-950">₹ ${fmtNum(calcMdmExp)}</td>
+              </tr>
+              <tr>
+                <td class="border border-slate-400 px-3 py-1.5 text-left font-bold bg-slate-50">Total Egg/Banana Expenditure for this Month is:</td>
+                <td class="border border-slate-400 px-3 py-1.5 text-right font-extrabold text-emerald-950">₹ ${fmtNum(calcEggBanExp)}</td>
+              </tr>
+              <tr>
+                <td class="border border-slate-400 px-3 py-1.5 text-left font-bold bg-slate-50">Toor Dal - Cooking Oil Purchased amount for this Month is (1–8):</td>
+                <td class="border border-slate-400 px-2 py-0.5">
+                  <div class="flex items-center justify-end gap-2">
+                    <span class="text-[10px] text-slate-500">Dal:</span>
+                    <input type="number" step="0.01" value="${op.pur_dal_8 ?? 0}" onchange="updateSummaryField('pur_dal_8', this.value, true)" class="w-20 text-right font-semibold border border-slate-200 rounded px-1">
+                    <span class="text-[10px] text-slate-500">Oil:</span>
+                    <input type="number" step="0.01" value="${op.pur_oil_8 ?? 0}" onchange="updateSummaryField('pur_oil_8', this.value, true)" class="w-20 text-right font-semibold border border-slate-200 rounded px-1">
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="border border-slate-400 px-3 py-1.5 text-left font-bold bg-slate-50">Toor Dal - Cooking Oil Purchased amount for this Month is (9–10):</td>
+                <td class="border border-slate-400 px-2 py-0.5">
+                  <div class="flex items-center justify-end gap-2">
+                    <span class="text-[10px] text-slate-500">Dal:</span>
+                    <input type="number" step="0.01" value="${op.pur_dal_9_10 ?? 0}" onchange="updateSummaryField('pur_dal_9_10', this.value, true)" class="w-20 text-right font-semibold border border-slate-200 rounded px-1">
+                    <span class="text-[10px] text-slate-500">Oil:</span>
+                    <input type="number" step="0.01" value="${op.pur_oil_9_10 ?? 0}" onchange="updateSummaryField('pur_oil_9_10', this.value, true)" class="w-20 text-right font-semibold border border-slate-200 rounded px-1">
+                  </div>
+                </td>
+              </tr>
+              <tr class="bg-indigo-100 font-extrabold text-sm">
+                <td class="border border-slate-500 px-3 py-2 text-left">Total Amount:</td>
+                <td class="border border-slate-500 px-3 py-2 text-right text-indigo-950">₹ ${fmtNum(grandTotalAmt)}</td>
+              </tr>
+            </tbody>
           </table>
         </div>
       `;
