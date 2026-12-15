@@ -94,7 +94,7 @@
     @media print {
       @page {
         size: A4 portrait !important;
-        margin: 8mm 7mm !important;
+        margin: 6mm !important;
       }
       body {
         background: #ffffff !important;
@@ -112,6 +112,16 @@
       .print-only {
         display: block !important;
       }
+      /* Completely remove dashboard KPI strips, summary cards, and extra blocks when printing */
+      .dashboard-strip,
+      .summary-cards,
+      #att_summary_pills,
+      #att_breakdown_grid,
+      #eggBananaSummaryCards,
+      #milkRagiSummaryCards,
+      #milkRagiStockReconBody {
+        display: none !important;
+      }
       .print-container {
         max-width: 100% !important;
         width: 100% !important;
@@ -128,50 +138,143 @@
       .report-panel.hidden-on-print {
         display: none !important;
       }
-      tr {
-        break-inside: avoid;
-        page-break-inside: avoid;
-      }
       thead {
         display: table-header-group;
       }
-      /* Portrait-fitted Daily Register & Sub-Report Print */
-      table.register-table,
-      table.sub-table {
+
+      /* Single-page strict A4 portrait rules for non-MIS reports (no cramped min-height blocks) */
+      body.printing-single-page .print-container {
+        display: block !important;
+        max-height: 285mm !important;
+        overflow: hidden !important;
+        page-break-after: avoid !important;
+        break-after: avoid !important;
+      }
+      body.printing-single-page #singlePageFitScaler {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 2px !important;
+        min-height: 0 !important;
+        height: auto !important;
+      }
+      body.printing-single-page #landscapePrintBanner {
+        margin-bottom: 2px !important;
+        padding-bottom: 2px !important;
+        border-bottom-width: 0.75px !important;
+        min-height: 0 !important;
+        height: auto !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      body.printing-single-page #landscapePrintBanner h2 {
+        font-size: 7.4pt !important;
+        line-height: 1.08 !important;
+      }
+      body.printing-single-page #landscapePrintBanner h3 {
+        font-size: 7pt !important;
+        line-height: 1.08 !important;
+        margin-top: 0.5px !important;
+      }
+      body.printing-single-page #landscapePrintBanner > div {
+        font-size: 6pt !important;
+        margin-top: 0.5px !important;
+      }
+      body.printing-single-page .report-panel:not(#panel-mis):not(.hidden-on-print) {
+        padding: 2px !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        border: none !important;
+        min-height: 0 !important;
+        height: auto !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+      body.printing-single-page .report-panel:not(#panel-mis):not(.hidden-on-print) > * + * {
+        margin-top: 2px !important;
+      }
+      body.printing-single-page .report-panel:not(#panel-mis):not(.hidden-on-print) h3 {
+        font-size: 7.4pt !important;
+        line-height: 1.1 !important;
+      }
+      body.printing-single-page .report-panel:not(#panel-mis):not(.hidden-on-print) p {
+        font-size: 5.8pt !important;
+        line-height: 1.08 !important;
+      }
+      body.printing-single-page #landscapePrintFooter {
+        margin-top: 2px !important;
+        padding: 2px 3px !important;
+        gap: 4px !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        font-size: 5.8pt !important;
+        line-height: 1.1 !important;
+        min-height: 0 !important;
+        height: auto !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+      body.printing-single-page #landscapePrintFooter .h-7 {
+        height: 10px !important;
+        width: 78px !important;
+      }
+      body.printing-single-page tr {
+        min-height: 0 !important;
+        height: auto !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      /* Compact Portrait Table Cell Padding & Font Size for Single-Page Reports */
+      body.printing-single-page table.register-table,
+      body.printing-single-page table.sub-table {
         width: 100% !important;
         max-width: 100% !important;
         table-layout: fixed !important;
         border-collapse: collapse !important;
-        font-size: 6.4pt !important;
-        line-height: 1.15 !important;
+        font-size: 4.9pt !important;
+        line-height: 1.04 !important;
       }
-      table.register-table th,
-      table.register-table td,
-      table.sub-table th,
-      table.sub-table td {
-        border: 0.75px solid #1e293b !important;
-        padding: 1.5px 1px !important;
+      body.printing-single-page table.register-table th,
+      body.printing-single-page table.register-table td,
+      body.printing-single-page table.sub-table th,
+      body.printing-single-page table.sub-table td {
+        border: 0.5px solid #1e293b !important;
+        padding: 0.5px 1px !important;
+        min-height: 0 !important;
+        height: auto !important;
         overflow-wrap: anywhere !important;
         word-break: break-word !important;
         min-width: 0 !important;
       }
-      table.register-table input,
-      table.register-table select,
-      table.sub-table input {
+      body.printing-single-page table.register-table input,
+      body.printing-single-page table.register-table select,
+      body.printing-single-page table.sub-table input {
         width: 100% !important;
         max-width: 100% !important;
         height: auto !important;
+        min-height: 0 !important;
         border: none !important;
         background: transparent !important;
         padding: 0 !important;
         margin: 0 !important;
         color: #000 !important;
-        font-size: 6.4pt !important;
-        line-height: 1.15 !important;
+        font-size: 4.9pt !important;
+        line-height: 1.04 !important;
         appearance: none;
       }
-      /* Official 2-Page MIS Portrait Print */
-      .mis-sheet {
+      body.printing-single-page #singlePageFitScaler {
+        transform-origin: top center !important;
+        width: 100% !important;
+      }
+
+      /* Official 2-Page MIS Portrait Print (Exempt from single-page fit, clean Page 1 -> Page 2 break) */
+      body.printing-mis tr {
+        min-height: 0 !important;
+        height: auto !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      body.printing-mis .mis-sheet {
         border: none !important;
         box-shadow: none !important;
         border-radius: 0 !important;
@@ -179,26 +282,28 @@
         margin: 0 !important;
         max-width: 100% !important;
         width: 100% !important;
+        min-height: 0 !important;
+        height: auto !important;
       }
-      .mis-page-break {
-        break-after: page;
-        page-break-after: always;
+      body.printing-mis .mis-page-break {
+        break-after: page !important;
+        page-break-after: always !important;
         margin-bottom: 0 !important;
       }
-      .mis-official-table {
+      body.printing-mis .mis-official-table {
         width: 100% !important;
         max-width: 100% !important;
         font-size: 8.2pt !important;
         line-height: 1.2 !important;
       }
-      .mis-official-table th,
-      .mis-official-table td {
+      body.printing-mis .mis-official-table th,
+      body.printing-mis .mis-official-table td {
         border: 0.75px solid #000000 !important;
         padding: 1.5px 3px !important;
         overflow-wrap: break-word !important;
       }
-      .mis-official-table input,
-      .mis-official-table select {
+      body.printing-mis .mis-official-table input,
+      body.printing-mis .mis-official-table select {
         background: transparent !important;
         border: none !important;
         padding: 0 !important;
@@ -410,6 +515,7 @@
   <!-- Main Content Workspace -->
   <main class="max-w-[1600px] w-full mx-auto px-3 sm:px-6 py-5 flex-1 space-y-5 print-container">
 
+    <div id="singlePageFitScaler" class="space-y-5">
     <!-- Dynamic Print Header for Portrait Reports (Daily Register & Sub-Reports) -->
     <div id="landscapePrintBanner" class="hidden text-center mb-1.5 border-b-2 border-black pb-1">
       <h2 class="text-[10.5pt] font-bold kn leading-tight">ಜಿಲ್ಲಾ ಪಂಚಾಯತ <span id="p_dist_top">ಬಾಗಲಕೋಟೆ</span> • ಶಾಲಾ ಶಿಕ್ಷಣ ಇಲಾಖೆ, ಪಿಎಂ ಪೋಷಣೆ ನಿರ್ಮಾಣ್ ಯೋಜನೆ (ಅಕ್ಷರ ದಾಸೋಹ), ತಾಲ್ಲೂಕು ಪಂಚಾಯತ <span id="p_taluk_top">ಬಾದಾಮಿ</span></h2>
@@ -489,8 +595,8 @@
       </div>
     </section>
 
-    <!-- Summary KPI Cards -->
-    <section class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3.5 no-print">
+    <!-- Summary KPI Cards (Dashboard - hidden during print) -->
+    <section class="dashboard-strip summary-cards grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3.5 no-print">
       <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs">
         <p class="text-xs font-semibold text-slate-500 kn">ಬಿಸಿಊಟ ದಿನಗಳು / Meal Days</p>
         <p id="kpi_days" class="text-2xl font-extrabold text-slate-900 mt-1">20</p>
@@ -1237,74 +1343,7 @@
       </div>
     </section>
 
-    <!-- ===================================================================== -->
-    <!-- TAB 6: FOOD ITEMS & RATION NORMS (ಆಹಾರ ಧಾನ್ಯ ಮತ್ತು ದಾಸ್ತಾನು ವರದಿ)      -->
-    <!-- ===================================================================== -->
-    <section id="panel-food_items" class="report-panel hidden bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-6 space-y-5">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
-        <div>
-          <h3 class="text-base font-extrabold text-slate-900 kn">ಆಹಾರ ಧಾನ್ಯ ಮತ್ತು ದಾಸ್ತಾನು ವರದಿ / Food Items &amp; Ration Norms Comparison</h3>
-          <p class="text-xs text-slate-500">Configurable gram norms per student (Cooking Oil: 1-5/8 = 5g, 6-7/9-10 = 7.5g) comparing norm-calculated consumption vs. actual MIS stock ledger expenditure.</p>
-        </div>
-        <button onclick="resetRationNorms()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 transition no-print">
-          ↺ Reset Default Gram Norms
-        </button>
-      </div>
-
-      <!-- Configurable Gram Norms Grid -->
-      <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3 bg-indigo-50/70 p-4 rounded-xl border border-indigo-200 no-print">
-        <div>
-          <label class="block text-[11px] font-bold text-indigo-950 mb-1">Grain 1-5/8 (g)</label>
-          <input type="number" id="norm_grain_p" value="100" oninput="renderFoodItemsReport()" class="w-full px-2.5 py-1.5 bg-white border border-indigo-200 rounded-lg text-sm font-bold text-indigo-900">
-        </div>
-        <div>
-          <label class="block text-[11px] font-bold text-indigo-950 mb-1">Grain 6-7/9-10 (g)</label>
-          <input type="number" id="norm_grain_h" value="150" oninput="renderFoodItemsReport()" class="w-full px-2.5 py-1.5 bg-white border border-indigo-200 rounded-lg text-sm font-bold text-indigo-900">
-        </div>
-        <div>
-          <label class="block text-[11px] font-bold text-indigo-950 mb-1">Tur Dal 1-5/8 (g)</label>
-          <input type="number" id="norm_dal_p" value="20" oninput="renderFoodItemsReport()" class="w-full px-2.5 py-1.5 bg-white border border-indigo-200 rounded-lg text-sm font-bold text-indigo-900">
-        </div>
-        <div>
-          <label class="block text-[11px] font-bold text-indigo-950 mb-1">Tur Dal 6-7/9-10 (g)</label>
-          <input type="number" id="norm_dal_h" value="30" oninput="renderFoodItemsReport()" class="w-full px-2.5 py-1.5 bg-white border border-indigo-200 rounded-lg text-sm font-bold text-indigo-900">
-        </div>
-        <div>
-          <label class="block text-[11px] font-bold text-amber-900 mb-1">Oil 1-5/8 (g)</label>
-          <input type="number" step="0.5" id="norm_oil_p" value="5" oninput="renderFoodItemsReport()" class="w-full px-2.5 py-1.5 bg-amber-50 border border-amber-300 rounded-lg text-sm font-bold text-amber-950">
-        </div>
-        <div>
-          <label class="block text-[11px] font-bold text-amber-900 mb-1">Oil 6-7/9-10 (g)</label>
-          <input type="number" step="0.5" id="norm_oil_h" value="7.5" oninput="renderFoodItemsReport()" class="w-full px-2.5 py-1.5 bg-amber-50 border border-amber-300 rounded-lg text-sm font-bold text-amber-950">
-        </div>
-        <div>
-          <label class="block text-[11px] font-bold text-indigo-950 mb-1">Salt (g)</label>
-          <input type="number" step="0.5" id="norm_salt" value="5" oninput="renderFoodItemsReport()" class="w-full px-2.5 py-1.5 bg-white border border-indigo-200 rounded-lg text-sm font-bold text-indigo-900">
-        </div>
-        <div>
-          <label class="block text-[11px] font-bold text-indigo-950 mb-1">Vegetables/Cond (g)</label>
-          <input type="number" step="1" id="norm_veg" value="50" oninput="renderFoodItemsReport()" class="w-full px-2.5 py-1.5 bg-white border border-indigo-200 rounded-lg text-sm font-bold text-indigo-900">
-        </div>
-      </div>
-
-      <div class="overflow-x-auto mis-scroll">
-        <table class="sub-table w-full text-xs border-collapse">
-          <thead>
-            <tr class="bg-slate-800 text-white kn">
-              <th class="border border-slate-600 px-3 py-2.5 text-left">ಆಹಾರ ಸಾಮಗ್ರಿ / Food Item</th>
-              <th class="border border-slate-600 px-2 py-2 text-center">Unit</th>
-              <th class="border border-slate-600 px-2 py-2 text-center">Applied Norms</th>
-              <th class="border border-slate-600 px-2 py-2 text-right">1-5/8 Norm Calc</th>
-              <th class="border border-slate-600 px-2 py-2 text-right">6-7/9-10 Norm Calc</th>
-              <th class="border border-slate-600 px-2 py-2 text-right bg-indigo-900">Total Norm Calc</th>
-              <th class="border border-slate-600 px-2 py-2 text-right bg-emerald-900">Actual MIS Ledger Exp</th>
-              <th class="border border-slate-600 px-2 py-2 text-right">Variance (Ledger - Norm)</th>
-            </tr>
-          </thead>
-          <tbody id="foodItemsTableBody" class="divide-y divide-slate-200"></tbody>
-        </table>
-      </div>
-    </section>
+    </div><!-- /#singlePageFitScaler -->
 
     <!-- Portrait Print Footer Signatures (Hidden on Official 2-Page MIS tab) -->
     <div id="landscapePrintFooter" class="p-4 bg-white rounded-2xl border border-slate-200 shadow-xs flex flex-col sm:flex-row justify-between items-start sm:items-end gap-6 text-xs">
@@ -1694,9 +1733,96 @@
     // TAB NAVIGATION & FORCED A4 PORTRAIT PRINT ENGINE (ALL FORMATS)
     // =========================================================================
     function enforcePortraitPrintStyles() {
-      document.getElementById('dynamicPrintStyle').textContent = '@page { size: A4 portrait; margin: 8mm 7mm; }';
-      document.getElementById('printModeBadge').textContent = '📐 All Formats: A4 Portrait (210×297mm)';
+      document.getElementById('dynamicPrintStyle').textContent = '@page { size: A4 portrait; margin: 6mm; }';
+      document.body.classList.remove('printing-single-page', 'printing-mis');
+      const dashboardEls = document.querySelectorAll('.dashboard-strip, .summary-cards');
+      dashboardEls.forEach(el => el.classList.add('no-print'));
+      if (appState.activeTab === 'mis') {
+        document.body.classList.add('printing-mis');
+        document.getElementById('printModeBadge').textContent = '📐 MIS: A4 Portrait 2-Page (Exempt from 1-Page Fit)';
+      } else {
+        document.body.classList.add('printing-single-page');
+        document.getElementById('printModeBadge').textContent = '📐 Report: 1-Page A4 Portrait (No Dashboard)';
+      }
     }
+
+    function applySinglePagePortraitScale() {
+      const scaler = document.getElementById('singlePageFitScaler');
+      const footer = document.getElementById('landscapePrintFooter');
+      if (!scaler) return;
+      if (appState.activeTab === 'mis') {
+        scaler.style.transform = '';
+        scaler.style.width = '';
+        if (footer) {
+          footer.style.transform = '';
+          footer.style.width = '';
+        }
+        return;
+      }
+      // Printable A4 portrait height at 96dpi with 6mm top & bottom margins (~285mm ≈ 1077px)
+      const targetPrintableHeightPx = 1045;
+      scaler.style.transform = 'scale(1)';
+      scaler.style.width = '100%';
+      if (footer) {
+        footer.style.transform = 'scale(1)';
+        footer.style.width = '100%';
+      }
+
+      const scalerHeight = Math.max(
+        scaler.getBoundingClientRect().height || 0,
+        scaler.scrollHeight || 0
+      );
+      const footerHeight = footer && !footer.classList.contains('hidden-on-print')
+        ? Math.max(footer.getBoundingClientRect().height || 0, footer.scrollHeight || 0)
+        : 0;
+      const totalContentHeight = scalerHeight + footerHeight;
+
+      if (totalContentHeight > targetPrintableHeightPx) {
+        const scaleRatio = Math.max(0.45, Math.min(1, +(targetPrintableHeightPx / totalContentHeight).toFixed(4)));
+        scaler.style.transform = `scale(${scaleRatio})`;
+        scaler.style.width = `${(100 / scaleRatio).toFixed(2)}%`;
+        if (footer && !footer.classList.contains('hidden-on-print')) {
+          footer.style.transformOrigin = 'top center';
+          footer.style.transform = `scale(${scaleRatio})`;
+          footer.style.width = `${(100 / scaleRatio).toFixed(2)}%`;
+        }
+      } else {
+        scaler.style.transform = '';
+        scaler.style.width = '';
+        if (footer) {
+          footer.style.transform = '';
+          footer.style.width = '';
+        }
+      }
+    }
+
+    function clearSinglePagePortraitScale() {
+      document.body.classList.remove('printing-single-page', 'printing-mis');
+      const scaler = document.getElementById('singlePageFitScaler');
+      const footer = document.getElementById('landscapePrintFooter');
+      if (scaler) {
+        scaler.style.transform = '';
+        scaler.style.width = '';
+      }
+      if (footer) {
+        footer.style.transform = '';
+        footer.style.width = '';
+      }
+    }
+
+    window.addEventListener('beforeprint', () => {
+      enforcePortraitPrintStyles();
+      if (appState.activeTab !== 'mis') {
+        applySinglePagePortraitScale();
+      } else {
+        clearSinglePagePortraitScale();
+        document.body.classList.add('printing-mis');
+      }
+    });
+
+    window.addEventListener('afterprint', () => {
+      clearSinglePagePortraitScale();
+    });
 
     function handlePrintFormatChange(selectedFormat) {
       if (selectedFormat && selectedFormat !== 'active') {
@@ -1754,7 +1880,13 @@
         switchTab(appState.activeTab, false);
       }
       enforcePortraitPrintStyles();
+      if (appState.activeTab !== 'mis') {
+        applySinglePagePortraitScale();
+      } else {
+        clearSinglePagePortraitScale();
+      }
       window.print();
+      setTimeout(clearSinglePagePortraitScale, 300);
     }
 
     function renderActiveSubReport() {
