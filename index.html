@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Kannada:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style id="dynamicPrintStyle">
-    @page { size: A4 landscape; margin: 6mm; }
+    @page { size: A4 portrait; margin: 8mm 7mm; }
   </style>
   <style>
     body {
@@ -92,11 +92,17 @@
     }
 
     @media print {
+      @page {
+        size: A4 portrait !important;
+        margin: 8mm 7mm !important;
+      }
       body {
         background: #ffffff !important;
         color: #000000 !important;
         margin: 0 !important;
         padding: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
@@ -114,6 +120,7 @@
       }
       .mis-scroll {
         overflow: visible !important;
+        max-width: 100% !important;
       }
       .sticky-col {
         position: static !important;
@@ -121,37 +128,57 @@
       .report-panel.hidden-on-print {
         display: none !important;
       }
-      /* Daily Register & Sub-Report Print */
+      tr {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      thead {
+        display: table-header-group;
+      }
+      /* Portrait-fitted Daily Register & Sub-Report Print */
       table.register-table,
       table.sub-table {
         width: 100% !important;
+        max-width: 100% !important;
+        table-layout: fixed !important;
         border-collapse: collapse !important;
-        font-size: 8.5px !important;
+        font-size: 6.4pt !important;
+        line-height: 1.15 !important;
       }
       table.register-table th,
       table.register-table td,
       table.sub-table th,
       table.sub-table td {
-        border: 1px solid #1e293b !important;
-        padding: 2px 3px !important;
+        border: 0.75px solid #1e293b !important;
+        padding: 1.5px 1px !important;
+        overflow-wrap: anywhere !important;
+        word-break: break-word !important;
+        min-width: 0 !important;
       }
       table.register-table input,
       table.register-table select,
       table.sub-table input {
+        width: 100% !important;
+        max-width: 100% !important;
+        height: auto !important;
         border: none !important;
         background: transparent !important;
         padding: 0 !important;
+        margin: 0 !important;
         color: #000 !important;
-        font-size: 8.5px !important;
+        font-size: 6.4pt !important;
+        line-height: 1.15 !important;
         appearance: none;
       }
-      /* Official 2-Page MIS Print */
+      /* Official 2-Page MIS Portrait Print */
       .mis-sheet {
         border: none !important;
         box-shadow: none !important;
         border-radius: 0 !important;
         padding: 0 !important;
         margin: 0 !important;
+        max-width: 100% !important;
+        width: 100% !important;
       }
       .mis-page-break {
         break-after: page;
@@ -159,19 +186,23 @@
         margin-bottom: 0 !important;
       }
       .mis-official-table {
-        font-size: 9px !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        font-size: 8.2pt !important;
+        line-height: 1.2 !important;
       }
       .mis-official-table th,
       .mis-official-table td {
-        border: 1px solid #000000 !important;
-        padding: 2px 3px !important;
+        border: 0.75px solid #000000 !important;
+        padding: 1.5px 3px !important;
+        overflow-wrap: break-word !important;
       }
       .mis-official-table input,
       .mis-official-table select {
         background: transparent !important;
         border: none !important;
         padding: 0 !important;
-        font-size: 9px !important;
+        font-size: 8.2pt !important;
         color: #000000 !important;
         appearance: none;
       }
@@ -369,7 +400,7 @@
             <span>📊</span> Export CSV
           </button>
           <button onclick="printActiveReport()" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-indigo-950 text-xs font-extrabold shadow-md flex items-center gap-1.5 transition">
-            <span>🖨️</span> Print Active Report (A4)
+            <span>🖨️</span> Print Portrait (A4)
           </button>
         </div>
       </div>
@@ -379,11 +410,11 @@
   <!-- Main Content Workspace -->
   <main class="max-w-[1600px] w-full mx-auto px-3 sm:px-6 py-5 flex-1 space-y-5 print-container">
 
-    <!-- Dynamic Print Header for Landscape Reports (Daily Register & Sub-Reports) -->
-    <div id="landscapePrintBanner" class="hidden text-center mb-2 border-b-2 border-black pb-1.5">
-      <h2 class="text-sm font-bold kn">ಜಿಲ್ಲಾ ಪಂಚಾಯತ <span id="p_dist_top">ಬಾಗಲಕೋಟೆ</span> • ಶಾಲಾ ಶಿಕ್ಷಣ ಇಲಾಖೆ, ಪಿಎಂ ಪೋಷಣೆ ನಿರ್ಮಾಣ್ ಯೋಜನೆ (ಅಕ್ಷರ ದಾಸೋಹ), ತಾಲ್ಲೂಕು ಪಂಚಾಯತ <span id="p_taluk_top">ಬಾದಾಮಿ</span></h2>
-      <h3 class="text-xs font-bold kn" id="p_report_title">ದೈನಂದಿನ ಹಾಜರಾತಿ &amp; ಬಿಸಿಊಟ ದಾಖಲೆ</h3>
-      <div class="flex justify-between items-center text-[10px] font-bold mt-1 px-2">
+    <!-- Dynamic Print Header for Portrait Reports (Daily Register & Sub-Reports) -->
+    <div id="landscapePrintBanner" class="hidden text-center mb-1.5 border-b-2 border-black pb-1">
+      <h2 class="text-[10.5pt] font-bold kn leading-tight">ಜಿಲ್ಲಾ ಪಂಚಾಯತ <span id="p_dist_top">ಬಾಗಲಕೋಟೆ</span> • ಶಾಲಾ ಶಿಕ್ಷಣ ಇಲಾಖೆ, ಪಿಎಂ ಪೋಷಣೆ ನಿರ್ಮಾಣ್ ಯೋಜನೆ (ಅಕ್ಷರ ದಾಸೋಹ), ತಾಲ್ಲೂಕು ಪಂಚಾಯತ <span id="p_taluk_top">ಬಾದಾಮಿ</span></h2>
+      <h3 class="text-[9.5pt] font-bold kn mt-0.5" id="p_report_title">ದೈನಂದಿನ ಹಾಜರಾತಿ &amp; ಬಿಸಿಊಟ ದಾಖಲೆ</h3>
+      <div class="flex flex-wrap justify-between items-center text-[8pt] font-bold mt-1 px-1 gap-1">
         <span class="kn">ಶಾಲೆಯ ಹೆಸರು: <span id="p_school">ಜಿ.ಎಂ.ಕೆ ಪ್ರೌಢಶಾಲೆ ಬಾದಾಮಿ</span> (DISE: <span id="p_dise">29020105503</span>)</span>
         <span class="kn">ತಾ: <span id="p_taluk">ಬಾದಾಮಿ</span> &nbsp; ಜಿ: <span id="p_dist">ಬಾಗಲಕೋಟೆ</span></span>
         <span class="kn">ತಿಂಗಳು &amp; ವರ್ಷ: <span id="p_period">November 2026</span></span>
@@ -517,8 +548,21 @@
           ⚖️ 6. Food Items &amp; Norms (ಆಹಾರ ಧಾನ್ಯ)
         </button>
       </div>
-      <div id="printModeBadge" class="text-xs font-semibold text-indigo-700 bg-indigo-50 border border-indigo-200 px-3 py-1.5 rounded-xl">
-        🖨️ Print Mode: A4 Landscape
+      <div class="flex flex-wrap items-center gap-2">
+        <label for="printFormatSelector" class="text-xs font-bold text-slate-700 kn">Print Format:</label>
+        <select id="printFormatSelector" onchange="handlePrintFormatChange(this.value)"
+          class="text-xs font-bold text-indigo-950 bg-indigo-50 border border-indigo-200 px-3 py-1.5 rounded-xl focus:ring-2 focus:ring-indigo-500">
+          <option value="active" selected>📄 Current Report • A4 Portrait (210×297mm)</option>
+          <option value="register">📅 Daily Register • A4 Portrait</option>
+          <option value="mis">🏛️ Official 2-Page MIS • A4 Portrait</option>
+          <option value="attendance">👥 Attendance Report • A4 Portrait</option>
+          <option value="egg_banana">🥚 Egg &amp; Banana • A4 Portrait</option>
+          <option value="milk_ragi">🥛 Milk &amp; Ragi Malt • A4 Portrait</option>
+          <option value="food_items">⚖️ Food Items &amp; Norms • A4 Portrait</option>
+        </select>
+        <span id="printModeBadge" class="text-xs font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-xl">
+          📐 All Formats: A4 Portrait (210×297mm)
+        </span>
       </div>
     </div>
 
@@ -1262,10 +1306,10 @@
       </div>
     </section>
 
-    <!-- Landscape Print Footer Signatures (Hidden on Official 2-Page MIS tab) -->
+    <!-- Portrait Print Footer Signatures (Hidden on Official 2-Page MIS tab) -->
     <div id="landscapePrintFooter" class="p-4 bg-white rounded-2xl border border-slate-200 shadow-xs flex flex-col sm:flex-row justify-between items-start sm:items-end gap-6 text-xs">
       <div class="space-y-1 text-slate-600">
-        <p class="font-bold text-slate-800 kn">ಸೂಚನೆ / Note:</p>
+        <p class="font-bold text-slate-800 kn">ಸೂಚನೆ / Note (A4 Portrait Format):</p>
         <p class="kn">• Cooking Oil Norms: 1-5/8 = 5g/child, 6-7/9-10 = 7.5g/child | Grain: 1-5/8 = 100g, 6-7/9-10 = 150g | Milk Powder: 18g/child.</p>
       </div>
       <div class="flex gap-10 sm:gap-16 pt-4 sm:pt-0 w-full sm:w-auto justify-between sm:justify-end">
@@ -1647,12 +1691,29 @@
     }
 
     // =========================================================================
-    // TAB NAVIGATION & DYNAMIC A4 ORIENTATION PRINT ENGINE
+    // TAB NAVIGATION & FORCED A4 PORTRAIT PRINT ENGINE (ALL FORMATS)
     // =========================================================================
+    function enforcePortraitPrintStyles() {
+      document.getElementById('dynamicPrintStyle').textContent = '@page { size: A4 portrait; margin: 8mm 7mm; }';
+      document.getElementById('printModeBadge').textContent = '📐 All Formats: A4 Portrait (210×297mm)';
+    }
+
+    function handlePrintFormatChange(selectedFormat) {
+      if (selectedFormat && selectedFormat !== 'active') {
+        switchTab(selectedFormat, true);
+      }
+      enforcePortraitPrintStyles();
+    }
+
     function switchTab(tabKey, persist = true) {
       appState.activeTab = tabKey;
       if (persist) saveState();
       syncHeadersAndTitles();
+
+      const fmtSel = document.getElementById('printFormatSelector');
+      if (fmtSel && fmtSel.value !== 'active' && fmtSel.value !== tabKey) {
+        fmtSel.value = 'active';
+      }
 
       const tabs = ['register', 'mis', 'attendance', 'egg_banana', 'milk_ragi', 'food_items'];
       tabs.forEach(k => {
@@ -1669,15 +1730,9 @@
         }
       });
 
+      enforcePortraitPrintStyles();
+
       const isMis = tabKey === 'mis';
-      document.getElementById('dynamicPrintStyle').textContent = isMis
-        ? '@page { size: A4 portrait; margin: 7mm 8mm; }'
-        : '@page { size: A4 landscape; margin: 6mm; }';
-
-      document.getElementById('printModeBadge').textContent = isMis
-        ? '🖨️ Print Mode: A4 Portrait (2-Page Official MIS)'
-        : '🖨️ Print Mode: A4 Landscape';
-
       const banner = document.getElementById('landscapePrintBanner');
       const footer = document.getElementById('landscapePrintFooter');
       if (isMis) {
@@ -1692,7 +1747,13 @@
     }
 
     function printActiveReport() {
-      switchTab(appState.activeTab, false);
+      const selVal = document.getElementById('printFormatSelector')?.value;
+      if (selVal && selVal !== 'active' && selVal !== appState.activeTab) {
+        switchTab(selVal, true);
+      } else {
+        switchTab(appState.activeTab, false);
+      }
+      enforcePortraitPrintStyles();
       window.print();
     }
 
