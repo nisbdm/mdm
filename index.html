@@ -31,18 +31,15 @@
       opacity: 0.65;
       font-weight: 500;
     }
-    body[data-lang="both"] .lang-block-pair .lang-en::before {
-      content: "";
-    }
 
-    /* Elevated Executive Card Surface */
+    /* Executive Card Surface */
     .exec-card {
       background: #ffffff;
       border: 1px solid #e2e8f0;
-      box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.06);
+      box-shadow: 0 4px 18px -2px rgba(15, 23, 42, 0.06);
     }
 
-    /* Subtle Geometric Header Pattern */
+    /* Hero Gradient */
     .hero-pattern {
       background-color: #064e3b;
       background-image:
@@ -52,34 +49,260 @@
     }
 
     /* Custom Scrollbars */
-    .mis-scroll::-webkit-scrollbar {
-      height: 9px;
-      width: 9px;
-    }
-    .mis-scroll::-webkit-scrollbar-track {
-      background: #f1f5f9;
-      border-radius: 9999px;
-    }
-    .mis-scroll::-webkit-scrollbar-thumb {
-      background: #cbd5e1;
-      border-radius: 9999px;
-    }
-    .mis-scroll::-webkit-scrollbar-thumb:hover {
-      background: #94a3b8;
-    }
+    .mis-scroll::-webkit-scrollbar { height: 9px; width: 9px; }
+    .mis-scroll::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 9999px; }
+    .mis-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    .mis-scroll::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
 
     /* Clean Number Inputs & Zero Dimming */
+    input[type="number"].cell-num {
+      -moz-appearance: textfield;
+      appearance: textfield;
+    }
+    input[type="number"].cell-num::-webkit-outer-spin-button,
+    input[type="number"].cell-num::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input.is-zero {
+      color: #94a3b8 !important;
+      font-weight: 400 !important;
+    }
+    input.is-zero:focus {
+      color: #0f172a !important;
+      font-weight: 700 !important;
+    }
+
+    .cell-print-val { display: none; }
+    .print-only { display: none; }
+
+    /* Print A4 Official Formatting */
+    @media print {
+      @page {
+        size: A4 landscape;
+        margin: 6mm 8mm;
+      }
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        font-size: 8pt !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .no-print { display: none !important; }
+      .print-only { display: block !important; }
+      .print-container {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .exec-card {
+        box-shadow: none !important;
+        border: 1px solid #334155 !important;
+        border-radius: 0 !important;
+      }
+      .mis-scroll {
+        overflow: visible !important;
+        max-height: none !important;
+      }
+      table.mis-table {
+        width: 100% !important;
+        border-collapse: collapse !important;
+        font-size: 7pt !important;
+      }
+      table.mis-table th,
+      table.mis-table td {
+        border: 1px solid #334155 !important;
+        padding: 2px 3px !important;
+      }
+      .cell-input, .cell-select { display: none !important; }
+      .cell-print-val { display: inline !important; }
+      body[data-print-scope="all"] .report-sheet-section {
+        display: block !important;
+        page-break-after: always;
+        break-after: page;
+        margin-bottom: 0 !important;
+      }
+      body[data-print-scope="all"] .report-sheet-section:last-of-type {
+        page-break-after: auto;
+        break-after: auto;
+      }
+    }
+  </style>
+</head>
+<body data-lang="both" data-print-scope="single" class="min-h-screen antialiased selection:bg-emerald-200 selection:text-emerald-950">
+
+  <!-- Toast Notification Container -->
+  <div id="toastBox" aria-live="polite" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm no-print"></div>
+
+  <!-- ===================================================================== -->
+  <!-- TOP INSTITUTIONAL BANNER & MULTI-MONTH CONTROLS                       -->
+  <!-- ===================================================================== -->
+  <header class="hero-pattern text-white shadow-lg border-b-4 border-amber-400 no-print">
+    <div class="max-w-[1720px] mx-auto px-4 sm:px-6 py-4 space-y-3.5">
+
+      <!-- Row 1: Institutional Title + Language Pill Switcher -->
+      <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3">
+        <div class="flex items-start gap-3">
+          <div class="hidden sm:flex w-11 h-11 rounded-2xl bg-amber-400/20 border border-amber-300/40 items-center justify-center text-xl shrink-0 shadow-inner">
+            🍲
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2 text-[11px] sm:text-xs font-semibold text-emerald-100/95">
+              <span>ಜಿಲ್ಲಾ ಪಂಚಾಯತ ಬಾಗಲಕೋಟೆ • ಶಾಲಾ ಶಿಕ್ಷಣ ಇಲಾಖೆ, ಪಿಎಂ ಪೋಷಣೆ ನಿರ್ಮಾಣ್ ಯೋಜನೆ (ಅಕ್ಷರ ದಾಸೋಹ), ತಾಲ್ಲೂಕು ಪಂಚಾಯತ ಬಾದಾಮಿ</span>
+              <span class="px-2 py-0.5 rounded-full bg-amber-400 text-emerald-950 font-extrabold text-[10px] tracking-wide uppercase">
+                MIS & Official Report Suite
+              </span>
+            </div>
+            <h1 class="text-lg sm:text-2xl font-extrabold tracking-tight text-white mt-0.5">
+              <span class="lang-kn">ಶಾಲಾ ಮಾಸಿಕ (ಎಂ.ಐ.ಎಸ್) ಮಾಹಿತಿ ಮತ್ತು ವರದಿ ಜನರೇಟರ್</span>
+              <span class="lang-en">School Monthly (MIS) Info & Official Report Generator</span>
+            </h1>
+          </div>
+        </div>
+
+        <!-- Language Segmented Toggle -->
+        <div class="flex items-center gap-2 self-start xl:self-center">
+          <div class="inline-flex items-center rounded-full bg-emerald-950/60 p-1 border border-emerald-400/30 shadow-inner" role="group" aria-label="Language Switcher">
+            <button type="button" data-lang-btn="kn" onclick="setLangMode('kn')"
+              class="px-3 py-1 rounded-full text-xs font-bold transition cursor-pointer text-emerald-100 hover:text-white">
+              ಕನ್ನಡ
+            </button>
+            <button type="button" data-lang-btn="en" onclick="setLangMode('en')"
+              class="px-3 py-1 rounded-full text-xs font-bold transition cursor-pointer text-emerald-100 hover:text-white">
+              English
+            </button>
+            <button type="button" data-lang-btn="both" onclick="setLangMode('both')"
+              class="px-3 py-1 rounded-full text-xs font-bold transition cursor-pointer bg-amber-400 text-emerald-950 shadow">
+              Both
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 2: School Identity, Period Switcher & Action Bar -->
+      <div class="bg-emerald-950/45 border border-emerald-400/25 rounded-2xl p-3 flex flex-col gap-3">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+
+          <!-- Editable School Identity + UDISE -->
+          <div class="flex flex-wrap items-center gap-2 flex-1 min-w-0">
+            <label for="inpSchoolName" class="sr-only">School Name</label>
+            <input
+              id="inpSchoolName"
+              type="text"
+              value="ಜಿ.ಎಂ.ಕೆ ಪ್ರೌಢಶಾಲೆ ಬಾದಾಮಿ ತಾ:ಬಾದಾಮಿ ಜಿ:ಬಾಗಲಕೋಟೆ"
+              onchange="updateHeaderMeta()"
+              class="bg-white/10 hover:bg-white/15 focus:bg-white focus:text-slate-950 text-white font-bold text-xs sm:text-sm rounded-xl px-3 py-1.5 border border-white/25 focus:outline-none focus:ring-2 focus:ring-amber-400 w-full sm:w-[390px] transition"
+            />
+            <input
+              id="inpUdiseCode"
+              type="text"
+              value="UDISE: 29020105503"
+              onchange="updateHeaderMeta()"
+              class="bg-white/10 hover:bg-white/15 focus:bg-white focus:text-slate-950 text-amber-200 font-bold text-xs rounded-xl px-3 py-1.5 border border-white/20 focus:outline-none focus:ring-2 focus:ring-amber-400 w-44 transition"
+            />
+            <span id="headerPeriodTag" class="inline-flex items-center px-3 py-1 rounded-full bg-amber-400/20 text-amber-200 border border-amber-300/30 text-xs font-extrabold">
+              ನವೆಂಬರ್ / November 2026
+            </span>
+          </div>
+
+          <!-- Month / Year Navigator & Quick Action Pills -->
+          <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+            <div class="inline-flex items-center bg-emerald-950/75 border border-emerald-400/30 rounded-full p-0.5 shadow-inner">
+              <button type="button" onclick="stepPeriod(-1)" title="Previous Month"
+                class="px-2.5 py-1 rounded-full text-xs font-extrabold text-emerald-100 hover:bg-white/15 transition cursor-pointer">
+                ◀ Prev
+              </button>
+              <select id="selMonth" onchange="switchPeriod()" aria-label="Select Month"
+                class="bg-transparent text-white font-extrabold text-xs px-2 py-1 focus:outline-none cursor-pointer">
+                <option value="January" class="text-slate-900">January (ಜನವರಿ)</option>
+                <option value="February" class="text-slate-900">February (ಫೆಬ್ರವರಿ)</option>
+                <option value="March" class="text-slate-900">March (ಮಾರ್ಚ್)</option>
+                <option value="April" class="text-slate-900">April (ಏಪ್ರಿಲ್)</option>
+                <option value="May" class="text-slate-900">May (ಮೇ)</option>
+                <option value="June" class="text-slate-900">June (ಜೂನ್)</option>
+                <option value="July" class="text-slate-900">July (ಜುಲೈ)</option>
+                <option value="August" class="text-slate-900">August (ಆಗಸ್ಟ್)</option>
+                <option value="September" class="text-slate-900">September (ಸೆಪ್ಟೆಂಬರ್)</option>
+                <option value="October" class="text-slate-900">October (ಅಕ್ಟೋಬರ್)</option>
+                <option value="November" selected class="text-slate-900">November (ನವೆಂಬರ್)</option>
+                <option value="December" class="text-slate-900">December (ಡಿಸೆಂಬರ್)</option>
+              </select>
+              <select id="selYear" onchange="switchPeriod()" aria-label="Select Year"
+                class="bg-transparent text-amber-300 font-extrabold text-xs px-2 py-1 border-l border-emerald-500/30 focus:outline-none cursor-pointer">
+                <option value="2025" class="text-slate-900">2025</option>
+                <option value="2026" selected class="text-slate-900">2026</option>
+                <option value="2027" class="text-slate-900">2027</option>
+                <option value="2028" class="text-slate-900">2028</option>
+              </select>
+              <button type="button" onclick="stepPeriod(1)" title="Next Month"
+                class="px-2.5 py-1 rounded-full text-xs font-extrabold text-emerald-100 hover:bg-white/15 transition cursor-pointer">
+                Next ▶
+              </button>
+            </div>
+
+            <button type="button" onclick="printCurrentTab()"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white hover:bg-amber-50 text-emerald-950 font-extrabold text-xs shadow transition cursor-pointer">
+              <span>🖨️</span>
+              <span class="lang-kn">ಪ್ರಸ್ತುತ ವರದಿ ಮುದ್ರಿಸಿ</span>
+              <span class="lang-en">Print Active Report</span>
+            </button>
+
+            <button type="button" onclick="printAllReportsPacket()"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-400 hover:bg-amber-300 text-emerald-950 font-extrabold text-xs shadow transition cursor-pointer">
+              <span>📚</span>
+              <span class="lang-kn">ಎಲ್ಲಾ ವರದಿಗಳು (A4)</span>
+              <span class="lang-en">Print All Reports</span>
+            </button>
+
+            <button type="button" onclick="exportCSV()"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs border border-emerald-300/30 transition cursor-pointer">
+              <span>📊</span>
+              <span>CSV</span>
+            </button>
+
+            <button type="button" onclick="exportJSON()"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-teal-700 hover:bg-teal-600 text-white font-bold text-xs border border-teal-300/30 transition cursor-pointer">
+              <span>💾</span>
+              <span>Backup</span>
+            </button>
+
+            <button type="button" onclick="triggerJsonRestore()"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs border border-indigo-300/30 transition cursor-pointer">
+              <span>📂</span>
+              <span>Restore</span>
+            </button>
+            <input id="jsonRestoreInput" type="file" accept=".json,application/json" onchange="handleJsonRestoreFile(event)" class="hidden" />
+
+            <button type="button" id="btnResetNov2026" onclick="handleResetNov2026()"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-rose-500/85 hover:bg-rose-500 text-white font-bold text-xs border border-rose-300/40 transition cursor-pointer">
+              <span>↺</span>
+              <span id="lblResetNov2026">Reset Nov 2026</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Saved Periods Strip + Opening Balance & Carry-Forward Triggers -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-emerald-400/20 text-xs">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="text-emerald-200 font-semibold text-[11px]">
+              <span class="lang-kn">ಉಳಿಸಿದ ತಿಂಗಳುಗಳು:</span>
+              <span class="lang-en">Saved Periods:</span>
+            </span>
+            <div id="savedPeriodsChips" class="flex flex-wrap items-center gap-1.5"></div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
             <button type="button" onclick="carryForwardFromPrevMonth()"
-              class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/30 hover:bg-emerald-500/45 text-amber-200 border border-amber-300/35 font-bold transition cursor-pointer"
-              title="Carry forward closing stock & closing cash from the chronologically previous saved month">
+              class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/30 hover:bg-emerald-500/45 text-amber-200 border border-amber-300/35 font-bold transition cursor-pointer">
               <span>↪️</span>
               <span class="lang-kn">ಹಿಂದಿನ ತಿಂಗಳ ಅಂತಿಮ ಶಿಲ್ಕು ಮುಂದುವರಿಸಿ</span>
               <span class="lang-en">Carry Forward Prev. Closing</span>
             </button>
 
             <button type="button" onclick="openOpeningBalanceModal()"
-              class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-amber-400 hover:bg-amber-300 text-emerald-950 border border-amber-200 font-extrabold shadow-sm transition cursor-pointer"
-              title="Open Opening Balance (ಆರಂಭಿಕ ಶಿಲ್ಕು) editor for Cooking Cost, Ksheera Bhagya, Supplementary, Grains, Milk Powder, Ragi Malt & LPG">
+              class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-amber-400 hover:bg-amber-300 text-emerald-950 border border-amber-200 font-extrabold shadow-sm transition cursor-pointer">
               <span>⚖️</span>
               <span class="lang-kn">ಆರಂಭಿಕ ಶಿಲ್ಕು (Opening Balance)</span>
               <span class="lang-en">Opening Balances (ಆರಂಭಿಕ ಶಿಲ್ಕು)</span>
@@ -138,12 +361,12 @@
               </h3>
               <p class="text-[11px] text-slate-500">
                 <span class="lang-kn">1–5/8 ಮತ್ತು 6–7/9–10 ವರ್ಗಗಳ ಆರಂಭಿಕ ಶಿಲ್ಕು ನಮೂದಿಸಿ; ಒಟ್ಟು ಮತ್ತು ಅಂತಿಮ ಶಿಲ್ಕು ತಾನಾಗಿಯೇ ನವೀಕೃತವಾಗುತ್ತವೆ.</span>
-                <span class="lang-en">Edit Class 1–5/8 (SC/ST/OBC/Total) and Class 6–7/9–10 opening balances; totals and closing balances recalculate live.</span>
+                <span class="lang-en">Edit Class 1–5/8 and Class 6–7/9–10 opening balances; totals and closing balances recalculate live.</span>
               </p>
             </div>
-            <button type="button" onclick="syncCook15CasteToTotal()"
+            <button type="button" onclick="syncCookCasteToTotals()"
               class="self-start px-3 py-1.5 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-950 text-[11px] font-extrabold transition cursor-pointer">
-              ⇄ <span class="lang-kn">SC+ST+OBC → 1–5/8 ಒಟ್ಟು</span> <span class="lang-en">Sync SC/ST/OBC ↔ 1–5/8 Total</span>
+              ⇄ <span class="lang-kn">SC+ST+OBC → ಒಟ್ಟು</span> <span class="lang-en">Sync SC+ST+OBC → Totals</span>
             </button>
           </div>
 
@@ -152,7 +375,7 @@
             <div class="rounded-xl border border-slate-200 p-3 bg-emerald-50/35 space-y-2.5">
               <div class="font-extrabold text-emerald-950 flex items-center justify-between">
                 <span>1–5 / 8 ತರಗತಿ (Class 1–5 / 8)</span>
-                <span id="obCook15CalcTot" class="px-2 py-0.5 rounded-full bg-emerald-200/80 text-emerald-950 text-[11px]">₹ 3,06,732.60</span>
+                <span id="obCook15CalcTot" class="px-2 py-0.5 rounded-full bg-emerald-200/80 text-emerald-950 text-[11px]">₹ 88,895.95</span>
               </div>
               <div class="grid grid-cols-3 gap-2">
                 <div>
@@ -216,7 +439,6 @@
 
         <!-- 2. Ksheera Bhagya & Supplementary Nutrition Opening Balance -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <!-- Ksheera Bhagya -->
           <div class="bg-white rounded-2xl border border-sky-200 p-4 shadow-xs space-y-3">
             <div class="flex items-center justify-between pb-2 border-b border-sky-100">
               <h3 class="text-sm font-extrabold text-sky-950">
@@ -241,7 +463,6 @@
             </div>
           </div>
 
-          <!-- Supplementary State Govt & APF -->
           <div class="bg-white rounded-2xl border border-amber-200 p-4 shadow-xs space-y-3">
             <div class="flex items-center justify-between pb-2 border-b border-amber-100">
               <h3 class="text-sm font-extrabold text-amber-950">
@@ -253,15 +474,15 @@
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
               <div>
                 <label class="block text-[11px] font-bold text-slate-600">Govt SC (₹)</label>
-                <input id="obSuppGovtSc" type="number" step="0.01" oninput="onOpeningBalanceFormInput()" class="mt-0.5 w-full rounded-lg border border-slate-300 px-2 py-1.5 font-bold text-right" />
+                <input id="obSuppGovtSc" type="number" step="0.01" oninput="onOpeningBalanceFormInput()" class="mt-0.5 w-full rounded-lg border border-slate-300 px-2.5 py-1.5 font-bold text-right" />
               </div>
               <div>
                 <label class="block text-[11px] font-bold text-slate-600">Govt ST (₹)</label>
-                <input id="obSuppGovtSt" type="number" step="0.01" oninput="onOpeningBalanceFormInput()" class="mt-0.5 w-full rounded-lg border border-slate-300 px-2 py-1.5 font-bold text-right" />
+                <input id="obSuppGovtSt" type="number" step="0.01" oninput="onOpeningBalanceFormInput()" class="mt-0.5 w-full rounded-lg border border-slate-300 px-2.5 py-1.5 font-bold text-right" />
               </div>
               <div>
                 <label class="block text-[11px] font-bold text-slate-600">Govt OBC (₹)</label>
-                <input id="obSuppGovtObc" type="number" step="0.01" oninput="onOpeningBalanceFormInput()" class="mt-0.5 w-full rounded-lg border border-slate-300 px-2 py-1.5 font-bold text-right" />
+                <input id="obSuppGovtObc" type="number" step="0.01" oninput="onOpeningBalanceFormInput()" class="mt-0.5 w-full rounded-lg border border-slate-300 px-2.5 py-1.5 font-bold text-right" />
               </div>
               <div>
                 <label class="block text-[11px] font-extrabold text-purple-950">APF Op (₹)</label>
@@ -279,7 +500,6 @@
           </h3>
 
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            <!-- Grains 1-5/8 -->
             <div class="rounded-xl border border-slate-200 p-3 bg-slate-50/60 space-y-2">
               <div class="font-extrabold text-emerald-950">1–5 / 8 ತರಗತಿ ಧಾನ್ಯ ಆರಂಭಿಕ (kg)</div>
               <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -302,7 +522,6 @@
               </div>
             </div>
 
-            <!-- Grains 6-7/9-10 -->
             <div class="rounded-xl border border-slate-200 p-3 bg-slate-50/60 space-y-2">
               <div class="font-extrabold text-indigo-950">6–7 / 9–10 ತರಗತಿ ಧಾನ್ಯ ಆರಂಭಿಕ (kg)</div>
               <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -486,7 +705,7 @@
         </div>
       </div>
 
-      <!-- KPI 4: Indigo/Rose — Monthly Expenditure & Stock Summary -->
+      <!-- KPI 4: Indigo — Monthly Expenditure & Stock Summary -->
       <div class="exec-card rounded-2xl p-4 border-t-4 border-t-indigo-600 flex flex-col justify-between">
         <div>
           <div class="flex items-center justify-between gap-2">
@@ -588,12 +807,12 @@
     </nav>
 
     <!-- =================================================================== -->
-    <!-- REPORT 1: OFFICIAL MONTHLY MIS REPORT (GMK BADAMI-MIS Report style) -->
+    <!-- REPORT 1: OFFICIAL MONTHLY MIS REPORT                               -->
     <!-- =================================================================== -->
     <div id="report-sec-monthly_mis" class="report-sheet-section is-active-report space-y-4">
       <section class="exec-card rounded-2xl p-4 sm:p-5 space-y-5">
 
-        <!-- Section Title & Print Button -->
+        <!-- Section Title & Action Buttons -->
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-3 border-b-2 border-emerald-900">
           <div>
             <div class="text-xs font-extrabold text-emerald-800">
@@ -706,7 +925,7 @@
           </div>
         </div>
 
-        <!-- Block B: Cook-cum-Helper Attendance & Honorarium Table (Rows 1-8) -->
+        <!-- Block B: Cook-cum-Helper Attendance & Honorarium Table -->
         <div>
           <h3 class="text-sm font-extrabold text-slate-900 mb-2">
             <span class="lang-kn">ಅಡುಗೆ ಸಿಬ್ಬಂದಿ ಹಾಜರಾತಿ ಮತ್ತು ಗೌರವ ಧನ ವಿವರ (Cook-cum-Helper Attendance & Honorarium)</span>
@@ -766,7 +985,7 @@
           </div>
         </div>
 
-        <!-- Block D: ಕ್ಷೀರ ಭಾಗ್ಯ ಯೋಜನೆ ವೆಚ್ಚ (Ksheera Bhagya Scheme Cost — 1 to 10th Class) -->
+        <!-- Block D: ಕ್ಷೀರ ಭಾಗ್ಯ ಯೋಜನೆ ವೆಚ್ಚ (Ksheera Bhagya Scheme Cost) -->
         <div>
           <h3 class="text-sm font-extrabold text-sky-950 mb-2">
             <span class="lang-kn">ಕ್ಷೀರ ಭಾಗ್ಯ ಯೋಜನೆ ವೆಚ್ಚ (1 ರಿಂದ 10ನೇ ತರಗತಿ) • ದರ / Rate: ₹0.44</span>
@@ -790,7 +1009,7 @@
           </div>
         </div>
 
-        <!-- Block E & F: Supplementary Nutrition State Govt & APF (1 to 10th Class) -->
+        <!-- Block E & F: Supplementary Nutrition State Govt & APF -->
         <div class="grid grid-cols-1 xl:grid-cols-12 gap-4">
           <div class="xl:col-span-8">
             <h3 class="text-sm font-extrabold text-amber-950 mb-2">
@@ -840,7 +1059,7 @@
           </div>
         </div>
 
-        <!-- Block G: ಆಹಾರ ಧಾನ್ಯದ ವಿವರ (Food Grains Summary — 1-5/8 & 6-7/9-10) -->
+        <!-- Block G: ಆಹಾರ ಧಾನ್ಯದ ವಿವರ (Food Grains Summary) -->
         <div>
           <h3 class="text-sm font-extrabold text-slate-900 mb-2">
             <span class="lang-kn">ಆಹಾರ ಧಾನ್ಯದ ವಿವರ (ಪ್ರಾಥಮಿಕ ಮತ್ತು ಪ್ರೌಢ — 1–5/8 & 6–7/9–10)</span>
@@ -871,10 +1090,8 @@
           </div>
         </div>
 
-        <!-- Block H: ಕ್ಷೀರ ಭಾಗ್ಯ ಹಾಲಿನ ಪುಡಿ & ರಾಗಿ ಮಾಲ್ಟ್ + IFA/RBSK + LPG + Misc + Total Expenditure -->
+        <!-- Block H: Milk Powder, Ragi Malt, IFA/RBSK, LPG, Misc & Monthly Expenditure -->
         <div class="grid grid-cols-1 xl:grid-cols-12 gap-4 text-xs num-tab">
-
-          <!-- Milk Powder & Ragi Malt -->
           <div class="xl:col-span-6 space-y-3">
             <div class="rounded-xl border border-slate-300 overflow-hidden">
               <div class="bg-sky-900 text-white font-extrabold px-3 py-1.5">
@@ -895,7 +1112,6 @@
               </table>
             </div>
 
-            <!-- IFA Tablets & RBSK Health Screening -->
             <div class="rounded-xl border border-slate-300 overflow-hidden">
               <div class="bg-slate-800 text-white font-extrabold px-3 py-1.5">
                 ಮಾತ್ರೆಗಳ ಮಾಹಿತಿ & ಮೊಬೈಲ್ ಆರೋಗ್ಯ (IFA Tablets & RBSK Screening)
@@ -906,7 +1122,6 @@
             </div>
           </div>
 
-          <!-- LPG Cylinder, Misc & Monthly Expenditure Summary -->
           <div class="xl:col-span-6 space-y-3">
             <div class="rounded-xl border border-slate-300 overflow-hidden">
               <div class="bg-slate-800 text-white font-extrabold px-3 py-1.5">
@@ -945,7 +1160,6 @@
               </div>
             </div>
 
-            <!-- Monthly Expenditure Summary Box -->
             <div class="rounded-xl border-2 border-emerald-800 overflow-hidden bg-white">
               <div class="bg-emerald-900 text-white font-extrabold px-3 py-1.5">
                 ಮಾಸಿಕ ಒಟ್ಟು ವೆಚ್ಚದ ವಿವರ (Monthly Expenditure Summary)
@@ -957,7 +1171,7 @@
           </div>
         </div>
 
-        <!-- Head Cook & Headmaster Signatures for Monthly MIS Report -->
+        <!-- Head Cook & Headmaster Signatures -->
         <div class="grid grid-cols-2 gap-8 pt-6 text-center text-xs font-extrabold text-slate-900">
           <div class="pt-8">
             <div class="border-t border-slate-600 pt-1">ಮುಖ್ಯಅಡುಗೆಯವರ ಸಹಿ / Head Cook Signature</div>
@@ -970,9 +1184,9 @@
     </div>
 
     <!-- =================================================================== -->
-    <!-- REPORT 2: DAILY ATTENDANCE & MIS REGISTER (GMK BADAMI-Attendence PDF) -->
+    <!-- REPORT 2: DAILY ATTENDANCE & MIS REGISTER                           -->
     <!-- =================================================================== -->
-    <div id="report-sec-daily_att" class="report-sheet-section space-y-3.5">
+    <div id="report-sec-daily_att" class="report-sheet-section hidden space-y-3.5">
       <section class="exec-card rounded-2xl p-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5 no-print">
         <div class="flex flex-wrap items-center gap-2">
           <button type="button" onclick="addNewDateRow()"
@@ -1088,7 +1302,7 @@
     <!-- =================================================================== -->
     <!-- REPORT 3: CLASS 1-5/8 FOOD GRAIN, OIL & COST DAILY REGISTER         -->
     <!-- =================================================================== -->
-    <div id="report-sec-reg_1_5" class="report-sheet-section space-y-3.5">
+    <div id="report-sec-reg_1_5" class="report-sheet-section hidden space-y-3.5">
       <section class="exec-card rounded-2xl p-4 sm:p-5 space-y-3">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-2.5 border-b border-slate-200">
           <div>
@@ -1097,18 +1311,92 @@
               <span class="lang-en">Class 1–5 / 8 Daily Food Grain, Oil & Cost Register</span>
             </h2>
             <p class="text-xs text-slate-500">
-              <span class="lang-kn">ಜಿ.ಎಂ.ಕೆ ಪ್ರೌಢಶಾಲೆ ಬಾದಾಮಿ • ಒಟ್ಟು ಫಲಾನುಭವಿಗಳು: 1090 • ಅಂತಿಮ ಅಕ್ಕಿ: 91.050 kg • ಗೋಧಿ: 314.050 kg • ಬೇಳೆ: 82.060 kg • ಎಣ್ಣೆ: 44.390 kg • ಶಿಲ್ಕು: ₹1,13,150.40</span>
-              <span class="lang-en">GMK High School Badami • Total Beneficiaries: 1090 • Closing Rice: 91.050 kg • Wheat: 314.050 kg • Dal: 82.060 kg • Oil: 44.390 kg • Bal: ₹1,13,150.40</span>
+              <span class="lang-kn">ಜಿ.ಎಂ.ಕೆ ಪ್ರೌಢಶಾಲೆ ಬಾದಾಮಿ • ದೈನಂದಿನ ಆರಂಭಿಕ ಶಿಲ್ಕು, ಸ್ವೀಕೃತಿ, ಖರ್ಚು ಮತ್ತು ಅಂತಿಮ ಶಿಲ್ಕು</span>
+              <span class="lang-en">GMK High School Badami • Daily Opening Balance, Receipt, Consumption & Closing Balance</span>
             </p>
           </div>
-          <button type="button" onclick="printSingleReport('reg_1_5')"
-            class="px-3.5 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-white text-xs font-extrabold transition cursor-pointer no-print">
-            🖨️ <span class="lang-kn">1–5/8 ವಹಿ ಮುದ್ರಿಸಿ</span> <span class="lang-en">Print 1–5/8 Register</span>
-          </button>
-          <button type="button" onclick="openOpeningBalanceModal()"
-            class="px-3 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 text-xs font-extrabold transition cursor-pointer no-print">
-            ⚖️ <span class="lang-kn">ಆರಂಭಿಕ ಶಿಲ್ಕು</span> <span class="lang-en">Opening Balances</span>
-          </button>
+          <div class="flex flex-wrap items-center gap-2 no-print">
+            <button type="button" onclick="openOpeningBalanceModal()"
+              class="px-3 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 text-xs font-extrabold transition cursor-pointer">
+              ⚖️ <span class="lang-kn">ಆರಂಭಿಕ ಶಿಲ್ಕು</span> <span class="lang-en">Opening Balances</span>
+            </button>
+            <button type="button" onclick="printSingleReport('reg_1_5')"
+              class="px-3.5 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-white text-xs font-extrabold transition cursor-pointer">
+              🖨️ <span class="lang-kn">1–5/8 ವಹಿ ಮುದ್ರಿಸಿ</span> <span class="lang-en">Print 1–5/8 Register</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="mis-scroll overflow-x-auto max-h-[72vh]">
+          <table class="mis-table w-full border-collapse text-[10.5px] num-tab">
+            <thead class="sticky top-0 z-10">
+              <tr class="bg-slate-900 text-white text-center">
+                <th rowspan="2" class="py-1.5 px-1.5 border border-slate-700">ದಿನಾಂಕ / ವಾರ</th>
+                <th rowspan="2" class="py-1.5 px-1.5 border border-slate-700 text-right">ಮಕ್ಕಳ ಸಂಖ್ಯೆ</th>
+                <th colspan="5" class="py-1 px-1.5 border border-slate-700 bg-emerald-900">ಆರಂಭಿಕ ಶಿಲ್ಕು</th>
+                <th colspan="5" class="py-1 px-1.5 border border-slate-700 bg-sky-900">ಸ್ವೀಕೃತಿ</th>
+                <th colspan="5" class="py-1 px-1.5 border border-slate-700 bg-amber-900">ದೈನಂದಿನ ಖರ್ಚು</th>
+                <th colspan="5" class="py-1 px-1.5 border border-slate-700 bg-indigo-950">ಅಂತಿಮ ಶಿಲ್ಕು</th>
+              </tr>
+              <tr class="bg-slate-100 text-slate-900 font-extrabold text-right text-[9.5px]">
+                <th class="py-1 px-1 border border-slate-300">ಅಕ್ಕಿ</th>
+                <th class="py-1 px-1 border border-slate-300">ಗೋಧಿ</th>
+                <th class="py-1 px-1 border border-slate-300">ಬೇಳೆ</th>
+                <th class="py-1 px-1 border border-slate-300">ಎಣ್ಣೆ</th>
+                <th class="py-1 px-1 border border-slate-300">ಅಡುಗೆ (₹)</th>
+
+                <th class="py-1 px-1 border border-slate-300">ಅಕ್ಕಿ</th>
+                <th class="py-1 px-1 border border-slate-300">ಗೋಧಿ</th>
+                <th class="py-1 px-1 border border-slate-300">ಬೇಳೆ</th>
+                <th class="py-1 px-1 border border-slate-300">ಎಣ್ಣೆ</th>
+                <th class="py-1 px-1 border border-slate-300">ಅಡುಗೆ (₹)</th>
+
+                <th class="py-1 px-1 border border-slate-300">ಅಕ್ಕಿ</th>
+                <th class="py-1 px-1 border border-slate-300">ಗೋಧಿ</th>
+                <th class="py-1 px-1 border border-slate-300">ಬೇಳೆ</th>
+                <th class="py-1 px-1 border border-slate-300">ಎಣ್ಣೆ</th>
+                <th class="py-1 px-1 border border-slate-300">ಅಡುಗೆ (₹)</th>
+
+                <th class="py-1 px-1 border border-slate-300">ಅಕ್ಕಿ</th>
+                <th class="py-1 px-1 border border-slate-300">ಗೋಧಿ</th>
+                <th class="py-1 px-1 border border-slate-300">ಬೇಳೆ</th>
+                <th class="py-1 px-1 border border-slate-300">ಎಣ್ಣೆ</th>
+                <th class="py-1 px-1 border border-slate-300">ಅಂತಿಮ (₹)</th>
+              </tr>
+            </thead>
+            <tbody id="reg15Body" class="divide-y divide-slate-200 bg-white"></tbody>
+            <tfoot id="reg15Foot" class="bg-slate-900 text-white font-extrabold"></tfoot>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- REPORT 4: CLASS 6-7/9-10 FOOD GRAIN, OIL & COST DAILY REGISTER      -->
+    <!-- =================================================================== -->
+    <div id="report-sec-reg_6_10" class="report-sheet-section hidden space-y-3.5">
+      <section class="exec-card rounded-2xl p-4 sm:p-5 space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-2.5 border-b border-slate-200">
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-indigo-950">
+              <span class="lang-kn">6 ರಿಂದ 7 / 9 ರಿಂದ 10 ನೇ ತರಗತಿಯ ಆಹಾರ ಧಾನ್ಯ ಸ್ವೀಕೃತಿ, ಖರ್ಚಿನ ವಿವರ ಹಾಗೂ ಅಂತಿಮ ಶಿಲ್ಕು</span>
+              <span class="lang-en">Class 6–7 / 9–10 Daily Food Grain, Oil & Cost Register</span>
+            </h2>
+            <p class="text-xs text-slate-500">
+              <span class="lang-kn">ಜಿ.ಎಂ.ಕೆ ಪ್ರೌಢಶಾಲೆ ಬಾದಾಮಿ • ದೈನಂದಿನ ಆರಂಭಿಕ ಶಿಲ್ಕು, ಸ್ವೀಕೃತಿ, ಖರ್ಚು ಮತ್ತು ಅಂತಿಮ ಶಿಲ್ಕು</span>
+              <span class="lang-en">GMK High School Badami • Daily Opening Balance, Receipt, Consumption & Closing Balance</span>
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 no-print">
+            <button type="button" onclick="openOpeningBalanceModal()"
+              class="px-3 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 text-xs font-extrabold transition cursor-pointer">
+              ⚖️ <span class="lang-kn">ಆರಂಭಿಕ ಶಿಲ್ಕು</span> <span class="lang-en">Opening Balances</span>
+            </button>
+            <button type="button" onclick="printSingleReport('reg_6_10')"
+              class="px-3.5 py-2 rounded-xl bg-indigo-900 hover:bg-indigo-800 text-white text-xs font-extrabold transition cursor-pointer">
+              🖨️ <span class="lang-kn">6–7/9–10 ವಹಿ ಮುದ್ರಿಸಿ</span> <span class="lang-en">Print 6–7/9–10 Register</span>
+            </button>
+          </div>
         </div>
 
         <div class="mis-scroll overflow-x-auto max-h-[72vh]">
@@ -1158,7 +1446,7 @@
     <!-- =================================================================== -->
     <!-- REPORT 5: VEGETABLES, CONDIMENTS, SUGAR & PURCHASES SHEET           -->
     <!-- =================================================================== -->
-    <div id="report-sec-veg_pur" class="report-sheet-section space-y-4">
+    <div id="report-sec-veg_pur" class="report-sheet-section hidden space-y-4">
       <section class="exec-card rounded-2xl p-4 sm:p-5 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-3 border-b border-slate-200">
           <div>
@@ -1167,13 +1455,13 @@
               <span class="lang-en">Vegetables, Condiments, Sugar & Dal/Oil Purchase Sheet</span>
             </h2>
             <p class="text-xs text-slate-500">
-          <button type="button" onclick="printSingleReport('reg_6_10')"
-            class="px-3.5 py-2 rounded-xl bg-indigo-900 hover:bg-indigo-800 text-white text-xs font-extrabold transition cursor-pointer no-print">
-            🖨️ <span class="lang-kn">6–7/9–10 ವಹಿ ಮುದ್ರಿಸಿ</span> <span class="lang-en">Print 6–7/9–10 Register</span>
-          </button>
-          <button type="button" onclick="openOpeningBalanceModal()"
-            class="px-3 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 text-xs font-extrabold transition cursor-pointer no-print">
-            ⚖️ <span class="lang-kn">ಆರಂಭಿಕ ಶಿಲ್ಕು</span> <span class="lang-en">Opening Balances</span>
+              <span class="lang-kn">ಜಿ.ಎಂ.ಕೆ ಪ್ರೌಢಶಾಲೆ ಬಾದಾಮಿ • ದರ ವಿವರ: ತರಕಾರಿ ₹2.70, ಸಾಂಬಾರು ₹0.77, ಉಪ್ಪು ₹0.08 (ಒಟ್ಟು ₹3.55) • ಸಕ್ಕರೆ ₹0.32, ಇತರೆ ₹0.12 (ಒಟ್ಟು ₹0.44)</span>
+              <span class="lang-en">GMK High School Badami • Norms: Veg ₹2.70, Sambhar ₹0.77, Salt ₹0.08 (Total ₹3.55) • Sugar ₹0.32, Other ₹0.12 (Total ₹0.44)</span>
+            </p>
+          </div>
+          <button type="button" onclick="printSingleReport('veg_pur')"
+            class="px-3.5 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-white text-xs font-extrabold transition cursor-pointer no-print">
+            🖨️ <span class="lang-kn">ತರಕಾರಿ & ಖರೀದಿ ಮುದ್ರಿಸಿ</span> <span class="lang-en">Print Veg & Purchases</span>
           </button>
         </div>
 
@@ -1224,7 +1512,7 @@
     <!-- =================================================================== -->
     <!-- REPORT 6: ALL REPORTS PACKET OVERVIEW                               -->
     <!-- =================================================================== -->
-    <div id="report-sec-packet_all" class="report-sheet-section space-y-4">
+    <div id="report-sec-packet_all" class="report-sheet-section hidden space-y-4">
       <section class="exec-card rounded-2xl p-4 sm:p-5 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-3 border-b border-slate-200">
           <div>
@@ -1275,7 +1563,7 @@
     </div>
 
     <!-- =================================================================== -->
-    <!-- OFFICIAL SIGNATORY FOOTER (Headmaster, SDMC President, Coordinator)  -->
+    <!-- OFFICIAL SIGNATORY FOOTER                                           -->
     <!-- =================================================================== -->
     <footer class="exec-card rounded-2xl p-4 sm:p-5 no-print">
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-3 text-center text-xs">
@@ -1344,17 +1632,10 @@
 
     function buildNov2026PdfDataset() {
       const r = (date, day, grain, source, m15, m67, k15, k67, egg, ban, holiday = false) => ({
-        date,
-        day,
-        grain,
-        source,
-        holiday,
-        m15: [...m15],
-        m67: [...m67],
-        k15: [...k15],
-        k67: [...k67],
-        egg: [...egg],
-        ban: [...ban]
+        date, day, grain, source, holiday,
+        m15: [...m15], m67: [...m67],
+        k15: [...k15], k67: [...k67],
+        egg: [...egg], ban: [...ban]
       });
 
       return [
@@ -1392,7 +1673,6 @@
     }
 
     function buildNov2026Reg15Rows() {
-      // Exact daily beneficiary & closing figures from GMK BADAMI-5-8 Report-November-2026.pdf
       const rows = [
         ['01-11-26', 'Sunday',    12, 30.700, 337.900, 8.280, 2.565, 117019.90, 0, 0, 0, 0, 0, 1.800, 0.000, 0.360, 0.090, 42.600,  28.900,  337.900, 2.475,  7.920,  116977.30],
         ['02-11-26', 'Monday',    29, 28.900, 337.900, 7.920, 2.475, 116977.30, 0, 0, 0, 0, 0, 4.350, 0.000, 0.870, 0.218, 102.950, 24.550,  337.900, 7.050,  2.258,  116874.35],
@@ -1435,7 +1715,6 @@
     }
 
     function buildNov2026Reg610Rows() {
-      // Exact daily beneficiary & closing figures from GMK BADAMI-7-10 Report-November-2026.pdf
       const rows = [
         ['01-11-26', 'Sunday',    38,  631.550, 0, 5.299, 128692.20, 0, 0, 0, 0, 0, 5.700, 0, 1.140, 0.285, 134.90, 625.850, 0, -1.140,  5.014,  128557.30],
         ['02-11-26', 'Monday',    147, 625.850, 0, 5.014, 128557.30, 0, 0, 0, 0, 0, 22.050,0, 4.410, 1.103, 521.85, 603.800, 0, -5.550,  3.912,  128035.45],
@@ -1477,14 +1756,56 @@
       }));
     }
 
+    function generateCalendarRowsForPeriod(monthName, yearStr) {
+      const mIdx = MONTHS_LIST.indexOf(monthName);
+      const yr = parseInt(yearStr, 10) || 2026;
+      const monthIndex = mIdx >= 0 ? mIdx : 10;
+      const daysInMonth = new Date(yr, monthIndex + 1, 0).getDate();
+      const mm = String(monthIndex + 1).padStart(2, '0');
+      const yy = String(yr).slice(-2);
+
+      const generated = [];
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dt = new Date(yr, monthIndex, d);
+        const dayName = DAYS_LIST[dt.getDay()];
+        const dd = String(d).padStart(2, '0');
+        const isSunday = dayName === 'Sunday';
+        const isSaturday = dayName === 'Saturday';
+        generated.push({
+          date: `${dd}-${mm}-${yy}`,
+          day: dayName,
+          grain: isSunday ? '' : (isSaturday ? 'Wheat' : 'Rice'),
+          source: isSunday ? '' : 'APF',
+          holiday: isSunday,
+          m15: [0, 0, 0], m67: [0, 0, 0],
+          k15: [0, 0, 0], k67: [0, 0, 0],
+          egg: [0, 0, 0], ban: [0, 0, 0]
+        });
+      }
+      return generated;
+    }
+
+    function buildBlankRegRows(calRows) {
+      return calRows.map(r => ({
+        date: r.date,
+        day: r.day,
+        children: 0,
+        op: [0, 0, 0, 0, 0],
+        rec: [0, 0, 0, 0, 0],
+        exp: [0, 0, 0, 0, 0],
+        cl: [0, 0, 0, 0, 0]
+      }));
+    }
+
     function createPeriodRecord(monthName, yearStr, isNov2026Seed = false) {
       const isNov26 = Boolean(isNov2026Seed);
+      const dailyRows = isNov26 ? buildNov2026PdfDataset() : generateCalendarRowsForPeriod(monthName, yearStr);
       return {
         month: monthName,
         year: String(yearStr),
-        rows: isNov26 ? buildNov2026PdfDataset() : generateCalendarRowsForPeriod(monthName, yearStr),
-        reg15Rows: isNov26 ? buildNov2026Reg15Rows() : [],
-        reg610Rows: isNov26 ? buildNov2026Reg610Rows() : [],
+        rows: dailyRows,
+        reg15Rows: isNov26 ? buildNov2026Reg15Rows() : buildBlankRegRows(dailyRows),
+        reg610Rows: isNov26 ? buildNov2026Reg610Rows() : buildBlankRegRows(dailyRows),
         misForm: isNov26 ? {
           schoolName: 'ಜಿ.ಎಂ.ಕೆ ಪ್ರೌಢಶಾಲೆ ಬಾದಾಮಿ ತಾ:ಬಾದಾಮಿ ಜಿ:ಬಾಗಲಕೋಟೆ',
           diceCode: '29020105503',
@@ -1562,24 +1883,9 @@
           ],
           milkPowder: { label: 'ಹಾಲಿನ ಪುಡಿ (Milk Powder 1–10)', op: 0, rec: 96, tot: 96, exp: 59.208, cl: 36.792 },
           ragiMalt:   { label: 'ರಾಗಿ ಮಾಲ್ಟ್ (Ragi Malt 1–10)', op: 13.185, rec: 0, tot: 13.185, exp: 7.155, cl: 6.030 },
-          healthIfa: {
-            ifaBoys: '',
-            ifaGirls: '',
-            rbskScreened: '',
-            rbskReferred: ''
-          },
-          lpg: {
-            sanctioned: 11,
-            op: 0,
-            rec: 0,
-            exp: 0,
-            cl: 0
-          },
-          misc: {
-            utensils: 'ಇದೆ (Available)',
-            garden: 'ಇದೆ (Available)',
-            complaints: ''
-          },
+          healthIfa: { ifaBoys: '', ifaGirls: '', rbskScreened: '', rbskReferred: '' },
+          lpg: { sanctioned: 11, op: 0, rec: 0, exp: 0, cl: 0 },
+          misc: { utensils: 'ಇದೆ (Available)', garden: 'ಇದೆ (Available)', complaints: '' },
           monthlyExp: {
             midDayMeal: 22597.16,
             eggBanana: 30516.00,
@@ -1660,38 +1966,6 @@
       };
     }
 
-    function generateCalendarRowsForPeriod(monthName, yearStr) {
-      const mIdx = MONTHS_LIST.indexOf(monthName);
-      const yr = parseInt(yearStr, 10) || 2026;
-      const monthIndex = mIdx >= 0 ? mIdx : 10;
-      const daysInMonth = new Date(yr, monthIndex + 1, 0).getDate();
-      const mm = String(monthIndex + 1).padStart(2, '0');
-      const yy = String(yr).slice(-2);
-
-      const generated = [];
-      for (let d = 1; d <= daysInMonth; d++) {
-        const dt = new Date(yr, monthIndex, d);
-        const dayName = DAYS_LIST[dt.getDay()];
-        const dd = String(d).padStart(2, '0');
-        const isSunday = dayName === 'Sunday';
-        const isSaturday = dayName === 'Saturday';
-        generated.push({
-          date: `${dd}-${mm}-${yy}`,
-          day: dayName,
-          grain: isSunday ? '' : (isSaturday ? 'Wheat' : 'Rice'),
-          source: isSunday ? '' : 'APF',
-          holiday: isSunday,
-          m15: [0, 0, 0],
-          m67: [0, 0, 0],
-          k15: [0, 0, 0],
-          k67: [0, 0, 0],
-          egg: [0, 0, 0],
-          ban: [0, 0, 0]
-        });
-      }
-      return generated;
-    }
-
     let rootState = {
       schoolName: 'ಜಿ.ಎಂ.ಕೆ ಪ್ರೌಢಶಾಲೆ ಬಾದಾಮಿ ತಾ:ಬಾದಾಮಿ ಜಿ:ಬಾಗಲಕೋಟೆ',
       udiseCode: 'UDISE: 29020105503',
@@ -1711,10 +1985,11 @@
     }
 
     function ensurePeriodHydrated(p) {
-      const fallback = createPeriodRecord(p.month || 'November', p.year || '2026', p.month === 'November' && String(p.year) === '2026');
+      const isNov26 = p.month === 'November' && String(p.year) === '2026';
+      const fallback = createPeriodRecord(p.month || 'November', p.year || '2026', isNov26);
       if (!p.misForm) p.misForm = fallback.misForm;
-      if (!Array.isArray(p.reg15Rows)) p.reg15Rows = fallback.reg15Rows;
-      if (!Array.isArray(p.reg610Rows)) p.reg610Rows = fallback.reg610Rows;
+      if (!Array.isArray(p.reg15Rows) || p.reg15Rows.length === 0) p.reg15Rows = fallback.reg15Rows;
+      if (!Array.isArray(p.reg610Rows) || p.reg610Rows.length === 0) p.reg610Rows = fallback.reg610Rows;
       return p;
     }
 
@@ -1985,6 +2260,14 @@
       }).join('');
     }
 
+    function recalcAllGrainSummaryTotals(mf) {
+      mf.grainsSummary.forEach(gr => {
+        gr.g15.cl = Number((f(gr.g15.op) + f(gr.g15.rec) - f(gr.g15.exp)).toFixed(3));
+        gr.g67.tot = Number((f(gr.g67.op) + f(gr.g67.rec)).toFixed(3));
+        gr.g67.cl = Number((f(gr.g67.tot) - f(gr.g67.exp)).toFixed(3));
+      });
+    }
+
     function carryForwardFromPrevMonth() {
       const curr = getActivePeriod();
       const currSerial = (parseInt(curr.year, 10) * 12) + MONTHS_LIST.indexOf(curr.month);
@@ -2018,6 +2301,7 @@
       }
       if (r610Last) {
         curr.misForm.grainsSummary[0].g67.op = f(r610Last.cl[0]);
+        curr.misForm.grainsSummary[1].g67.op = f(r610Last.cl[1]);
         curr.misForm.grainsSummary[2].g67.op = f(r610Last.cl[2]);
         curr.misForm.grainsSummary[3].g67.op = f(r610Last.cl[3]);
         if (curr.reg610Rows && curr.reg610Rows[0]) {
@@ -2028,12 +2312,12 @@
       }
       curr.misForm.milkPowder.op = f(prevPeriod.misForm.milkPowder.cl);
       curr.misForm.ragiMalt.op = f(prevPeriod.misForm.ragiMalt.cl);
-      curr.misForm.lpg.op = f(prevPeriod.misForm.lpg.cl);
+      curr.misForm.lpg.op = n(prevPeriod.misForm.lpg.cl);
       curr.misForm.milkPowder.tot = Number((f(curr.misForm.milkPowder.op) + f(curr.misForm.milkPowder.rec)).toFixed(3));
       curr.misForm.milkPowder.cl = Number((f(curr.misForm.milkPowder.tot) - f(curr.misForm.milkPowder.exp)).toFixed(3));
       curr.misForm.ragiMalt.tot = Number((f(curr.misForm.ragiMalt.op) + f(curr.misForm.ragiMalt.rec)).toFixed(3));
       curr.misForm.ragiMalt.cl = Number((f(curr.misForm.ragiMalt.tot) - f(curr.misForm.ragiMalt.exp)).toFixed(3));
-      curr.misForm.lpg.cl = Number((f(curr.misForm.lpg.op) + f(curr.misForm.lpg.rec) - f(curr.misForm.lpg.exp)).toFixed(0));
+      curr.misForm.lpg.cl = Math.max(0, n(curr.misForm.lpg.op) + n(curr.misForm.lpg.rec) - n(curr.misForm.lpg.exp));
 
       prevPeriod.misForm.ksheera.forEach((kr, i) => {
         if (curr.misForm.ksheera[i]) {
@@ -2069,13 +2353,9 @@
       showToast(`${prevPeriod.month} ${prevPeriod.year} ಅಂತಿಮ ಶಿಲ್ಕನ್ನು ಮುಂದುವರಿಸಲಾಗಿದೆ / Carried forward from ${prevPeriod.month} ${prevPeriod.year}.`);
     }
 
-    function recalcAllGrainSummaryTotals(mf) {
-      mf.grainsSummary.forEach(gr => {
-        gr.g15.cl = Number((f(gr.g15.op) + f(gr.g15.rec) - f(gr.g15.exp)).toFixed(3));
-        gr.g67.tot = Number((f(gr.g67.op) + f(gr.g67.rec)).toFixed(3));
-        gr.g67.cl = Number((f(gr.g67.tot) - f(gr.g67.exp)).toFixed(3));
-      });
-    }
+    /* ===================================================================== */
+    /* OPENING BALANCE (ಆರಂಭಿಕ ಶಿಲ್ಕು) MODAL EDITOR LOGIC                    */
+    /* ===================================================================== */
 
     function openOpeningBalanceModal() {
       populateOpeningBalanceModal();
@@ -2152,9 +2432,11 @@
       document.getElementById('obSuppGovtTotBadge').textContent = `Govt: ₹ ${fmtDec(sgSum)}`;
     }
 
-    function syncCook15CasteToTotal() {
-      const sum = f(document.getElementById('obCook15Sc').value) + f(document.getElementById('obCook15St').value) + f(document.getElementById('obCook15Obc').value);
-      document.getElementById('obCook15Tot').value = sum.toFixed(2);
+    function syncCookCasteToTotals() {
+      const sum15 = f(document.getElementById('obCook15Sc').value) + f(document.getElementById('obCook15St').value) + f(document.getElementById('obCook15Obc').value);
+      const sum67 = f(document.getElementById('obCook67Sc').value) + f(document.getElementById('obCook67St').value) + f(document.getElementById('obCook67Obc').value);
+      document.getElementById('obCook15Tot').value = sum15.toFixed(2);
+      document.getElementById('obCook67Tot').value = sum67.toFixed(2);
       onOpeningBalanceFormInput();
     }
 
@@ -2345,17 +2627,6 @@
       recalculateAll();
       showToast('ನವೆಂಬರ್ 2026 ಆರಂಭಿಕ ಶಿಲ್ಕು ಮರುಸ್ಥಾಪಿಸಲಾಗಿದೆ / Restored Nov 2026 opening balances.');
     }
-      if (r610Last) {
-        curr.misForm.grainsSummary[0].g67.op = f(r610Last.cl[0]);
-        curr.misForm.grainsSummary[2].g67.op = f(r610Last.cl[2]);
-        curr.misForm.grainsSummary[3].g67.op = f(r610Last.cl[3]);
-      }
-      curr.misForm.milkPowder.op = f(prevPeriod.misForm.milkPowder.cl);
-      curr.misForm.ragiMalt.op = f(prevPeriod.misForm.ragiMalt.cl);
-      saveState();
-      syncUiToActivePeriod();
-      showToast(`${prevPeriod.month} ${prevPeriod.year} ಅಂತಿಮ ಶಿಲ್ಕನ್ನು ಮುಂದುವರಿಸಲಾಗಿದೆ / Carried forward from ${prevPeriod.month} ${prevPeriod.year}.`);
-    }
 
     function syncUiToActivePeriod() {
       const p = getActivePeriod();
@@ -2428,6 +2699,13 @@
       recalculateAll();
     }
 
+    function onHealthIfaChange(field, val) {
+      const p = getActivePeriod();
+      if (!p.misForm.healthIfa) p.misForm.healthIfa = {};
+      p.misForm.healthIfa[field] = val;
+      saveState();
+    }
+
     function onCostRowChange(sectionKey, rIdx, field, val) {
       const p = getActivePeriod();
       const mf = p.misForm;
@@ -2477,7 +2755,7 @@
     function onLpgChange(field, val) {
       const p = getActivePeriod();
       p.misForm.lpg[field] = f(val);
-      p.misForm.lpg.cl = Number((f(p.misForm.lpg.op) + f(p.misForm.lpg.rec) - f(p.misForm.lpg.exp)).toFixed(0));
+      p.misForm.lpg.cl = Math.max(0, Number((f(p.misForm.lpg.op) + f(p.misForm.lpg.rec) - f(p.misForm.lpg.exp)).toFixed(0)));
       saveState();
       recalculateAll();
     }
@@ -2578,7 +2856,7 @@
         </tr>
       `;
 
-      // Cooking Cost Table (1-5/8 & 6-7/9-10)
+      // Cooking Cost Table
       const renderCostSide = (secKey, rowObj, idx) => {
         const isTot = rowObj.cat === 'Total';
         const boldCls = isTot ? 'font-extrabold bg-emerald-50/80 text-emerald-950' : 'font-semibold';
@@ -2669,479 +2947,396 @@
           <td class="py-1.5 px-1 border border-slate-200 text-right"><span class="cell-print-val">${fmtDec(sa.exp)}</span><input type="number" step="0.01" value="${f(sa.exp)}" onchange="onCostRowChange('suppApf', 0, 'exp', this.value)" class="cell-input w-16 text-right rounded px-0.5 py-0.5 bg-transparent focus:bg-amber-100 outline-none" /></td>
           <td class="py-1.5 px-1.5 border border-slate-200 text-right">${fmtDec(sa.cl)}</td>
         </tr>
-        <tr class="text-[10px] text-slate-600 bg-slate-50">
-          <td colspan="4" class="py-1 px-2 border border-slate-200 font-bold">ಒಟ್ಟು (Op + Rec):</td>
-          <td colspan="3" class="py-1 px-2 border border-slate-200 text-right font-extrabold text-slate-900">₹ ${fmtDec(apfTot)}</td>
+        <tr class="bg-slate-50 text-[10px] text-slate-600 font-semibold">
+          <td colspan="7" class="py-1 px-2 border border-slate-200">APF ಒಟ್ಟು ಲಭ್ಯ (Total Available): ₹ ${fmtDec(apfTot)} • ದರ: ₹6.00/ಮೊಟ್ಟೆ</td>
         </tr>
       `;
 
-      // Food Grains Summary (1-5/8 & 6-7/9-10)
-      document.getElementById('misGrainsSummaryBody').innerHTML = mf.grainsSummary.map((gr, gIdx) => {
-        const g15 = gr.g15;
-        const g67 = gr.g67;
-        const g67Tot = Number((f(g67.op) + f(g67.rec)).toFixed(3));
+      // Grains Summary Table
+      document.getElementById('misGrainsSummaryBody').innerHTML = mf.grainsSummary.map((gr, idx) => `
+        <tr class="${idx % 2 === 0 ? 'bg-white' : 'bg-slate-50/50'}">
+          <td class="py-1.5 px-2.5 border border-slate-200 font-extrabold text-slate-900">${gr.label}</td>
+          <td class="py-1 px-1.5 border border-slate-200 text-right"><span class="cell-print-val">${fmtDec(gr.g15.op, 3)}</span><input type="number" step="0.001" value="${f(gr.g15.op)}" onchange="onGrainSummaryChange(${idx}, 'g15', 'op', this.value)" class="cell-input w-20 text-right rounded px-1 py-0.5 bg-transparent focus:bg-amber-100 outline-none" /></td>
+          <td class="py-1 px-1.5 border border-slate-200 text-right"><span class="cell-print-val">${fmtDec(gr.g15.rec, 3)}</span><input type="number" step="0.001" value="${f(gr.g15.rec)}" onchange="onGrainSummaryChange(${idx}, 'g15', 'rec', this.value)" class="cell-input w-20 text-right rounded px-1 py-0.5 bg-transparent focus:bg-amber-100 outline-none" /></td>
+          <td class="py-1 px-1.5 border border-slate-200 text-right"><span class="cell-print-val">${fmtDec(gr.g15.exp, 3)}</span><input type="number" step="0.001" value="${f(gr.g15.exp)}" onchange="onGrainSummaryChange(${idx}, 'g15', 'exp', this.value)" class="cell-input w-20 text-right rounded px-1 py-0.5 bg-transparent focus:bg-amber-100 outline-none" /></td>
+          <td class="py-1.5 px-2 border border-slate-300 text-right font-extrabold text-emerald-950 bg-emerald-50/50">${fmtDec(gr.g15.cl, 3)}</td>
+
+          <td class="py-1 px-1.5 border border-slate-200 text-right"><span class="cell-print-val">${fmtDec(gr.g67.op, 3)}</span><input type="number" step="0.001" value="${f(gr.g67.op)}" onchange="onGrainSummaryChange(${idx}, 'g67', 'op', this.value)" class="cell-input w-20 text-right rounded px-1 py-0.5 bg-transparent focus:bg-amber-100 outline-none" /></td>
+          <td class="py-1 px-1.5 border border-slate-200 text-right"><span class="cell-print-val">${fmtDec(gr.g67.rec, 3)}</span><input type="number" step="0.001" value="${f(gr.g67.rec)}" onchange="onGrainSummaryChange(${idx}, 'g67', 'rec', this.value)" class="cell-input w-20 text-right rounded px-1 py-0.5 bg-transparent focus:bg-amber-100 outline-none" /></td>
+          <td class="py-1.5 px-2 border border-slate-200 text-right font-bold">${fmtDec(gr.g67.tot, 3)}</td>
+          <td class="py-1 px-1.5 border border-slate-200 text-right"><span class="cell-print-val">${fmtDec(gr.g67.exp, 3)}</span><input type="number" step="0.001" value="${f(gr.g67.exp)}" onchange="onGrainSummaryChange(${idx}, 'g67', 'exp', this.value)" class="cell-input w-20 text-right rounded px-1 py-0.5 bg-transparent focus:bg-amber-100 outline-none" /></td>
+          <td class="py-1.5 px-2 border border-slate-300 text-right font-extrabold text-indigo-950 bg-indigo-50/50">${fmtDec(gr.g67.cl, 3)}</td>
+        </tr>
+      `).join('');
+
+      // Milk Powder & Ragi Malt Table
+      document.getElementById('milkRagiBody').innerHTML = ['milkPowder', 'ragiMalt'].map(k => {
+        const item = mf[k];
         return `
           <tr>
-            <td class="py-1.5 px-2.5 border border-slate-200 font-extrabold text-slate-900">${gr.label}</td>
-            <td class="py-1 px-1.5 border border-slate-200 text-right"><span class="cell-print-val">${fmtDec(g15.op, 3)}</span><input type="number" step="0.001" value="${f(g15.op)}" onchange="onGrainSummaryChange(${gIdx}, 'g15', 'op', this.value)" class="cell-input w-16 text-right rounded px-1 py-0.5 bg-transparent focus:bg-amber-100 outline-none" /></td>
-            <td class="py-1 px-1.5 border border-slate-200 text-right"><span class="cell-print-val">${fmtDec(g15.rec, 3)}</span><input type="number" step="0.001" value="${f(g15.rec)}" onchange="onGrainSummaryChange(${gIdx}, 'g15', 'rec', this.value)" class="cell-input w-16 text-right rounded px-1 py-0.5 bg-transparent focus:bg-amber-100 outline-none" /></td>
-            <td class="py-1 px-1.5 border border-slate-200 text-right"><span class="cell-print-val">${fmtDec(g15.exp, 3)}</span><input type="number" step="0.001" value="${f(g15.exp)}" onchange="onGrainSummaryChange(${gIdx}, 'g15', 'exp', this.value)" class="cell-input w-16 text-right rounded px-1 py-0.5 bg-transparent focus:bg-amber-100 outline-none" /></td>
-            <td class="py-1.5 px-2 border border-slate-200 text-right font-extrabold text-emerald-950 bg-emerald-50/50">${fmtDec(g15.cl, 3)}</td>
-
-            <td class="py-1 px-1.5 border border-slate-200 text-right"><span class="cell-print-val">${fmtDec(g67.op, 3)}</span><input type="number" step="0.001" value="${f(g67.op)}" onchange="onGrainSummaryChange(${gIdx}, 'g67', 'op', this.value)" class="cell-input w-16 text-right rounded px-1 py-0.5 bg-transparent focus:bg-amber-100 outline-none" /></td>
-            <td class="py-1 px-1.5 border border-slate-200 text-right"><span class="cell-print-val">${fmtDec(g67.rec, 3)}</span><input type="number" step="0.001" value="${f(g67.rec)}" onchange="onGrainSummaryChange(${gIdx}, 'g67', 'rec', this.value)" class="cell-input w-16 text-right rounded px-1 py-0.5 bg-transparent focus:bg-amber-100 outline-none" /></td>
-            <td class="py-1.5 px-1.5 border border-slate-200 text-right font-bold">${fmtDec(g67Tot, 3)}</td>
-            <td class="py-1 px-1.5 border border-slate-200 text-right"><span class="cell-print-val">${fmtDec(g67.exp, 3)}</span><input type="number" step="0.001" value="${f(g67.exp)}" onchange="onGrainSummaryChange(${gIdx}, 'g67', 'exp', this.value)" class="cell-input w-16 text-right rounded px-1 py-0.5 bg-transparent focus:bg-amber-100 outline-none" /></td>
-            <td class="py-1.5 px-2 border border-slate-200 text-right font-extrabold text-indigo-950 bg-indigo-50/50">${fmtDec(g67.cl, 3)}</td>
+            <td class="py-1.5 px-2 border border-slate-200 font-extrabold">${item.label}</td>
+            <td class="py-1 px-1.5 border border-slate-200 text-right"><span class="cell-print-val">${fmtDec(item.op, 3)}</span><input type="number" step="0.001" value="${f(item.op)}" onchange="onMilkRagiChange('${k}', 'op', this.value)" class="cell-input w-16 text-right rounded px-1 py-0.5 bg-transparent focus:bg-amber-100 outline-none" /></td>
+            <td class="py-1 px-1.5 border border-slate-200 text-right"><span class="cell-print-val">${fmtDec(item.rec, 3)}</span><input type="number" step="0.001" value="${f(item.rec)}" onchange="onMilkRagiChange('${k}', 'rec', this.value)" class="cell-input w-16 text-right rounded px-1 py-0.5 bg-transparent focus:bg-amber-100 outline-none" /></td>
+            <td class="py-1.5 px-1.5 border border-slate-200 text-right font-bold">${fmtDec(item.tot, 3)}</td>
+            <td class="py-1 px-1.5 border border-slate-200 text-right"><span class="cell-print-val">${fmtDec(item.exp, 3)}</span><input type="number" step="0.001" value="${f(item.exp)}" onchange="onMilkRagiChange('${k}', 'exp', this.value)" class="cell-input w-16 text-right rounded px-1 py-0.5 bg-transparent focus:bg-amber-100 outline-none" /></td>
+            <td class="py-1.5 px-2 border border-slate-200 text-right font-extrabold text-sky-950">${fmtDec(item.cl, 3)}</td>
           </tr>
         `;
       }).join('');
 
-      // Milk Powder & Ragi Malt
-      const mp = mf.milkPowder;
-      const rm = mf.ragiMalt;
-      const mpTot = Number((f(mp.op) + f(mp.rec)).toFixed(3));
-      const rmTot = Number((f(rm.op) + f(rm.rec)).toFixed(3));
-      document.getElementById('milkRagiBody').innerHTML = `
-        <tr>
-          <td class="py-1.5 px-2 border border-slate-200 font-bold">${mp.label}</td>
-          <td class="py-1 px-1.5 border border-slate-200 text-right"><span class="cell-print-val">${fmtDec(mp.op, 3)}</span><input type="number" step="0.001" value="${f(mp.op)}" onchange="onMilkRagiChange('milkPowder', 'op', this.value)" class="cell-input w-14 text-right rounded px-1 py-0.5 bg-transparent" /></td>
-          <td class="py-1 px-1.5 border border-slate-200 text-right"><span class="cell-print-val">${fmtDec(mp.rec, 3)}</span><input type="number" step="0.001" value="${f(mp.rec)}" onchange="onMilkRagiChange('milkPowder', 'rec', this.value)" class="cell-input w-14 text-right rounded px-1 py-0.5 bg-transparent" /></td>
-          <td class="py-1.5 px-1.5 border border-slate-200 text-right font-bold">${fmtDec(mpTot, 3)}</td>
-          <td class="py-1 px-1.5 border border-slate-200 text-right"><span class="cell-print-val">${fmtDec(mp.exp, 3)}</span><input type="number" step="0.001" value="${f(mp.exp)}" onchange="onMilkRagiChange('milkPowder', 'exp', this.value)" class="cell-input w-14 text-right rounded px-1 py-0.5 bg-transparent" /></td>
-          <td class="py-1.5 px-2 border border-slate-200 text-right font-extrabold text-sky-950">${fmtDec(mp.cl, 3)}</td>
-        </tr>
-        <tr>
-          <td class="py-1.5 px-2 border border-slate-200 font-bold">${rm.label}</td>
-          <td class="py-1 px-1.5 border border-slate-200 text-right"><span class="cell-print-val">${fmtDec(rm.op, 3)}</span><input type="number" step="0.001" value="${f(rm.op)}" onchange="onMilkRagiChange('ragiMalt', 'op', this.value)" class="cell-input w-14 text-right rounded px-1 py-0.5 bg-transparent" /></td>
-          <td class="py-1 px-1.5 border border-slate-200 text-right"><span class="cell-print-val">${fmtDec(rm.rec, 3)}</span><input type="number" step="0.001" value="${f(rm.rec)}" onchange="onMilkRagiChange('ragiMalt', 'rec', this.value)" class="cell-input w-14 text-right rounded px-1 py-0.5 bg-transparent" /></td>
-          <td class="py-1.5 px-1.5 border border-slate-200 text-right font-bold">${fmtDec(rmTot, 3)}</td>
-          <td class="py-1 px-1.5 border border-slate-200 text-right"><span class="cell-print-val">${fmtDec(rm.exp, 3)}</span><input type="number" step="0.001" value="${f(rm.exp)}" onchange="onMilkRagiChange('ragiMalt', 'exp', this.value)" class="cell-input w-14 text-right rounded px-1 py-0.5 bg-transparent" /></td>
-          <td class="py-1.5 px-2 border border-slate-200 text-right font-extrabold text-slate-950">${fmtDec(rm.cl, 3)}</td>
-        </tr>
-      `;
-
-      // IFA & RBSK Block
-      const hi = mf.healthIfa || {};
+      // Health IFA & RBSK Table
+      const hi = mf.healthIfa || { ifaBoys: '', ifaGirls: '', rbskScreened: '', rbskReferred: '' };
       document.getElementById('healthIfaBody').innerHTML = `
         <tr>
-          <td class="py-1.5 px-2 border border-slate-200 font-semibold">IFA ಮಾತ್ರೆ ಪಡೆದ 1–8 ಮಕ್ಕಳು (ಗಂಡು / Boys)</td>
-          <td class="py-1 px-2 border border-slate-200 text-right w-24"><input type="text" value="${hi.ifaBoys || ''}" placeholder="—" onchange="p.misForm.healthIfa.ifaBoys=this.value;saveState();" class="w-full text-right rounded px-1 py-0.5 bg-transparent font-bold" /></td>
+          <td class="py-1.5 px-2.5 border border-slate-200 font-bold bg-slate-50 w-52">ಕಬ್ಬಿಣಾಂಶ ಮಾತ್ರೆ (IFA Boys / Girls)</td>
+          <td class="py-1 px-2 border border-slate-200">
+            <span class="cell-print-val">ಬಾಲಕರು: ${hi.ifaBoys || '—'} | ಬಾಲಕಿಯರು: ${hi.ifaGirls || '—'}</span>
+            <div class="cell-input flex gap-2">
+              <input type="text" value="${hi.ifaBoys || ''}" placeholder="ಬಾಲಕರು (Boys)" onchange="onHealthIfaChange('ifaBoys', this.value)" class="w-1/2 rounded border border-slate-300 px-2 py-0.5" />
+              <input type="text" value="${hi.ifaGirls || ''}" placeholder="ಬಾಲಕಿಯರು (Girls)" onchange="onHealthIfaChange('ifaGirls', this.value)" class="w-1/2 rounded border border-slate-300 px-2 py-0.5" />
+            </div>
+          </td>
         </tr>
         <tr>
-          <td class="py-1.5 px-2 border border-slate-200 font-semibold">IFA ಮಾತ್ರೆ ಪಡೆದ 1–8 ಮಕ್ಕಳು (ಹೆಣ್ಣು / Girls)</td>
-          <td class="py-1 px-2 border border-slate-200 text-right"><input type="text" value="${hi.ifaGirls || ''}" placeholder="—" onchange="p.misForm.healthIfa.ifaGirls=this.value;saveState();" class="w-full text-right rounded px-1 py-0.5 bg-transparent font-bold" /></td>
-        </tr>
-        <tr>
-          <td class="py-1.5 px-2 border border-slate-200 font-semibold">ಮೊಬೈಲ್ ಆರೋಗ್ಯ (RBSK) ತಂಡ ತಪಾಸಿಸಿದ ಮಕ್ಕಳು</td>
-          <td class="py-1 px-2 border border-slate-200 text-right"><input type="text" value="${hi.rbskScreened || ''}" placeholder="—" onchange="p.misForm.healthIfa.rbskScreened=this.value;saveState();" class="w-full text-right rounded px-1 py-0.5 bg-transparent font-bold" /></td>
-        </tr>
-        <tr>
-          <td class="py-1.5 px-2 border border-slate-200 font-semibold">ಮೊಬೈಲ್ ಆರೋಗ್ಯ (RBSK) ತಂಡ ಉಲ್ಲೇಖಿಸಿದ ಮಕ್ಕಳು</td>
-          <td class="py-1 px-2 border border-slate-200 text-right"><input type="text" value="${hi.rbskReferred || ''}" placeholder="—" onchange="p.misForm.healthIfa.rbskReferred=this.value;saveState();" class="w-full text-right rounded px-1 py-0.5 bg-transparent font-bold" /></td>
+          <td class="py-1.5 px-2.5 border border-slate-200 font-bold bg-slate-50">RBSK ಆರೋಗ್ಯ ತಪಾಸಣೆ / ಶಿಫಾರಸ್ಸು</td>
+          <td class="py-1 px-2 border border-slate-200">
+            <span class="cell-print-val">ತಪಾಸಣೆ: ${hi.rbskScreened || '—'} | ಹೆಚ್ಚಿನ ಚಿಕಿತ್ಸೆ: ${hi.rbskReferred || '—'}</span>
+            <div class="cell-input flex gap-2">
+              <input type="text" value="${hi.rbskScreened || ''}" placeholder="ತಪಾಸಣೆ (Screened)" onchange="onHealthIfaChange('rbskScreened', this.value)" class="w-1/2 rounded border border-slate-300 px-2 py-0.5" />
+              <input type="text" value="${hi.rbskReferred || ''}" placeholder="ಹೆಚ್ಚಿನ ಚಿಕಿತ್ಸೆ (Referred)" onchange="onHealthIfaChange('rbskReferred', this.value)" class="w-1/2 rounded border border-slate-300 px-2 py-0.5" />
+            </div>
+          </td>
         </tr>
       `;
 
-      // LPG Cylinder Info
+      // LPG Table
       const lpg = mf.lpg;
       document.getElementById('lpgCylinderBody').innerHTML = `
         <tr>
-          <td class="py-1.5 px-2 border border-slate-200 font-bold">ಸಿಲಿಂಡರ್ (LPG)</td>
-          <td class="py-1 px-1.5 border border-slate-200 text-right"><input type="number" min="0" value="${n(lpg.sanctioned)}" onchange="onLpgChange('sanctioned', this.value)" class="w-12 text-right rounded px-1 py-0.5 bg-transparent font-bold" /></td>
-          <td class="py-1 px-1.5 border border-slate-200 text-right"><input type="number" min="0" value="${n(lpg.op)}" onchange="onLpgChange('op', this.value)" class="w-12 text-right rounded px-1 py-0.5 bg-transparent font-bold" /></td>
-          <td class="py-1 px-1.5 border border-slate-200 text-right"><input type="number" min="0" value="${n(lpg.rec)}" onchange="onLpgChange('rec', this.value)" class="w-12 text-right rounded px-1 py-0.5 bg-transparent font-bold" /></td>
-          <td class="py-1 px-1.5 border border-slate-200 text-right"><input type="number" min="0" value="${n(lpg.exp)}" onchange="onLpgChange('exp', this.value)" class="w-12 text-right rounded px-1 py-0.5 bg-transparent font-bold" /></td>
-          <td class="py-1.5 px-2 border border-slate-200 text-right font-extrabold">${fmtInt(lpg.cl)}</td>
+          <td class="py-1.5 px-2 border border-slate-200 font-extrabold">ಎಲ್.ಪಿ.ಜಿ ಸಿಲಿಂಡರ್ (LPG)</td>
+          <td class="py-1 px-1.5 border border-slate-200 text-right"><span class="cell-print-val">${n(lpg.sanctioned)}</span><input type="number" min="0" value="${n(lpg.sanctioned)}" onchange="onLpgChange('sanctioned', this.value)" class="cell-input w-12 text-right rounded px-1 py-0.5 bg-transparent focus:bg-amber-100 outline-none" /></td>
+          <td class="py-1 px-1.5 border border-slate-200 text-right"><span class="cell-print-val">${n(lpg.op)}</span><input type="number" min="0" value="${n(lpg.op)}" onchange="onLpgChange('op', this.value)" class="cell-input w-12 text-right rounded px-1 py-0.5 bg-transparent focus:bg-amber-100 outline-none" /></td>
+          <td class="py-1 px-1.5 border border-slate-200 text-right"><span class="cell-print-val">${n(lpg.rec)}</span><input type="number" min="0" value="${n(lpg.rec)}" onchange="onLpgChange('rec', this.value)" class="cell-input w-12 text-right rounded px-1 py-0.5 bg-transparent focus:bg-amber-100 outline-none" /></td>
+          <td class="py-1 px-1.5 border border-slate-200 text-right"><span class="cell-print-val">${n(lpg.exp)}</span><input type="number" min="0" value="${n(lpg.exp)}" onchange="onLpgChange('exp', this.value)" class="cell-input w-12 text-right rounded px-1 py-0.5 bg-transparent focus:bg-amber-100 outline-none" /></td>
+          <td class="py-1.5 px-2 border border-slate-200 text-right font-extrabold">${n(lpg.cl)}</td>
         </tr>
       `;
 
-      // Monthly Expenditure Summary
+      // Monthly Expenditure Summary Table
       const me = mf.monthlyExp;
-      const calcTot = Number((f(me.midDayMeal) + f(me.eggBanana)).toFixed(2));
       document.getElementById('monthlyExpSummaryBody').innerHTML = `
         <tr>
-          <td class="py-1.5 px-3 font-bold text-slate-800">Total Mid day Meal Expenditure for this Month:</td>
-          <td class="py-1 px-3 text-right font-extrabold text-emerald-950">
+          <td class="py-1.5 px-3 border border-slate-200 font-bold">1) ಬಿಸಿಯೂಟದ ತಿಂಗಳ ಖರ್ಚು (Mid-Day Meal Exp ₹)</td>
+          <td class="py-1 px-3 border border-slate-200 text-right font-extrabold">
             <span class="cell-print-val">₹ ${fmtDec(me.midDayMeal)}</span>
-            <input type="number" step="0.01" value="${f(me.midDayMeal)}" onchange="onMonthlyExpChange('midDayMeal', this.value)" class="cell-input w-28 text-right rounded border border-slate-300 px-2 py-0.5 font-extrabold bg-slate-50" />
+            <input type="number" step="0.01" value="${f(me.midDayMeal)}" onchange="onMonthlyExpChange('midDayMeal', this.value)" class="cell-input w-28 text-right rounded px-1.5 py-0.5 font-extrabold bg-transparent focus:bg-amber-100 outline-none" />
           </td>
         </tr>
         <tr>
-          <td class="py-1.5 px-3 font-bold text-slate-800">Total Egg / Banana Expenditure for this Month:</td>
-          <td class="py-1 px-3 text-right font-extrabold text-amber-950">
+          <td class="py-1.5 px-3 border border-slate-200 font-bold">2) ಮೊಟ್ಟೆ ಮತ್ತು ಬಾಳೆಹಣ್ಣು ತಿಂಗಳ ಖರ್ಚು (Egg & Banana Exp ₹)</td>
+          <td class="py-1 px-3 border border-slate-200 text-right font-extrabold">
             <span class="cell-print-val">₹ ${fmtDec(me.eggBanana)}</span>
-            <input type="number" step="0.01" value="${f(me.eggBanana)}" onchange="onMonthlyExpChange('eggBanana', this.value)" class="cell-input w-28 text-right rounded border border-slate-300 px-2 py-0.5 font-extrabold bg-slate-50" />
+            <input type="number" step="0.01" value="${f(me.eggBanana)}" onchange="onMonthlyExpChange('eggBanana', this.value)" class="cell-input w-28 text-right rounded px-1.5 py-0.5 font-extrabold bg-transparent focus:bg-amber-100 outline-none" />
           </td>
         </tr>
         <tr>
-          <td class="py-1.5 px-3 font-bold text-slate-800">Toor Dal - Cooking Oil Purchased amount for this Month:</td>
-          <td class="py-1 px-3 text-right font-bold">
+          <td class="py-1.5 px-3 border border-slate-200 font-bold">3) ಅಡುಗೆ ಎಣ್ಣೆ & ಬೇಳೆ ಖರೀದಿ ಮೊತ್ತ (Dal & Oil Purchase)</td>
+          <td class="py-1 px-3 border border-slate-200 text-right font-semibold">
             <span class="cell-print-val">${me.dalOilPurchaseNote || '—'}</span>
-            <input type="text" value="${me.dalOilPurchaseNote || ''}" onchange="onMonthlyExpChange('dalOilPurchaseNote', this.value)" class="cell-input w-44 text-right rounded border border-slate-300 px-2 py-0.5 font-bold bg-slate-50" />
+            <input type="text" value="${me.dalOilPurchaseNote || ''}" onchange="onMonthlyExpChange('dalOilPurchaseNote', this.value)" class="cell-input w-48 text-right rounded px-1.5 py-0.5 bg-transparent focus:bg-amber-100 outline-none" />
           </td>
         </tr>
-        <tr class="bg-emerald-950 text-white font-extrabold">
-          <td class="py-2 px-3">Total Amount / ಒಟ್ಟು ಮೊತ್ತ:</td>
-          <td class="py-2 px-3 text-right text-amber-300">₹ ${fmtDec(calcTot)}</td>
+        <tr class="bg-emerald-50 font-extrabold text-emerald-950">
+          <td class="py-2 px-3 border border-slate-300">ಒಟ್ಟು ಮೊತ್ತ (Total Monthly Expenditure ₹)</td>
+          <td class="py-2 px-3 border border-slate-300 text-right text-sm">
+            <span class="cell-print-val">₹ ${fmtDec(me.totalAmount)}</span>
+            <input type="number" step="0.01" value="${f(me.totalAmount)}" onchange="onMonthlyExpChange('totalAmount', this.value)" class="cell-input w-28 text-right rounded px-1.5 py-0.5 font-extrabold bg-transparent focus:bg-amber-100 outline-none" />
+          </td>
         </tr>
       `;
 
-      // Update Top KPI 4 from Monthly Expenditure & Grains Summary
-      document.getElementById('kpiMonthlyTotalExp').textContent = `₹ ${fmtDec(calcTot)}`;
-      document.getElementById('kpiMdmExpVal').textContent = `₹ ${fmtDec(me.midDayMeal)}`;
-      document.getElementById('kpiSuppExpVal').textContent = `₹ ${fmtDec(me.eggBanana)}`;
-      document.getElementById('kpiSuppEstCost').textContent = `Monthly Supp Exp: ₹ ${fmtDec(me.eggBanana)}`;
-      document.getElementById('kpiGrainCloseSummary').textContent =
-        `1-5/8 Rice: ${fmtDec(mf.grainsSummary[0].g15.cl, 3)} kg • 6-7/9-10 Rice: ${fmtDec(mf.grainsSummary[0].g67.cl, 3)} kg`;
-
-      // Render Vegetables, Condiments, Sugar & Dal/Oil Purchase Sheet
-      const vs = mf.vegSheet;
-      const vTotBen = n(vs[0].ben) + n(vs[1].ben);
-      const vTotVeg = f(vs[0].veg) + f(vs[1].veg);
-      const vTotSambhar = f(vs[0].sambhar) + f(vs[1].sambhar);
-      const vTotSalt = f(vs[0].salt) + f(vs[1].salt);
-      const vTot355 = f(vs[0].tot355) + f(vs[1].tot355);
-      const vTotSugarBen = n(vs[0].sugarBen) + n(vs[1].sugarBen);
-      const vTotSugar = f(vs[0].sugar) + f(vs[1].sugar);
-      const vTotOther = f(vs[0].other) + f(vs[1].other);
-      const vTot044 = f(vs[0].tot044) + f(vs[1].tot044);
-
-      document.getElementById('vegCondimentsBody').innerHTML = vs.map((vr, idx) => `
-        <tr>
-          <td class="py-1.5 px-2 border border-slate-200 text-center font-extrabold">${vr.cls}</td>
-          <td class="py-1 px-1.5 border border-slate-200 text-right font-bold"><span class="cell-print-val">${fmtInt(vr.ben)}</span><input type="number" value="${n(vr.ben)}" onchange="onVegSheetChange(${idx}, 'ben', this.value)" class="cell-input w-16 text-right rounded px-1 py-0.5 bg-transparent" /></td>
-          <td class="py-1 px-1.5 border border-slate-200 text-right"><span class="cell-print-val">${fmtInt(vr.veg)}</span><input type="number" step="0.01" value="${f(vr.veg)}" onchange="onVegSheetChange(${idx}, 'veg', this.value)" class="cell-input w-16 text-right rounded px-1 py-0.5 bg-transparent" /></td>
-          <td class="py-1 px-1.5 border border-slate-200 text-right"><span class="cell-print-val">${fmtInt(vr.sambhar)}</span><input type="number" step="0.01" value="${f(vr.sambhar)}" onchange="onVegSheetChange(${idx}, 'sambhar', this.value)" class="cell-input w-16 text-right rounded px-1 py-0.5 bg-transparent" /></td>
-          <td class="py-1 px-1.5 border border-slate-200 text-right"><span class="cell-print-val">${fmtInt(vr.salt)}</span><input type="number" step="0.01" value="${f(vr.salt)}" onchange="onVegSheetChange(${idx}, 'salt', this.value)" class="cell-input w-14 text-right rounded px-1 py-0.5 bg-transparent" /></td>
-          <td class="py-1.5 px-2 border border-slate-200 text-right font-extrabold text-emerald-950 bg-emerald-50/50"><span class="cell-print-val">${fmtInt(vr.tot355)}</span><input type="number" step="0.01" value="${f(vr.tot355)}" onchange="onVegSheetChange(${idx}, 'tot355', this.value)" class="cell-input w-16 text-right rounded px-1 py-0.5 bg-transparent font-extrabold" /></td>
-          <td class="py-1 px-1.5 border border-slate-200 text-right"><span class="cell-print-val">${fmtInt(vr.sugarBen)}</span><input type="number" value="${n(vr.sugarBen)}" onchange="onVegSheetChange(${idx}, 'sugarBen', this.value)" class="cell-input w-16 text-right rounded px-1 py-0.5 bg-transparent" /></td>
-          <td class="py-1 px-1.5 border border-slate-200 text-right"><span class="cell-print-val">${fmtInt(vr.sugar)}</span><input type="number" step="0.01" value="${f(vr.sugar)}" onchange="onVegSheetChange(${idx}, 'sugar', this.value)" class="cell-input w-14 text-right rounded px-1 py-0.5 bg-transparent" /></td>
-          <td class="py-1 px-1.5 border border-slate-200 text-right"><span class="cell-print-val">${fmtInt(vr.other)}</span><input type="number" step="0.01" value="${f(vr.other)}" onchange="onVegSheetChange(${idx}, 'other', this.value)" class="cell-input w-14 text-right rounded px-1 py-0.5 bg-transparent" /></td>
-          <td class="py-1.5 px-2 border border-slate-200 text-right font-extrabold text-sky-950 bg-sky-50/50"><span class="cell-print-val">${fmtInt(vr.tot044)}</span><input type="number" step="0.01" value="${f(vr.tot044)}" onchange="onVegSheetChange(${idx}, 'tot044', this.value)" class="cell-input w-16 text-right rounded px-1 py-0.5 bg-transparent font-extrabold" /></td>
-        </tr>
-      `).join('') + `
+      // Veg & Condiments Sheet
+      let vBen = 0, vVeg = 0, vSam = 0, vSal = 0, vT355 = 0, vSBen = 0, vSug = 0, vOth = 0, vT044 = 0;
+      document.getElementById('vegCondimentsBody').innerHTML = mf.vegSheet.map((vr, idx) => {
+        vBen += f(vr.ben); vVeg += f(vr.veg); vSam += f(vr.sambhar); vSal += f(vr.salt); vT355 += f(vr.tot355);
+        vSBen += f(vr.sugarBen); vSug += f(vr.sugar); vOth += f(vr.other); vT044 += f(vr.tot044);
+        const inp = (fld, val) => `
+          <span class="cell-print-val">${fmtInt(val)}</span>
+          <input type="number" step="0.01" value="${f(val)}" onchange="onVegSheetChange(${idx}, '${fld}', this.value)" class="cell-input w-16 text-right rounded px-1 py-0.5 bg-transparent focus:bg-amber-100 outline-none" />
+        `;
+        return `
+          <tr>
+            <td class="py-1.5 px-2 border border-slate-200 text-center font-extrabold">${vr.cls}</td>
+            <td class="py-1 px-2 border border-slate-200 text-right">${inp('ben', vr.ben)}</td>
+            <td class="py-1 px-2 border border-slate-200 text-right">${inp('veg', vr.veg)}</td>
+            <td class="py-1 px-2 border border-slate-200 text-right">${inp('sambhar', vr.sambhar)}</td>
+            <td class="py-1 px-2 border border-slate-200 text-right">${inp('salt', vr.salt)}</td>
+            <td class="py-1 px-2 border border-slate-200 text-right font-extrabold bg-emerald-50/60">${inp('tot355', vr.tot355)}</td>
+            <td class="py-1 px-2 border border-slate-200 text-right">${inp('sugarBen', vr.sugarBen)}</td>
+            <td class="py-1 px-2 border border-slate-200 text-right">${inp('sugar', vr.sugar)}</td>
+            <td class="py-1 px-2 border border-slate-200 text-right">${inp('other', vr.other)}</td>
+            <td class="py-1 px-2 border border-slate-200 text-right font-extrabold bg-sky-50/60">${inp('tot044', vr.tot044)}</td>
+          </tr>
+        `;
+      }).join('') + `
         <tr class="bg-slate-900 text-white font-extrabold">
-          <td class="py-2 px-2 border border-slate-700 text-center">Total</td>
-          <td class="py-2 px-1.5 border border-slate-700 text-right">${fmtInt(vTotBen)}</td>
-          <td class="py-2 px-1.5 border border-slate-700 text-right">${fmtInt(vTotVeg)}</td>
-          <td class="py-2 px-1.5 border border-slate-700 text-right">${fmtInt(vTotSambhar)}</td>
-          <td class="py-2 px-1.5 border border-slate-700 text-right">${fmtInt(vTotSalt)}</td>
-          <td class="py-2 px-2 border border-slate-700 text-right text-amber-300">${fmtInt(vTot355)}</td>
-          <td class="py-2 px-1.5 border border-slate-700 text-right">${fmtInt(vTotSugarBen)}</td>
-          <td class="py-2 px-1.5 border border-slate-700 text-right">${fmtInt(vTotSugar)}</td>
-          <td class="py-2 px-1.5 border border-slate-700 text-right">${fmtInt(vTotOther)}</td>
-          <td class="py-2 px-2 border border-slate-700 text-right text-sky-300">${fmtInt(vTot044)}</td>
+          <td class="py-2 px-2 border border-slate-700 text-center">ಒಟ್ಟು / TOTAL</td>
+          <td class="py-2 px-2 border border-slate-700 text-right">${fmtInt(vBen)}</td>
+          <td class="py-2 px-2 border border-slate-700 text-right">${fmtInt(vVeg)}</td>
+          <td class="py-2 px-2 border border-slate-700 text-right">${fmtInt(vSam)}</td>
+          <td class="py-2 px-2 border border-slate-700 text-right">${fmtInt(vSal)}</td>
+          <td class="py-2 px-2 border border-slate-700 text-right text-emerald-300">${fmtInt(vT355)}</td>
+          <td class="py-2 px-2 border border-slate-700 text-right">${fmtInt(vSBen)}</td>
+          <td class="py-2 px-2 border border-slate-700 text-right">${fmtInt(vSug)}</td>
+          <td class="py-2 px-2 border border-slate-700 text-right">${fmtInt(vOth)}</td>
+          <td class="py-2 px-2 border border-slate-700 text-right text-sky-300">${fmtInt(vT044)}</td>
         </tr>
       `;
 
-      const dos = mf.dalOilSheet;
-      document.getElementById('dalOilPurchaseBody').innerHTML = dos.map((dr, idx) => `
-        <tr>
-          <td class="py-1.5 px-2 border border-slate-200 text-center font-extrabold">${dr.cls}</td>
-          <td class="py-1 px-2 border border-slate-200 text-right"><input type="number" value="${n(dr.benDal)}" onchange="onDalOilSheetChange(${idx}, 'benDal', this.value)" class="w-20 text-right rounded px-1 py-0.5 bg-transparent font-bold" /></td>
-          <td class="py-1 px-2 border border-slate-200 text-right"><input type="number" step="0.01" value="${f(dr.amtDal)}" onchange="onDalOilSheetChange(${idx}, 'amtDal', this.value)" class="w-20 text-right rounded px-1 py-0.5 bg-transparent font-bold" /></td>
-          <td class="py-1 px-2 border border-slate-200 text-right"><input type="number" value="${n(dr.benOil)}" onchange="onDalOilSheetChange(${idx}, 'benOil', this.value)" class="w-20 text-right rounded px-1 py-0.5 bg-transparent font-bold" /></td>
-          <td class="py-1 px-2 border border-slate-200 text-right"><input type="number" step="0.01" value="${f(dr.amtOil)}" onchange="onDalOilSheetChange(${idx}, 'amtOil', this.value)" class="w-20 text-right rounded px-1 py-0.5 bg-transparent font-bold" /></td>
-          <td class="py-1 px-2 border border-slate-200 text-right font-extrabold"><input type="number" step="0.01" value="${f(dr.tot)}" onchange="onDalOilSheetChange(${idx}, 'tot', this.value)" class="w-24 text-right rounded px-1 py-0.5 bg-transparent font-extrabold" /></td>
-        </tr>
-      `).join('');
-    }
-
-    // Render Class 1-5/8 Register Table
-    function renderReg15Table() {
-      const p = getActivePeriod();
-      const tbody = document.getElementById('reg15Body');
-      const tfoot = document.getElementById('reg15Foot');
-      if (!p.reg15Rows || p.reg15Rows.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="22" class="py-6 text-center text-slate-500">No daily rows for this period.</td></tr>`;
-        tfoot.innerHTML = '';
-        return;
-      }
-
-      let sumBen = 0;
-      const sumRec = [0, 0, 0, 0, 0];
-      const sumExp = [0, 0, 0, 0, 0];
-
-      tbody.innerHTML = p.reg15Rows.map((row, rIdx) => {
-        sumBen += n(row.children);
-        for (let i = 0; i < 5; i++) {
-          sumRec[i] += f(row.rec[i]);
-          sumExp[i] += f(row.exp[i]);
-        }
-        const isSun = row.day === 'Sunday';
-        const editCell = (arrKey, idx, digits = 3) => `
-          <td class="py-0.5 px-1 border border-slate-200 text-right">
-            <span class="cell-print-val">${fmtDec(row[arrKey][idx], digits)}</span>
-            <input type="number" step="${digits === 2 ? '0.01' : '0.001'}" value="${f(row[arrKey][idx])}" onchange="onRegCellChange('reg15Rows', ${rIdx}, '${arrKey}', ${idx}, this.value)" class="cell-input w-14 text-right rounded px-0.5 py-0.5 bg-transparent focus:bg-amber-100 outline-none" />
-          </td>
+      // Dal & Oil Purchase Sheet
+      let dBen = 0, dAmt = 0, oBen = 0, oAmt = 0, doTot = 0;
+      document.getElementById('dalOilPurchaseBody').innerHTML = mf.dalOilSheet.map((dr, idx) => {
+        dBen += f(dr.benDal); dAmt += f(dr.amtDal); oBen += f(dr.benOil); oAmt += f(dr.amtOil); doTot += f(dr.tot);
+        const inp = (fld, val) => `
+          <span class="cell-print-val">${fmtInt(val)}</span>
+          <input type="number" step="0.01" value="${f(val)}" onchange="onDalOilSheetChange(${idx}, '${fld}', this.value)" class="cell-input w-20 text-right rounded px-1 py-0.5 bg-transparent focus:bg-amber-100 outline-none" />
         `;
         return `
-          <tr class="${isSun ? 'bg-rose-50/60 text-slate-600' : (rIdx % 2 === 0 ? 'bg-white' : 'bg-slate-50/50')}">
-            <td class="py-1 px-1.5 border border-slate-200 font-bold whitespace-nowrap">${row.date} <span class="text-[9px] text-slate-500">${row.day.slice(0,3)}</span></td>
-            <td class="py-0.5 px-1 border border-slate-200 text-right font-bold">
-              <span class="cell-print-val">${fmtInt(row.children)}</span>
-              <input type="number" min="0" value="${n(row.children)}" onchange="onRegBenChange('reg15Rows', ${rIdx}, this.value)" class="cell-input w-12 text-right rounded px-0.5 py-0.5 bg-transparent font-bold" />
-            </td>
-            ${editCell('op',0,3)}${editCell('op',1,3)}${editCell('op',2,3)}${editCell('op',3,3)}${editCell('op',4,2)}
-            ${editCell('rec',0,3)}${editCell('rec',1,3)}${editCell('rec',2,3)}${editCell('rec',3,3)}${editCell('rec',4,2)}
-            ${editCell('exp',0,3)}${editCell('exp',1,3)}${editCell('exp',2,3)}${editCell('exp',3,3)}${editCell('exp',4,2)}
-            ${editCell('cl',0,3)}${editCell('cl',1,3)}${editCell('cl',2,3)}${editCell('cl',3,3)}${editCell('cl',4,2)}
+          <tr>
+            <td class="py-1.5 px-2 border border-slate-200 text-center font-extrabold">${dr.cls}</td>
+            <td class="py-1 px-2 border border-slate-200 text-right">${inp('benDal', dr.benDal)}</td>
+            <td class="py-1 px-2 border border-slate-200 text-right">${inp('amtDal', dr.amtDal)}</td>
+            <td class="py-1 px-2 border border-slate-200 text-right">${inp('benOil', dr.benOil)}</td>
+            <td class="py-1 px-2 border border-slate-200 text-right">${inp('amtOil', dr.amtOil)}</td>
+            <td class="py-1 px-2 border border-slate-200 text-right font-extrabold bg-amber-50/70">${inp('tot', dr.tot)}</td>
           </tr>
         `;
-      }).join('');
-
-      const last = p.reg15Rows[p.reg15Rows.length - 1];
-      tfoot.innerHTML = `
-        <tr>
-          <td class="py-2 px-1.5 border border-slate-700">TOTAL / CLOSING</td>
-          <td class="py-2 px-1 border border-slate-700 text-right text-amber-300">${fmtInt(sumBen)}</td>
-          <td colspan="5" class="py-2 px-1 border border-slate-700 text-center text-[10px] text-slate-300">Op: ${fmtDec(p.reg15Rows[0].op[0],3)} Rice</td>
-          <td class="py-2 px-1 border border-slate-700 text-right">${fmtDec(sumRec[0],3)}</td>
-          <td class="py-2 px-1 border border-slate-700 text-right">${fmtDec(sumRec[1],3)}</td>
-          <td class="py-2 px-1 border border-slate-700 text-right">${fmtDec(sumRec[2],3)}</td>
-          <td class="py-2 px-1 border border-slate-700 text-right">${fmtDec(sumRec[3],3)}</td>
-          <td class="py-2 px-1 border border-slate-700 text-right">${fmtDec(sumRec[4],2)}</td>
-          <td class="py-2 px-1 border border-slate-700 text-right">${fmtDec(sumExp[0],3)}</td>
-          <td class="py-2 px-1 border border-slate-700 text-right">${fmtDec(sumExp[1],3)}</td>
-          <td class="py-2 px-1 border border-slate-700 text-right">${fmtDec(sumExp[2],3)}</td>
-          <td class="py-2 px-1 border border-slate-700 text-right">${fmtDec(sumExp[3],3)}</td>
-          <td class="py-2 px-1 border border-slate-700 text-right">${fmtDec(sumExp[4],2)}</td>
-          <td class="py-2 px-1 border border-slate-700 text-right text-emerald-300">${fmtDec(last.cl[0],3)}</td>
-          <td class="py-2 px-1 border border-slate-700 text-right text-emerald-300">${fmtDec(last.cl[1],3)}</td>
-          <td class="py-2 px-1 border border-slate-700 text-right text-emerald-300">${fmtDec(last.cl[2],3)}</td>
-          <td class="py-2 px-1 border border-slate-700 text-right text-emerald-300">${fmtDec(last.cl[3],3)}</td>
-          <td class="py-2 px-1 border border-slate-700 text-right text-amber-300">${fmtDec(last.cl[4],2)}</td>
+      }).join('') + `
+        <tr class="bg-slate-900 text-white font-extrabold">
+          <td class="py-2 px-2 border border-slate-700 text-center">ಒಟ್ಟು / TOTAL</td>
+          <td class="py-2 px-2 border border-slate-700 text-right">${fmtInt(dBen)}</td>
+          <td class="py-2 px-2 border border-slate-700 text-right">${fmtInt(dAmt)}</td>
+          <td class="py-2 px-2 border border-slate-700 text-right">${fmtInt(oBen)}</td>
+          <td class="py-2 px-2 border border-slate-700 text-right">${fmtInt(oAmt)}</td>
+          <td class="py-2 px-2 border border-slate-700 text-right text-amber-300">${fmtInt(doTot)}</td>
         </tr>
       `;
     }
 
-    // Render Class 6-7 / 9-10 Register Table
-    function renderReg610Table() {
+    function onDailyRegCellChange(regKey, rIdx, group, cIdx, val) {
       const p = getActivePeriod();
-      const tbody = document.getElementById('reg610Body');
-      const tfoot = document.getElementById('reg610Foot');
-      if (!p.reg610Rows || p.reg610Rows.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="22" class="py-6 text-center text-slate-500">No daily rows for this period.</td></tr>`;
-        tfoot.innerHTML = '';
-        return;
+      const rows = p[regKey];
+      if (!rows || !rows[rIdx]) return;
+      if (group === 'children') {
+        rows[rIdx].children = n(val);
+      } else {
+        rows[rIdx][group][cIdx] = f(val);
+        rows[rIdx].cl[cIdx] = Number((f(rows[rIdx].op[cIdx]) + f(rows[rIdx].rec[cIdx]) - f(rows[rIdx].exp[cIdx])).toFixed(cIdx === 4 ? 2 : 3));
       }
-
-      let sumBen = 0;
-      const sumRec = [0, 0, 0, 0, 0];
-      const sumExp = [0, 0, 0, 0, 0];
-
-      tbody.innerHTML = p.reg610Rows.map((row, rIdx) => {
-        sumBen += n(row.children);
-        for (let i = 0; i < 5; i++) {
-          sumRec[i] += f(row.rec[i]);
-          sumExp[i] += f(row.exp[i]);
-        }
-        const isSun = row.day === 'Sunday';
-        const editCell = (arrKey, idx, digits = 3) => `
-          <td class="py-0.5 px-1 border border-slate-200 text-right">
-            <span class="cell-print-val">${fmtDec(row[arrKey][idx], digits)}</span>
-            <input type="number" step="${digits === 2 ? '0.01' : '0.001'}" value="${f(row[arrKey][idx])}" onchange="onRegCellChange('reg610Rows', ${rIdx}, '${arrKey}', ${idx}, this.value)" class="cell-input w-14 text-right rounded px-0.5 py-0.5 bg-transparent focus:bg-amber-100 outline-none" />
-          </td>
-        `;
-        return `
-          <tr class="${isSun ? 'bg-rose-50/60 text-slate-600' : (rIdx % 2 === 0 ? 'bg-white' : 'bg-slate-50/50')}">
-            <td class="py-1 px-1.5 border border-slate-200 font-bold whitespace-nowrap">${row.date} <span class="text-[9px] text-slate-500">${row.day.slice(0,3)}</span></td>
-            <td class="py-0.5 px-1 border border-slate-200 text-right font-bold">
-              <span class="cell-print-val">${fmtInt(row.children)}</span>
-              <input type="number" min="0" value="${n(row.children)}" onchange="onRegBenChange('reg610Rows', ${rIdx}, this.value)" class="cell-input w-12 text-right rounded px-0.5 py-0.5 bg-transparent font-bold" />
-            </td>
-            ${editCell('op',0,3)}${editCell('op',1,3)}${editCell('op',2,3)}${editCell('op',3,3)}${editCell('op',4,2)}
-            ${editCell('rec',0,3)}${editCell('rec',1,3)}${editCell('rec',2,3)}${editCell('rec',3,3)}${editCell('rec',4,2)}
-            ${editCell('exp',0,3)}${editCell('exp',1,3)}${editCell('exp',2,3)}${editCell('exp',3,3)}${editCell('exp',4,2)}
-            ${editCell('cl',0,3)}${editCell('cl',1,3)}${editCell('cl',2,3)}${editCell('cl',3,3)}${editCell('cl',4,2)}
-          </tr>
-        `;
-      }).join('');
-
-      const last = p.reg610Rows[p.reg610Rows.length - 1];
-      tfoot.innerHTML = `
-        <tr>
-          <td class="py-2 px-1.5 border border-slate-700">TOTAL / CLOSING</td>
-          <td class="py-2 px-1 border border-slate-700 text-right text-amber-300">${fmtInt(sumBen)}</td>
-          <td colspan="5" class="py-2 px-1 border border-slate-700 text-center text-[10px] text-slate-300">Op: ${fmtDec(p.reg610Rows[0].op[0],3)} Rice</td>
-          <td class="py-2 px-1 border border-slate-700 text-right">${fmtDec(sumRec[0],3)}</td>
-          <td class="py-2 px-1 border border-slate-700 text-right">${fmtDec(sumRec[1],3)}</td>
-          <td class="py-2 px-1 border border-slate-700 text-right">${fmtDec(sumRec[2],3)}</td>
-          <td class="py-2 px-1 border border-slate-700 text-right">${fmtDec(sumRec[3],3)}</td>
-          <td class="py-2 px-1 border border-slate-700 text-right">${fmtDec(sumRec[4],2)}</td>
-          <td class="py-2 px-1 border border-slate-700 text-right">${fmtDec(sumExp[0],3)}</td>
-          <td class="py-2 px-1 border border-slate-700 text-right">${fmtDec(sumExp[1],3)}</td>
-          <td class="py-2 px-1 border border-slate-700 text-right">${fmtDec(sumExp[2],3)}</td>
-          <td class="py-2 px-1 border border-slate-700 text-right">${fmtDec(sumExp[3],3)}</td>
-          <td class="py-2 px-1 border border-slate-700 text-right">${fmtDec(sumExp[4],2)}</td>
-          <td class="py-2 px-1 border border-slate-700 text-right text-sky-300">${fmtDec(last.cl[0],3)}</td>
-          <td class="py-2 px-1 border border-slate-700 text-right text-sky-300">${fmtDec(last.cl[1],3)}</td>
-          <td class="py-2 px-1 border border-slate-700 text-right text-sky-300">${fmtDec(last.cl[2],3)}</td>
-          <td class="py-2 px-1 border border-slate-700 text-right text-sky-300">${fmtDec(last.cl[3],3)}</td>
-          <td class="py-2 px-1 border border-slate-700 text-right text-amber-300">${fmtDec(last.cl[4],2)}</td>
-        </tr>
-      `;
-    }
-
-    function onRegBenChange(listKey, rIdx, val) {
-      const p = getActivePeriod();
-      p[listKey][rIdx].children = n(val);
       saveState();
-      if (listKey === 'reg15Rows') renderReg15Table();
+      if (regKey === 'reg15Rows') renderReg15Table();
       else renderReg610Table();
     }
 
-    function onRegCellChange(listKey, rIdx, arrKey, idx, val) {
-      const p = getActivePeriod();
-      p[listKey][rIdx][arrKey][idx] = f(val);
-      saveState();
-      if (listKey === 'reg15Rows') renderReg15Table();
-      else renderReg610Table();
-    }
+    function renderDailyGrainRegister(rows, bodyId, footId, regKey) {
+      const bodyEl = document.getElementById(bodyId);
+      const footEl = document.getElementById(footId);
+      if (!bodyEl || !footEl) return;
 
-    function getRowSums(row) {
-      const m15Sum = n(row.m15[0]) + n(row.m15[1]) + n(row.m15[2]);
-      const m67Sum = n(row.m67[0]) + n(row.m67[1]) + n(row.m67[2]);
-      const mealsTotal = m15Sum + m67Sum;
+      let totChildren = 0;
+      const sumRec = [0, 0, 0, 0, 0];
+      const sumExp = [0, 0, 0, 0, 0];
 
-      const k15Sum = n(row.k15[0]) + n(row.k15[1]) + n(row.k15[2]);
-      const k67Sum = n(row.k67[0]) + n(row.k67[1]) + n(row.k67[2]);
-      const milkTotal = k15Sum + k67Sum;
-
-      const eggSum = n(row.egg[0]) + n(row.egg[1]) + n(row.egg[2]);
-      const banSum = n(row.ban[0]) + n(row.ban[1]) + n(row.ban[2]);
-      const suppTotal = eggSum + banSum;
-
-      return { m15Sum, m67Sum, mealsTotal, k15Sum, k67Sum, milkTotal, eggSum, banSum, suppTotal };
-    }
-
-    function computePeriodMetrics(period) {
-      const colTotals = {
-        m15: [0, 0, 0], m67: [0, 0, 0],
-        k15: [0, 0, 0], k67: [0, 0, 0],
-        egg: [0, 0, 0], ban: [0, 0, 0]
-      };
-      let mealDays = 0, milkDays = 0, riceDays = 0, wheatDays = 0, suppGovt = 0, suppApf = 0;
-
-      for (const row of period.rows) {
-        const s = getRowSums(row);
-        if (row.grain === 'Rice') riceDays++;
-        if (row.grain === 'Wheat') wheatDays++;
-        if (s.mealsTotal > 0) mealDays++;
-        if (s.milkTotal > 0) milkDays++;
-        if (s.suppTotal > 0) {
-          if (row.source === 'GOVT') suppGovt += s.suppTotal;
-          else if (row.source === 'APF') suppApf += s.suppTotal;
+      bodyEl.innerHTML = rows.map((r, rIdx) => {
+        totChildren += n(r.children);
+        for (let i = 0; i < 5; i++) {
+          sumRec[i] += f(r.rec[i]);
+          sumExp[i] += f(r.exp[i]);
         }
-        for (let c = 0; c < 3; c++) {
-          colTotals.m15[c] += n(row.m15[c]);
-          colTotals.m67[c] += n(row.m67[c]);
-          colTotals.k15[c] += n(row.k15[c]);
-          colTotals.k67[c] += n(row.k67[c]);
-          colTotals.egg[c] += n(row.egg[c]);
-          colTotals.ban[c] += n(row.ban[c]);
-        }
-      }
+        const isSun = r.day === 'Sunday';
+        const rowBg = isSun ? 'bg-rose-50/45' : (rIdx % 2 === 0 ? 'bg-white' : 'bg-slate-50/40');
 
-      const m15Total = colTotals.m15[0] + colTotals.m15[1] + colTotals.m15[2];
-      const m67Total = colTotals.m67[0] + colTotals.m67[1] + colTotals.m67[2];
-      const grandMeals = m15Total + m67Total;
-
-      const k15Total = colTotals.k15[0] + colTotals.k15[1] + colTotals.k15[2];
-      const k67Total = colTotals.k67[0] + colTotals.k67[1] + colTotals.k67[2];
-      const grandMilk = k15Total + k67Total;
-
-      const grandEggs = colTotals.egg[0] + colTotals.egg[1] + colTotals.egg[2];
-      const grandBananas = colTotals.ban[0] + colTotals.ban[1] + colTotals.ban[2];
-      const grandSupp = grandEggs + grandBananas;
-      const milkPwdKg = (grandMilk * 18) / 1000;
-
-      return {
-        colTotals, mealDays, milkDays, riceDays, wheatDays, suppGovt, suppApf,
-        m15Total, m67Total, grandMeals, k15Total, k67Total, grandMilk,
-        grandEggs, grandBananas, grandSupp, milkPwdKg
-      };
-    }
-
-    function renderTable() {
-      const p = getActivePeriod();
-      const tbody = document.getElementById('misTableBody');
-      tbody.innerHTML = p.rows.map((row, idx) => {
-        const s = getRowSums(row);
-        const isHolidayOrSun = Boolean(row.holiday) || row.day === 'Sunday';
-        const trBg = isHolidayOrSun
-          ? 'bg-rose-50/65 text-slate-600 hover:bg-rose-100/50'
-          : (idx % 2 === 0 ? 'bg-white hover:bg-emerald-50/35' : 'bg-slate-50/50 hover:bg-emerald-50/35');
-        const dayKn = DAY_KN[row.day] || '';
-
-        const numCell = (group, casteIdx, tintClass) => {
-          const val = n(row[group][casteIdx]);
-          const zeroClass = val === 0 ? 'is-zero' : 'font-bold text-slate-900';
+        const mkCell = (grp, idx, digits, extraCls = '') => {
+          const val = f(r[grp][idx]);
           return `
-            <td class="p-0.5 border-r border-slate-200/80 text-right ${tintClass}">
-              <span class="cell-print-val">${val}</span>
-              <input
-                type="number" min="0" step="1" value="${val}"
-                data-row="${idx}" data-group="${group}" data-cidx="${casteIdx}"
-                oninput="onCellNumInput(this)" onfocus="this.select()"
-                class="cell-input cell-num w-full text-right bg-transparent focus:bg-amber-100/90 focus:outline-none focus:ring-2 focus:ring-emerald-600 rounded px-1 py-0.5 ${zeroClass}"
-              />
+            <td class="py-0.5 px-1 border border-slate-200 text-right ${extraCls}">
+              <span class="cell-print-val">${fmtDec(val, digits)}</span>
+              <input type="number" step="${digits === 2 ? '0.01' : '0.001'}" value="${val}"
+                onchange="onDailyRegCellChange('${regKey}', ${rIdx}, '${grp}', ${idx}, this.value)"
+                class="cell-input w-14 text-right rounded px-0.5 py-0.5 bg-transparent focus:bg-amber-100 outline-none ${val === 0 ? 'is-zero' : ''}" />
             </td>
           `;
         };
 
         return `
-          <tr class="${trBg}" id="mis-row-${idx}">
-            <td class="p-0.5 border-r border-slate-200 text-center font-bold">
-              <span class="cell-print-val">${row.date}</span>
-              <input type="text" value="${row.date}" onchange="onMetaCellChange(${idx}, 'date', this.value)" class="cell-input w-full text-center bg-transparent focus:bg-amber-100 focus:outline-none rounded px-1 py-0.5 font-bold" />
+          <tr class="${rowBg}">
+            <td class="py-1 px-1.5 border border-slate-200 font-bold whitespace-nowrap">${r.date} <span class="text-[9.5px] text-slate-500">${DAY_KN[r.day] || r.day}</span></td>
+            <td class="py-0.5 px-1 border border-slate-200 text-right font-bold">
+              <span class="cell-print-val">${n(r.children)}</span>
+              <input type="number" min="0" value="${n(r.children)}" onchange="onDailyRegCellChange('${regKey}', ${rIdx}, 'children', 0, this.value)"
+                class="cell-input w-11 text-right rounded px-0.5 py-0.5 font-bold bg-transparent focus:bg-amber-100 outline-none ${n(r.children) === 0 ? 'is-zero' : ''}" />
             </td>
-            <td class="p-0.5 border-r border-slate-200 text-center">
-              <span class="cell-print-val">${dayKn ? dayKn + ' / ' : ''}${row.day}</span>
-              <select onchange="onMetaCellChange(${idx}, 'day', this.value)" class="cell-select w-full bg-transparent focus:bg-amber-100 focus:outline-none rounded px-0.5 py-0.5 text-[10px] font-bold cursor-pointer">
-                ${DAYS_LIST.map(d => `<option value="${d}" ${row.day === d ? 'selected' : ''}>${DAY_KN[d]} (${d.slice(0,3)})</option>`).join('')}
+            ${mkCell('op', 0, 3)} ${mkCell('op', 1, 3)} ${mkCell('op', 2, 3)} ${mkCell('op', 3, 3)} ${mkCell('op', 4, 2, 'bg-emerald-50/40')}
+            ${mkCell('rec', 0, 3)} ${mkCell('rec', 1, 3)} ${mkCell('rec', 2, 3)} ${mkCell('rec', 3, 3)} ${mkCell('rec', 4, 2, 'bg-sky-50/40')}
+            ${mkCell('exp', 0, 3)} ${mkCell('exp', 1, 3)} ${mkCell('exp', 2, 3)} ${mkCell('exp', 3, 3)} ${mkCell('exp', 4, 2, 'bg-amber-50/40')}
+            ${mkCell('cl', 0, 3)} ${mkCell('cl', 1, 3)} ${mkCell('cl', 2, 3)} ${mkCell('cl', 3, 3)} ${mkCell('cl', 4, 2, 'bg-indigo-50/50 font-extrabold')}
+          </tr>
+        `;
+      }).join('');
+
+      const first = rows[0] || { op: [0,0,0,0,0] };
+      const last = rows[rows.length - 1] || { cl: [0,0,0,0,0] };
+      footEl.innerHTML = `
+        <tr>
+          <td class="py-2 px-1.5 border border-slate-700 text-center">ಒಟ್ಟು / TOTAL</td>
+          <td class="py-2 px-1 border border-slate-700 text-right text-amber-300">${fmtInt(totChildren)}</td>
+          <td class="py-2 px-1 border border-slate-700 text-right">${fmtDec(first.op[0], 3)}</td>
+          <td class="py-2 px-1 border border-slate-700 text-right">${fmtDec(first.op[1], 3)}</td>
+          <td class="py-2 px-1 border border-slate-700 text-right">${fmtDec(first.op[2], 3)}</td>
+          <td class="py-2 px-1 border border-slate-700 text-right">${fmtDec(first.op[3], 3)}</td>
+          <td class="py-2 px-1 border border-slate-700 text-right">${fmtDec(first.op[4], 2)}</td>
+          <td class="py-2 px-1 border border-slate-700 text-right text-sky-300">${fmtDec(sumRec[0], 3)}</td>
+          <td class="py-2 px-1 border border-slate-700 text-right text-sky-300">${fmtDec(sumRec[1], 3)}</td>
+          <td class="py-2 px-1 border border-slate-700 text-right text-sky-300">${fmtDec(sumRec[2], 3)}</td>
+          <td class="py-2 px-1 border border-slate-700 text-right text-sky-300">${fmtDec(sumRec[3], 3)}</td>
+          <td class="py-2 px-1 border border-slate-700 text-right text-sky-300">${fmtDec(sumRec[4], 2)}</td>
+          <td class="py-2 px-1 border border-slate-700 text-right text-amber-300">${fmtDec(sumExp[0], 3)}</td>
+          <td class="py-2 px-1 border border-slate-700 text-right text-amber-300">${fmtDec(sumExp[1], 3)}</td>
+          <td class="py-2 px-1 border border-slate-700 text-right text-amber-300">${fmtDec(sumExp[2], 3)}</td>
+          <td class="py-2 px-1 border border-slate-700 text-right text-amber-300">${fmtDec(sumExp[3], 3)}</td>
+          <td class="py-2 px-1 border border-slate-700 text-right text-amber-300">${fmtDec(sumExp[4], 2)}</td>
+          <td class="py-2 px-1 border border-slate-700 text-right text-emerald-300">${fmtDec(last.cl[0], 3)}</td>
+          <td class="py-2 px-1 border border-slate-700 text-right text-emerald-300">${fmtDec(last.cl[1], 3)}</td>
+          <td class="py-2 px-1 border border-slate-700 text-right text-emerald-300">${fmtDec(last.cl[2], 3)}</td>
+          <td class="py-2 px-1 border border-slate-700 text-right text-emerald-300">${fmtDec(last.cl[3], 3)}</td>
+          <td class="py-2 px-1 border border-slate-700 text-right text-emerald-300">${fmtDec(last.cl[4], 2)}</td>
+        </tr>
+      `;
+    }
+
+    function renderReg15Table() {
+      const p = getActivePeriod();
+      renderDailyGrainRegister(p.reg15Rows, 'reg15Body', 'reg15Foot', 'reg15Rows');
+    }
+
+    function renderReg610Table() {
+      const p = getActivePeriod();
+      renderDailyGrainRegister(p.reg610Rows, 'reg610Body', 'reg610Foot', 'reg610Rows');
+    }
+
+    function renderTable() {
+      const p = getActivePeriod();
+      const tbody = document.getElementById('misTableBody');
+      if (!tbody) return;
+      document.getElementById('tabBadgeDaily').textContent = p.rows.length;
+
+      tbody.innerHTML = p.rows.map((r, idx) => {
+        const m15Sum = n(r.m15[0]) + n(r.m15[1]) + n(r.m15[2]);
+        const m67Sum = n(r.m67[0]) + n(r.m67[1]) + n(r.m67[2]);
+        const mTot = m15Sum + m67Sum;
+
+        const k15Sum = n(r.k15[0]) + n(r.k15[1]) + n(r.k15[2]);
+        const k67Sum = n(r.k67[0]) + n(r.k67[1]) + n(r.k67[2]);
+        const kTot = k15Sum + k67Sum;
+
+        const eggSum = n(r.egg[0]) + n(r.egg[1]) + n(r.egg[2]);
+        const banSum = n(r.ban[0]) + n(r.ban[1]) + n(r.ban[2]);
+        const sTot = eggSum + banSum;
+
+        const isHoliday = Boolean(r.holiday);
+        const isSunday = r.day === 'Sunday';
+        let rowBg = idx % 2 === 0 ? 'bg-white' : 'bg-slate-50/60';
+        if (isHoliday) rowBg = 'bg-rose-50/75';
+        else if (isSunday && mTot === 0) rowBg = 'bg-amber-50/40';
+
+        const numCell = (grp, cIdx, bgTint) => {
+          const val = n(r[grp][cIdx]);
+          return `
+            <td class="p-0.5 border-r border-slate-200 ${bgTint}">
+              <span class="cell-print-val text-[9px]">${val}</span>
+              <input type="number" min="0" step="1" value="${val}"
+                onchange="onNumCellChange(${idx}, '${grp}', ${cIdx}, this.value)"
+                class="cell-input cell-num w-full text-center py-1 px-0.5 rounded bg-transparent font-bold text-slate-900 focus:bg-amber-100 focus:ring-2 focus:ring-amber-400 focus:outline-none transition ${val === 0 ? 'is-zero' : ''}" />
+            </td>
+          `;
+        };
+
+        return `
+          <tr id="mis-row-${idx}" class="${rowBg} hover:bg-emerald-50/40 transition-colors">
+            <td class="px-1.5 py-1 border-r border-slate-200 text-center font-bold text-slate-800 whitespace-nowrap">
+              <span class="cell-print-val">${r.date}</span>
+              <input type="text" value="${r.date}" onchange="onMetaChange(${idx}, 'date', this.value)"
+                class="cell-input w-[72px] text-center bg-transparent rounded px-1 py-0.5 font-bold text-slate-800 focus:bg-white focus:ring-2 focus:ring-emerald-400 focus:outline-none" />
+            </td>
+            <td class="px-1.5 py-1 border-r border-slate-200 text-center whitespace-nowrap">
+              <span class="cell-print-val font-semibold">${DAY_KN[r.day] || r.day}</span>
+              <select onchange="onMetaChange(${idx}, 'day', this.value)"
+                class="cell-select w-full bg-transparent text-[10.5px] font-bold text-slate-700 rounded py-0.5 px-1 focus:bg-white focus:ring-2 focus:ring-emerald-400 focus:outline-none cursor-pointer">
+                ${DAYS_LIST.map(d => `<option value="${d}" ${r.day === d ? 'selected' : ''}>${DAY_KN[d]}</option>`).join('')}
               </select>
             </td>
-            <td class="p-0.5 border-r border-slate-200 text-center">
-              <span class="cell-print-val">${row.grain || ''}</span>
-              <select onchange="onMetaCellChange(${idx}, 'grain', this.value)" class="cell-select w-full rounded px-0.5 py-0.5 text-[10px] font-extrabold cursor-pointer focus:outline-none ${
-                row.grain === 'Rice' ? 'bg-emerald-100/80 text-emerald-900' :
-                row.grain === 'Wheat' ? 'bg-amber-100/80 text-amber-900' : 'bg-transparent text-slate-400'
-              }">
-                <option value="" ${row.grain === '' ? 'selected' : ''}>—</option>
-                <option value="Rice" ${row.grain === 'Rice' ? 'selected' : ''}>Rice</option>
-                <option value="Wheat" ${row.grain === 'Wheat' ? 'selected' : ''}>Wheat</option>
+            <td class="px-1 py-1 border-r border-slate-200 text-center">
+              <span class="cell-print-val">${r.grain || '-'}</span>
+              <select onchange="onMetaChange(${idx}, 'grain', this.value)"
+                class="cell-select w-full text-[10.5px] font-bold rounded py-0.5 px-1 border border-slate-200 bg-white focus:ring-2 focus:ring-emerald-400 focus:outline-none cursor-pointer">
+                <option value="" ${!r.grain ? 'selected' : ''}>—</option>
+                <option value="Rice" ${r.grain === 'Rice' ? 'selected' : ''}>ಅಕ್ಕಿ</option>
+                <option value="Wheat" ${r.grain === 'Wheat' ? 'selected' : ''}>ಗೋಧಿ</option>
               </select>
             </td>
-            <td class="p-0.5 border-r border-slate-300 text-center">
-              <span class="cell-print-val">${row.source || ''}</span>
-              <select onchange="onMetaCellChange(${idx}, 'source', this.value)" class="cell-select w-full rounded px-0.5 py-0.5 text-[10px] font-extrabold cursor-pointer focus:outline-none ${
-                row.source === 'GOVT' ? 'bg-blue-100/80 text-blue-900' :
-                row.source === 'APF' ? 'bg-purple-100/80 text-purple-900' : 'bg-transparent text-slate-400'
-              }">
-                <option value="" ${row.source === '' ? 'selected' : ''}>—</option>
-                <option value="GOVT" ${row.source === 'GOVT' ? 'selected' : ''}>GOVT</option>
-                <option value="APF" ${row.source === 'APF' ? 'selected' : ''}>APF</option>
+            <td class="px-1 py-1 border-r border-slate-300 text-center">
+              <span class="cell-print-val font-bold">${r.source || '-'}</span>
+              <select onchange="onMetaChange(${idx}, 'source', this.value)"
+                class="cell-select w-full text-[10px] font-extrabold rounded py-0.5 px-1 border border-slate-200 ${
+                  r.source === 'GOVT' ? 'bg-blue-50 text-blue-900 border-blue-200' :
+                  r.source === 'APF' ? 'bg-purple-50 text-purple-900 border-purple-200' : 'bg-white text-slate-600'
+                } focus:ring-2 focus:ring-emerald-400 focus:outline-none cursor-pointer">
+                <option value="" ${!r.source ? 'selected' : ''}>—</option>
+                <option value="APF" ${r.source === 'APF' ? 'selected' : ''}>APF</option>
+                <option value="GOVT" ${r.source === 'GOVT' ? 'selected' : ''}>GOVT</option>
               </select>
             </td>
 
-            ${numCell('m15', 0, 'bg-emerald-50/25')} ${numCell('m15', 1, 'bg-emerald-50/25')} ${numCell('m15', 2, 'bg-emerald-50/25')}
-            ${numCell('m67', 0, 'bg-emerald-50/25')} ${numCell('m67', 1, 'bg-emerald-50/25')} ${numCell('m67', 2, 'bg-emerald-50/25')}
-            <td id="row-meals-tot-${idx}" class="px-1.5 py-1 border-r border-emerald-300 text-right font-extrabold ${s.mealsTotal > 0 ? 'text-emerald-950 bg-emerald-100/65' : 'text-slate-300 bg-emerald-50/40'}">${fmtInt(s.mealsTotal)}</td>
+            ${numCell('m15', 0, 'bg-emerald-50/35')}
+            ${numCell('m15', 1, 'bg-emerald-50/35')}
+            ${numCell('m15', 2, 'bg-emerald-50/35')}
+            ${numCell('m67', 0, 'bg-emerald-50/35')}
+            ${numCell('m67', 1, 'bg-emerald-50/35')}
+            ${numCell('m67', 2, 'bg-emerald-50/35')}
+            <td id="row-mtot-${idx}" class="px-1.5 py-1 border-r border-emerald-300 text-center font-extrabold bg-emerald-100/75 text-emerald-950">${fmtInt(mTot)}</td>
 
-            ${numCell('k15', 0, 'bg-sky-50/25')} ${numCell('k15', 1, 'bg-sky-50/25')} ${numCell('k15', 2, 'bg-sky-50/25')}
-            ${numCell('k67', 0, 'bg-sky-50/25')} ${numCell('k67', 1, 'bg-sky-50/25')} ${numCell('k67', 2, 'bg-sky-50/25')}
-            <td id="row-milk-tot-${idx}" class="px-1.5 py-1 border-r border-sky-300 text-right font-extrabold ${s.milkTotal > 0 ? 'text-sky-950 bg-sky-100/65' : 'text-slate-300 bg-sky-50/40'}">${fmtInt(s.milkTotal)}</td>
+            ${numCell('k15', 0, 'bg-sky-50/35')}
+            ${numCell('k15', 1, 'bg-sky-50/35')}
+            ${numCell('k15', 2, 'bg-sky-50/35')}
+            ${numCell('k67', 0, 'bg-sky-50/35')}
+            ${numCell('k67', 1, 'bg-sky-50/35')}
+            ${numCell('k67', 2, 'bg-sky-50/35')}
+            <td id="row-ktot-${idx}" class="px-1.5 py-1 border-r border-sky-300 text-center font-extrabold bg-sky-100/75 text-sky-950">${fmtInt(kTot)}</td>
 
-            ${numCell('egg', 0, 'bg-amber-50/25')} ${numCell('egg', 1, 'bg-amber-50/25')} ${numCell('egg', 2, 'bg-amber-50/25')}
-            ${numCell('ban', 0, 'bg-amber-50/25')} ${numCell('ban', 1, 'bg-amber-50/25')} ${numCell('ban', 2, 'bg-amber-50/25')}
-            <td id="row-supp-tot-${idx}" class="px-1.5 py-1 border-r border-amber-300 text-right font-extrabold ${s.suppTotal > 0 ? 'text-amber-950 bg-amber-100/65' : 'text-slate-300 bg-amber-50/40'}">${fmtInt(s.suppTotal)}</td>
+            ${numCell('egg', 0, 'bg-amber-50/35')}
+            ${numCell('egg', 1, 'bg-amber-50/35')}
+            ${numCell('egg', 2, 'bg-amber-50/35')}
+            ${numCell('ban', 0, 'bg-amber-50/35')}
+            ${numCell('ban', 1, 'bg-amber-50/35')}
+            ${numCell('ban', 2, 'bg-amber-50/35')}
+            <td id="row-stot-${idx}" class="px-1.5 py-1 border-r border-amber-300 text-center font-extrabold bg-amber-100/75 text-amber-950">${fmtInt(sTot)}</td>
 
-            <td class="px-1.5 py-0.5 text-center whitespace-nowrap no-print">
+            <td class="px-1.5 py-1 text-center whitespace-nowrap no-print">
               <div class="inline-flex items-center gap-1">
-                <button type="button" onclick="toggleRowHoliday(${idx})" class="px-1.5 py-0.5 rounded text-[10px] font-extrabold transition cursor-pointer ${row.holiday ? 'bg-rose-600 text-white' : 'bg-slate-100 hover:bg-rose-100 text-slate-600'}">Holiday</button>
-                <button type="button" onclick="copyMealsToMilkRow(${idx})" class="px-1.5 py-0.5 rounded bg-sky-100 hover:bg-sky-200 text-sky-900 text-[10px] font-bold transition cursor-pointer">→Milk</button>
-                <button type="button" onclick="clearRowValues(${idx})" class="px-1.5 py-0.5 rounded bg-slate-100 hover:bg-amber-200 text-slate-700 text-[10px] font-bold transition cursor-pointer">Clear</button>
+                <button type="button" onclick="copyMealsToMilkRow(${idx})" title="Copy Meals to Milk"
+                  class="px-1.5 py-0.5 rounded bg-sky-100 hover:bg-sky-200 text-sky-900 font-extrabold text-[10px] transition cursor-pointer">
+                  🥛=🍲
+                </button>
+                <button type="button" onclick="toggleHolidayRow(${idx})" title="Toggle Holiday"
+                  class="px-1.5 py-0.5 rounded font-extrabold text-[10px] transition cursor-pointer ${
+                    isHoliday ? 'bg-rose-600 text-white' : 'bg-slate-200 hover:bg-rose-100 text-slate-700'
+                  }">
+                  ${isHoliday ? 'ರಜೆ' : 'Hol'}
+                </button>
+                <button type="button" onclick="deleteRow(${idx})" title="Delete Row"
+                  class="px-1.5 py-0.5 rounded bg-slate-100 hover:bg-rose-600 hover:text-white text-slate-500 font-bold text-[10px] transition cursor-pointer">
+                  ✕
+                </button>
               </div>
             </td>
           </tr>
@@ -3149,331 +3344,410 @@
       }).join('');
     }
 
-    function onMetaCellChange(rowIdx, field, value) {
+    function onNumCellChange(rIdx, group, cIdx, rawVal) {
       const p = getActivePeriod();
-      if (!p.rows[rowIdx]) return;
-      p.rows[rowIdx][field] = value;
-      if (field === 'day' && value === 'Sunday' && p.rows[rowIdx].grain === '') p.rows[rowIdx].holiday = true;
-      saveState();
-      renderTable();
-      recalculateAll();
-    }
-
-    function onCellNumInput(inputEl) {
-      const rowIdx = parseInt(inputEl.getAttribute('data-row'), 10);
-      const group = inputEl.getAttribute('data-group');
-      const casteIdx = parseInt(inputEl.getAttribute('data-cidx'), 10);
-      const val = n(inputEl.value);
-      const p = getActivePeriod();
-      if (!p.rows[rowIdx]) return;
-      p.rows[rowIdx][group][casteIdx] = val;
-      if (val === 0) {
-        inputEl.classList.add('is-zero');
-        inputEl.classList.remove('font-bold', 'text-slate-900');
-      } else {
-        inputEl.classList.remove('is-zero');
-        inputEl.classList.add('font-bold', 'text-slate-900');
-      }
-      const printSpan = inputEl.parentElement.querySelector('.cell-print-val');
-      if (printSpan) printSpan.textContent = String(val);
-
-      const s = getRowSums(p.rows[rowIdx]);
-      const mEl = document.getElementById(`row-meals-tot-${rowIdx}`);
-      const kEl = document.getElementById(`row-milk-tot-${rowIdx}`);
-      const spEl = document.getElementById(`row-supp-tot-${rowIdx}`);
-      if (mEl) { mEl.textContent = fmtInt(s.mealsTotal); mEl.className = `px-1.5 py-1 border-r border-emerald-300 text-right font-extrabold ${s.mealsTotal > 0 ? 'text-emerald-950 bg-emerald-100/65' : 'text-slate-300 bg-emerald-50/40'}`; }
-      if (kEl) { kEl.textContent = fmtInt(s.milkTotal); kEl.className = `px-1.5 py-1 border-r border-sky-300 text-right font-extrabold ${s.milkTotal > 0 ? 'text-sky-950 bg-sky-100/65' : 'text-slate-300 bg-sky-50/40'}`; }
-      if (spEl) { spEl.textContent = fmtInt(s.suppTotal); spEl.className = `px-1.5 py-1 border-r border-amber-300 text-right font-extrabold ${s.suppTotal > 0 ? 'text-amber-950 bg-amber-100/65' : 'text-slate-300 bg-amber-50/40'}`; }
-
+      const row = p.rows[rIdx];
+      if (!row) return;
+      const val = n(rawVal);
+      row[group][cIdx] = val;
+      if (val > 0 && row.holiday) row.holiday = false;
       saveState();
       recalculateAll();
     }
 
-    function toggleRowHoliday(rowIdx) {
+    function onMetaChange(rIdx, field, value) {
       const p = getActivePeriod();
-      if (!p.rows[rowIdx]) return;
-      p.rows[rowIdx].holiday = !p.rows[rowIdx].holiday;
+      if (!p.rows[rIdx]) return;
+      p.rows[rIdx][field] = value;
       saveState();
-      renderTable();
+      if (field === 'source') renderTable();
       recalculateAll();
     }
 
-    function copyMealsToMilkRow(rowIdx) {
+    function copyMealsToMilkRow(rIdx) {
       const p = getActivePeriod();
-      const row = p.rows[rowIdx];
+      const row = p.rows[rIdx];
       if (!row) return;
       row.k15 = [...row.m15];
       row.k67 = [...row.m67];
       saveState();
       renderTable();
       recalculateAll();
-    }
-
-    function clearRowValues(rowIdx) {
-      const p = getActivePeriod();
-      const row = p.rows[rowIdx];
-      if (!row) return;
-      row.m15 = [0, 0, 0]; row.m67 = [0, 0, 0];
-      row.k15 = [0, 0, 0]; row.k67 = [0, 0, 0];
-      row.egg = [0, 0, 0]; row.ban = [0, 0, 0];
-      saveState();
-      renderTable();
-      recalculateAll();
+      showToast(`${row.date}: ಊಟದ ಸಂಖ್ಯೆಯನ್ನು ಹಾಲಿಗೆ ನಕಲಿಸಲಾಗಿದೆ / Copied Meals → Milk.`);
     }
 
     function bulkCopyMealsToMilk() {
       const p = getActivePeriod();
-      p.rows.forEach(row => {
-        row.k15 = [...row.m15];
-        row.k67 = [...row.m67];
+      p.rows.forEach(r => {
+        r.k15 = [...r.m15];
+        r.k67 = [...r.m67];
       });
       saveState();
       renderTable();
       recalculateAll();
-      showToast('ಎಲ್ಲಾ ದಿನಗಳ ಊಟವನ್ನು ಕ್ಷೀರಭಾಗ್ಯ ಹಾಲಿಗೆ ನಕಲಿಸಲಾಗಿದೆ / Copied all daily Meals to Ksheera Bhagya Milk.');
+      showToast('ಎಲ್ಲಾ ದಿನಗಳ ಊಟವನ್ನು ಹಾಲಿಗೆ ನಕಲಿಸಲಾಗಿದೆ / Copied all days Meals → Milk.');
+    }
+
+    function toggleHolidayRow(rIdx) {
+      const p = getActivePeriod();
+      const row = p.rows[rIdx];
+      if (!row) return;
+      row.holiday = !row.holiday;
+      if (row.holiday) {
+        row.m15 = [0, 0, 0]; row.m67 = [0, 0, 0];
+        row.k15 = [0, 0, 0]; row.k67 = [0, 0, 0];
+        row.egg = [0, 0, 0]; row.ban = [0, 0, 0];
+      }
+      saveState();
+      renderTable();
+      recalculateAll();
+    }
+
+    function deleteRow(rIdx) {
+      const p = getActivePeriod();
+      if (p.rows.length <= 1) {
+        showToast('ಕನಿಷ್ಠ ಒಂದು ಸಾಲು ಅಗತ್ಯವಿದೆ / At least one row is required.', 'warn');
+        return;
+      }
+      p.rows.splice(rIdx, 1);
+      saveState();
+      renderTable();
+      recalculateAll();
+      showToast('ಸಾಲು ಅಳಿಸಲಾಗಿದೆ / Row removed.');
     }
 
     function addNewDateRow() {
       const p = getActivePeriod();
       const last = p.rows[p.rows.length - 1];
-      let nextDateStr = '01-01-27';
-      let nextDayName = 'Monday';
+      let nextDate = '01-11-26';
+      let nextDay = 'Monday';
       if (last && /^\d{2}-\d{2}-\d{2}$/.test(last.date)) {
         const [dd, mm, yy] = last.date.split('-').map(Number);
-        const dt = new Date(2000 + yy, mm - 1, dd);
-        dt.setDate(dt.getDate() + 1);
-        nextDateStr = `${String(dt.getDate()).padStart(2, '0')}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getFullYear()).slice(-2)}`;
-        nextDayName = DAYS_LIST[dt.getDay()];
+        const dt = new Date(2000 + yy, mm - 1, dd + 1);
+        nextDate = `${String(dt.getDate()).padStart(2, '0')}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getFullYear()).slice(-2)}`;
+        nextDay = DAYS_LIST[dt.getDay()];
       }
-      const isSun = nextDayName === 'Sunday';
       p.rows.push({
-        date: nextDateStr, day: nextDayName,
-        grain: isSun ? '' : 'Rice', source: isSun ? '' : 'APF', holiday: isSun,
-        m15: [0, 0, 0], m67: [0, 0, 0], k15: [0, 0, 0], k67: [0, 0, 0], egg: [0, 0, 0], ban: [0, 0, 0]
+        date: nextDate, day: nextDay,
+        grain: nextDay === 'Saturday' ? 'Wheat' : 'Rice',
+        source: 'APF', holiday: false,
+        m15: [0, 0, 0], m67: [0, 0, 0],
+        k15: [0, 0, 0], k67: [0, 0, 0],
+        egg: [0, 0, 0], ban: [0, 0, 0]
       });
       saveState();
       renderTable();
       recalculateAll();
-      showToast(`ಹೊಸ ದಿನಾಂಕ ${nextDateStr} ಸೇರಿಸಲಾಗಿದೆ / Added row ${nextDateStr}.`);
+      showToast(`ಹೊಸ ದಿನಾಂಕ ${nextDate} ಸೇರಿಸಲಾಗಿದೆ / Added ${nextDate}.`);
     }
 
     function handleClearMonth() {
-      const lbl = document.getElementById('lblClearMonth');
       const btn = document.getElementById('btnClearMonth');
+      const lbl = document.getElementById('lblClearMonth');
       if (!clearArmed) {
         clearArmed = true;
-        btn.className = 'inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-rose-600 text-white border border-rose-700 text-xs font-extrabold transition cursor-pointer';
-        lbl.textContent = 'Confirm Clear Numbers? (Click Again)';
+        btn.className = 'inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-rose-600 text-white border border-rose-700 text-xs font-extrabold shadow transition cursor-pointer';
+        lbl.textContent = 'ಖಚಿತಪಡಿಸಲು ಮತ್ತೆ ಕ್ಲಿಕ್ ಮಾಡಿ / Confirm Clear?';
+        clearTimeout(clearTimer);
         clearTimer = setTimeout(() => {
           clearArmed = false;
           btn.className = 'inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 text-xs font-bold transition cursor-pointer';
           lbl.innerHTML = '<span class="lang-kn">ತಿಂಗಳ ಸಂಖ್ಯೆಗಳನ್ನು ಶೂನ್ಯಗೊಳಿಸಿ</span><span class="lang-en">Clear Month Numbers</span>';
-        }, 4000);
+        }, 3500);
         return;
       }
-      clearTimeout(clearTimer);
+
       clearArmed = false;
+      clearTimeout(clearTimer);
       btn.className = 'inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 text-xs font-bold transition cursor-pointer';
       lbl.innerHTML = '<span class="lang-kn">ತಿಂಗಳ ಸಂಖ್ಯೆಗಳನ್ನು ಶೂನ್ಯಗೊಳಿಸಿ</span><span class="lang-en">Clear Month Numbers</span>';
 
       const p = getActivePeriod();
-      p.rows.forEach(row => {
-        row.m15 = [0, 0, 0]; row.m67 = [0, 0, 0];
-        row.k15 = [0, 0, 0]; row.k67 = [0, 0, 0];
-        row.egg = [0, 0, 0]; row.ban = [0, 0, 0];
+      p.rows.forEach(r => {
+        r.m15 = [0, 0, 0]; r.m67 = [0, 0, 0];
+        r.k15 = [0, 0, 0]; r.k67 = [0, 0, 0];
+        r.egg = [0, 0, 0]; r.ban = [0, 0, 0];
       });
       saveState();
       renderTable();
       recalculateAll();
-      showToast(`${p.month} ${p.year} ಸಂಖ್ಯೆಗಳನ್ನು ಶೂನ್ಯಗೊಳಿಸಲಾಗಿದೆ / Cleared counts for ${p.month} ${p.year}.`);
+      showToast(`${p.month} ${p.year} ಸಂಖ್ಯೆಗಳನ್ನು ಶೂನ್ಯಗೊಳಿಸಲಾಗಿದೆ / Cleared numbers.`);
     }
 
     function handleResetNov2026() {
-      const lbl = document.getElementById('lblResetNov2026');
       const btn = document.getElementById('btnResetNov2026');
+      const lbl = document.getElementById('lblResetNov2026');
       if (!resetArmed) {
         resetArmed = true;
-        btn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-400 text-emerald-950 border border-amber-200 text-xs font-extrabold transition cursor-pointer';
-        lbl.textContent = 'Click Again to Restore Nov 2026 PDF Data';
+        btn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-400 text-emerald-950 font-extrabold text-xs border border-white shadow transition cursor-pointer';
+        lbl.textContent = 'Confirm Reset Nov 2026?';
         resetTimer = setTimeout(() => {
           resetArmed = false;
-          btn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-rose-500/85 hover:bg-rose-500 text-white border border-rose-300/40 text-xs font-bold transition cursor-pointer';
+          btn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-rose-500/85 hover:bg-rose-500 text-white font-bold text-xs border border-rose-300/40 transition cursor-pointer';
           lbl.textContent = 'Reset Nov 2026';
-        }, 4500);
+        }, 3500);
         return;
       }
-      clearTimeout(resetTimer);
+
       resetArmed = false;
-      btn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-rose-500/85 hover:bg-rose-500 text-white border border-rose-300/40 text-xs font-bold transition cursor-pointer';
+      clearTimeout(resetTimer);
+      btn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-rose-500/85 hover:bg-rose-500 text-white font-bold text-xs border border-rose-300/40 transition cursor-pointer';
       lbl.textContent = 'Reset Nov 2026';
 
-      rootState.schoolName = 'ಜಿ.ಎಂ.ಕೆ ಪ್ರೌಢಶಾಲೆ ಬಾದಾಮಿ ತಾ:ಬಾದಾಮಿ ಜಿ:ಬಾಗಲಕೋಟೆ';
-      rootState.udiseCode = 'UDISE: 29020105503';
       rootState.activePeriodKey = '2026-November';
       rootState.periods['2026-November'] = createPeriodRecord('November', '2026', true);
       saveState();
       syncUiToActivePeriod();
-      showToast('ನವೆಂಬರ್ 2026 ಅಧಿಕೃತ PDF ದತ್ತಾಂಶ ಮರುಸ್ಥಾಪಿಸಲಾಗಿದೆ / Restored November 2026 PDF baseline.');
+      showToast('ನವೆಂಬರ್ 2026 PDF ವರದಿ ಮಾದರಿಯನ್ನು ಮರುಸ್ಥಾಪಿಸಲಾಗಿದೆ / Restored Nov 2026 official PDF dataset.');
     }
 
     function recalculateAll() {
       const p = getActivePeriod();
-      const m = computePeriodMetrics(p);
+      const sums = {
+        m15: [0, 0, 0], m67: [0, 0, 0],
+        k15: [0, 0, 0], k67: [0, 0, 0],
+        egg: [0, 0, 0], ban: [0, 0, 0]
+      };
+      let mealDays = 0;
+      let milkDays = 0;
+      let riceDays = 0;
+      let wheatDays = 0;
+      let suppGovtTotal = 0;
+      let suppApfTotal = 0;
 
-      document.getElementById('tabBadgeDaily').textContent = String(p.rows.length);
-      document.getElementById('kpiMealDaysBadge').textContent = `${p.misForm.mealDays ?? m.mealDays} Meal Days`;
-      document.getElementById('kpiTotalMeals').textContent = fmtInt(m.grandMeals);
-      document.getElementById('kpiMeals15').textContent = fmtInt(m.m15Total);
-      document.getElementById('kpiMeals67').textContent = fmtInt(m.m67Total);
+      p.rows.forEach((r, idx) => {
+        const m15Sum = n(r.m15[0]) + n(r.m15[1]) + n(r.m15[2]);
+        const m67Sum = n(r.m67[0]) + n(r.m67[1]) + n(r.m67[2]);
+        const mTot = m15Sum + m67Sum;
+
+        const k15Sum = n(r.k15[0]) + n(r.k15[1]) + n(r.k15[2]);
+        const k67Sum = n(r.k67[0]) + n(r.k67[1]) + n(r.k67[2]);
+        const kTot = k15Sum + k67Sum;
+
+        const eggSum = n(r.egg[0]) + n(r.egg[1]) + n(r.egg[2]);
+        const banSum = n(r.ban[0]) + n(r.ban[1]) + n(r.ban[2]);
+        const sTot = eggSum + banSum;
+
+        const elM = document.getElementById(`row-mtot-${idx}`);
+        const elK = document.getElementById(`row-ktot-${idx}`);
+        const elS = document.getElementById(`row-stot-${idx}`);
+        if (elM) elM.textContent = fmtInt(mTot);
+        if (elK) elK.textContent = fmtInt(kTot);
+        if (elS) elS.textContent = fmtInt(sTot);
+
+        for (let c = 0; c < 3; c++) {
+          sums.m15[c] += n(r.m15[c]);
+          sums.m67[c] += n(r.m67[c]);
+          sums.k15[c] += n(r.k15[c]);
+          sums.k67[c] += n(r.k67[c]);
+          sums.egg[c] += n(r.egg[c]);
+          sums.ban[c] += n(r.ban[c]);
+        }
+
+        if (mTot > 0) {
+          mealDays += 1;
+          if (r.grain === 'Rice') riceDays += 1;
+          if (r.grain === 'Wheat') wheatDays += 1;
+        }
+        if (kTot > 0) milkDays += 1;
+        if (r.source === 'GOVT') suppGovtTotal += sTot;
+        if (r.source === 'APF') suppApfTotal += sTot;
+      });
+
+      const m15Total = sums.m15[0] + sums.m15[1] + sums.m15[2];
+      const m67Total = sums.m67[0] + sums.m67[1] + sums.m67[2];
+      const grandMeals = m15Total + m67Total;
+
+      const k15Total = sums.k15[0] + sums.k15[1] + sums.k15[2];
+      const k67Total = sums.k67[0] + sums.k67[1] + sums.k67[2];
+      const grandMilk = k15Total + k67Total;
+
+      const grandEggs = sums.egg[0] + sums.egg[1] + sums.egg[2];
+      const grandBananas = sums.ban[0] + sums.ban[1] + sums.ban[2];
+      const grandSupp = grandEggs + grandBananas;
+
+      // Update Daily Attendance Table Footer
+      const tfoot = document.getElementById('misTableFoot');
+      if (tfoot) {
+        tfoot.innerHTML = `
+          <tr>
+            <td colspan="4" class="px-2.5 py-2 border-r border-slate-700 text-right text-amber-300 tracking-wide">
+              ಒಟ್ಟು / TOTAL (${p.month.toUpperCase()} ${p.year}):
+            </td>
+            <td class="px-1 py-2 border-r border-slate-700 text-center text-emerald-200">${fmtInt(sums.m15[0])}</td>
+            <td class="px-1 py-2 border-r border-slate-700 text-center text-emerald-200">${fmtInt(sums.m15[1])}</td>
+            <td class="px-1 py-2 border-r border-slate-700 text-center text-emerald-200">${fmtInt(sums.m15[2])}</td>
+            <td class="px-1 py-2 border-r border-slate-700 text-center text-emerald-200">${fmtInt(sums.m67[0])}</td>
+            <td class="px-1 py-2 border-r border-slate-700 text-center text-emerald-200">${fmtInt(sums.m67[1])}</td>
+            <td class="px-1 py-2 border-r border-slate-700 text-center text-emerald-200">${fmtInt(sums.m67[2])}</td>
+            <td class="px-1.5 py-2 border-r border-emerald-500 text-center bg-emerald-800 text-white text-xs">${fmtInt(grandMeals)}</td>
+
+            <td class="px-1 py-2 border-r border-slate-700 text-center text-sky-200">${fmtInt(sums.k15[0])}</td>
+            <td class="px-1 py-2 border-r border-slate-700 text-center text-sky-200">${fmtInt(sums.k15[1])}</td>
+            <td class="px-1 py-2 border-r border-slate-700 text-center text-sky-200">${fmtInt(sums.k15[2])}</td>
+            <td class="px-1 py-2 border-r border-slate-700 text-center text-sky-200">${fmtInt(sums.k67[0])}</td>
+            <td class="px-1 py-2 border-r border-slate-700 text-center text-sky-200">${fmtInt(sums.k67[1])}</td>
+            <td class="px-1 py-2 border-r border-slate-700 text-center text-sky-200">${fmtInt(sums.k67[2])}</td>
+            <td class="px-1.5 py-2 border-r border-sky-500 text-center bg-sky-800 text-white text-xs">${fmtInt(grandMilk)}</td>
+
+            <td class="px-1 py-2 border-r border-slate-700 text-center text-amber-200">${fmtInt(sums.egg[0])}</td>
+            <td class="px-1 py-2 border-r border-slate-700 text-center text-amber-200">${fmtInt(sums.egg[1])}</td>
+            <td class="px-1 py-2 border-r border-slate-700 text-center text-amber-200">${fmtInt(sums.egg[2])}</td>
+            <td class="px-1 py-2 border-r border-slate-700 text-center text-amber-200">${fmtInt(sums.ban[0])}</td>
+            <td class="px-1 py-2 border-r border-slate-700 text-center text-amber-200">${fmtInt(sums.ban[1])}</td>
+            <td class="px-1 py-2 border-r border-slate-700 text-center text-amber-200">${fmtInt(sums.ban[2])}</td>
+            <td class="px-1.5 py-2 border-r border-amber-500 text-center bg-amber-800 text-white text-xs">${fmtInt(grandSupp)}</td>
+            <td class="px-1.5 py-2 text-center text-[10px] text-slate-300 no-print">${mealDays} Days</td>
+          </tr>
+        `;
+      }
+
+      // Render Monthly MIS Report Sheet
+      renderMonthlyMisForm(p, {
+        grandMeals, m15Total, m67Total, grandMilk, k15Total, k67Total,
+        grandEggs, grandBananas, grandSupp, suppGovtTotal, suppApfTotal
+      });
+
+      // Update Top KPI Cards
+      const mf = p.misForm;
+      document.getElementById('kpiMealDaysBadge').textContent = `${mf.mealDays || mealDays} Days`;
+      document.getElementById('kpiTotalMeals').textContent = fmtInt(grandMeals);
+      document.getElementById('kpiMeals15').textContent = fmtInt(m15Total);
+      document.getElementById('kpiMeals67').textContent = fmtInt(m67Total);
       document.getElementById('kpiMealsCaste').textContent =
-        `SC: ${fmtInt(m.colTotals.m15[0] + m.colTotals.m67[0])} • ST: ${fmtInt(m.colTotals.m15[1] + m.colTotals.m67[1])} • OBC: ${fmtInt(m.colTotals.m15[2] + m.colTotals.m67[2])}`;
-      document.getElementById('kpiGrainDays').textContent = `Rice: ${m.riceDays}d • Wheat: ${m.wheatDays}d`;
+        `SC: ${fmtInt(sums.m15[0] + sums.m67[0])} • ST: ${fmtInt(sums.m15[1] + sums.m67[1])} • OBC: ${fmtInt(sums.m15[2] + sums.m67[2])}`;
+      document.getElementById('kpiGrainDays').textContent =
+        `Rice: ${riceDays}d • Wheat: ${wheatDays}d • School Days: ${mf.schoolDays || mealDays}`;
 
-      document.getElementById('kpiTotalMilk').textContent = fmtInt(m.grandMilk);
-      document.getElementById('kpiMilk15').textContent = fmtInt(m.k15Total);
-      document.getElementById('kpiMilk67').textContent = fmtInt(m.k67Total);
+      document.getElementById('kpiTotalMilk').textContent = fmtInt(grandMilk);
+      document.getElementById('kpiMilk15').textContent = fmtInt(k15Total);
+      document.getElementById('kpiMilk67').textContent = fmtInt(k67Total);
+      document.getElementById('kpiMilkPwdBadge').textContent = `${fmtDec(mf.milkPowder?.exp || 0, 3)} kg Pwd`;
       document.getElementById('kpiMilkCaste').textContent =
-        `SC: ${fmtInt(m.colTotals.k15[0] + m.colTotals.k67[0])} • ST: ${fmtInt(m.colTotals.k15[1] + m.colTotals.k67[1])} • OBC: ${fmtInt(m.colTotals.k15[2] + m.colTotals.k67[2])}`;
-      document.getElementById('kpiMilkDaysInfo').textContent = `Milk Served Days: ${m.milkDays}`;
-      document.getElementById('kpiMilkPwdBadge').textContent = `${fmtDec(m.milkPwdKg, 3)} kg Pwd`;
+        `SC: ${fmtInt(sums.k15[0] + sums.k67[0])} • ST: ${fmtInt(sums.k15[1] + sums.k67[1])} • OBC: ${fmtInt(sums.k15[2] + sums.k67[2])}`;
+      document.getElementById('kpiMilkDaysInfo').textContent =
+        `Milk Served Days: ${milkDays} • Closing Pwd: ${fmtDec(mf.milkPowder?.cl || 0, 3)} kg`;
 
-      document.getElementById('kpiTotalEggs').textContent = fmtInt(m.grandEggs);
-      document.getElementById('kpiTotalBananas').textContent = fmtInt(m.grandBananas);
-      document.getElementById('kpiSuppGovt').textContent = fmtInt(m.suppGovt);
-      document.getElementById('kpiSuppApf').textContent = fmtInt(m.suppApf);
+      document.getElementById('kpiTotalEggs').textContent = fmtInt(grandEggs);
+      document.getElementById('kpiTotalBananas').textContent = fmtInt(grandBananas);
+      document.getElementById('kpiSuppGovt').textContent = fmtInt(suppGovtTotal);
+      document.getElementById('kpiSuppApf').textContent = fmtInt(suppApfTotal);
+      document.getElementById('kpiSuppEstCost').textContent =
+        `Monthly Supp Exp: ₹ ${fmtDec(mf.monthlyExp?.eggBanana || 0)}`;
 
       document.getElementById('kpiStockAlertPill').textContent = `${p.month.slice(0, 3)} ${p.year}`;
+      document.getElementById('kpiMonthlyTotalExp').textContent = `₹ ${fmtDec(mf.monthlyExp?.totalAmount || 0)}`;
+      document.getElementById('kpiMdmExpVal').textContent = `₹ ${fmtDec(mf.monthlyExp?.midDayMeal || 0)}`;
+      document.getElementById('kpiSuppExpVal').textContent = `₹ ${fmtDec(mf.monthlyExp?.eggBanana || 0)}`;
+      const r15Cl = mf.grainsSummary?.[0]?.g15?.cl ?? 0;
+      const r67Cl = mf.grainsSummary?.[0]?.g67?.cl ?? 0;
+      document.getElementById('kpiGrainCloseSummary').textContent =
+        `1-5/8 Rice: ${fmtDec(r15Cl, 3)} kg • 6-7/9-10 Rice: ${fmtDec(r67Cl, 3)} kg`;
 
-      const tfoot = document.getElementById('misTableFoot');
-      tfoot.innerHTML = `
-        <tr class="bg-slate-900 text-white text-[10.5px]">
-          <td colspan="4" class="px-2 py-2 border-r border-slate-700 text-left">
-            <span class="lang-kn">ಮಾಸಿಕ ಒಟ್ಟು (MONTHLY TOTAL) • ${m.mealDays} ದಿನ</span>
-            <span class="lang-en">MONTHLY TOTAL • ${m.mealDays}d</span>
-          </td>
-          <td class="px-1 py-2 border-r border-slate-700 text-right bg-emerald-950 text-emerald-200">${fmtInt(m.colTotals.m15[0])}</td>
-          <td class="px-1 py-2 border-r border-slate-700 text-right bg-emerald-950 text-emerald-200">${fmtInt(m.colTotals.m15[1])}</td>
-          <td class="px-1 py-2 border-r border-slate-700 text-right bg-emerald-950 text-emerald-200">${fmtInt(m.colTotals.m15[2])}</td>
-          <td class="px-1 py-2 border-r border-slate-700 text-right bg-emerald-950 text-emerald-200">${fmtInt(m.colTotals.m67[0])}</td>
-          <td class="px-1 py-2 border-r border-slate-700 text-right bg-emerald-950 text-emerald-200">${fmtInt(m.colTotals.m67[1])}</td>
-          <td class="px-1 py-2 border-r border-slate-700 text-right bg-emerald-950 text-emerald-200">${fmtInt(m.colTotals.m67[2])}</td>
-          <td class="px-1.5 py-2 border-r border-slate-700 text-right bg-emerald-800 text-amber-300 font-extrabold">${fmtInt(m.grandMeals)}</td>
-
-          <td class="px-1 py-2 border-r border-slate-700 text-right bg-sky-950 text-sky-200">${fmtInt(m.colTotals.k15[0])}</td>
-          <td class="px-1 py-2 border-r border-slate-700 text-right bg-sky-950 text-sky-200">${fmtInt(m.colTotals.k15[1])}</td>
-          <td class="px-1 py-2 border-r border-slate-700 text-right bg-sky-950 text-sky-200">${fmtInt(m.colTotals.k15[2])}</td>
-          <td class="px-1 py-2 border-r border-slate-700 text-right bg-sky-950 text-sky-200">${fmtInt(m.colTotals.k67[0])}</td>
-          <td class="px-1 py-2 border-r border-slate-700 text-right bg-sky-950 text-sky-200">${fmtInt(m.colTotals.k67[1])}</td>
-          <td class="px-1 py-2 border-r border-slate-700 text-right bg-sky-950 text-sky-200">${fmtInt(m.colTotals.k67[2])}</td>
-          <td class="px-1.5 py-2 border-r border-slate-700 text-right bg-sky-800 text-amber-300 font-extrabold">${fmtInt(m.grandMilk)}</td>
-
-          <td class="px-1 py-2 border-r border-slate-700 text-right bg-amber-950 text-amber-200">${fmtInt(m.colTotals.egg[0])}</td>
-          <td class="px-1 py-2 border-r border-slate-700 text-right bg-amber-950 text-amber-200">${fmtInt(m.colTotals.egg[1])}</td>
-          <td class="px-1 py-2 border-r border-slate-700 text-right bg-amber-950 text-amber-200">${fmtInt(m.colTotals.egg[2])}</td>
-          <td class="px-1 py-2 border-r border-slate-700 text-right bg-amber-950 text-amber-200">${fmtInt(m.colTotals.ban[0])}</td>
-          <td class="px-1 py-2 border-r border-slate-700 text-right bg-amber-950 text-amber-200">${fmtInt(m.colTotals.ban[1])}</td>
-          <td class="px-1 py-2 border-r border-slate-700 text-right bg-amber-950 text-amber-200">${fmtInt(m.colTotals.ban[2])}</td>
-          <td class="px-1.5 py-2 border-r border-slate-700 text-right bg-amber-800 text-amber-200 font-extrabold">${fmtInt(m.grandSupp)}</td>
-          <td class="px-2 py-2 text-center text-[10px] text-amber-200 no-print">🥚${fmtInt(m.grandEggs)} • 🍌${fmtInt(m.grandBananas)}</td>
-        </tr>
-      `;
-
-      renderMonthlyMisForm(p, m);
+      updatePrintHeaders();
     }
 
     function exportCSV() {
       const p = getActivePeriod();
       const headers = [
-        'Date', 'Day', 'Grain', 'Source', 'Holiday',
+        'Date', 'Day', 'Grain', 'Source',
         'Meals_1_5_SC', 'Meals_1_5_ST', 'Meals_1_5_OBC',
-        'Meals_6_7_SC', 'Meals_6_7_ST', 'Meals_6_7_OBC', 'Meals_Total',
+        'Meals_6_10_SC', 'Meals_6_10_ST', 'Meals_6_10_OBC', 'Meals_Total',
         'Milk_1_5_SC', 'Milk_1_5_ST', 'Milk_1_5_OBC',
-        'Milk_6_7_SC', 'Milk_6_7_ST', 'Milk_6_7_OBC', 'Milk_Total',
+        'Milk_6_10_SC', 'Milk_6_10_ST', 'Milk_6_10_OBC', 'Milk_Total',
         'Egg_SC', 'Egg_ST', 'Egg_OBC',
         'Banana_SC', 'Banana_ST', 'Banana_OBC', 'Supp_Total'
       ];
+
       const lines = [headers.join(',')];
-      for (const row of p.rows) {
-        const s = getRowSums(row);
-        const vals = [
-          row.date, row.day, row.grain, row.source, row.holiday ? 'Yes' : 'No',
-          ...row.m15.map(n), ...row.m67.map(n), s.mealsTotal,
-          ...row.k15.map(n), ...row.k67.map(n), s.milkTotal,
-          ...row.egg.map(n), ...row.ban.map(n), s.suppTotal
-        ];
-        lines.push(vals.map(v => `"${String(v).replace(/"/g, '""')}"`).join(','));
-      }
-      const blob = new Blob([lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      p.rows.forEach(r => {
+        const mTot = r.m15.reduce((a, b) => a + n(b), 0) + r.m67.reduce((a, b) => a + n(b), 0);
+        const kTot = r.k15.reduce((a, b) => a + n(b), 0) + r.k67.reduce((a, b) => a + n(b), 0);
+        const sTot = r.egg.reduce((a, b) => a + n(b), 0) + r.ban.reduce((a, b) => a + n(b), 0);
+        lines.push([
+          r.date, r.day, r.grain, r.source,
+          ...r.m15, ...r.m67, mTot,
+          ...r.k15, ...r.k67, kTot,
+          ...r.egg, ...r.ban, sTot
+        ].join(','));
+      });
+
+      const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `GMK_Badami_PM_POSHAN_MIS_${p.month}_${p.year}.csv`;
+      a.download = `PM_POSHAN_MIS_${p.month}_${p.year}_29020105503.csv`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      showToast(`${p.month} ${p.year} CSV ರಫ್ತು ಮಾಡಲಾಗಿದೆ / Exported CSV for ${p.month} ${p.year}.`);
+      showToast(`CSV ರಫ್ತು ಪೂರ್ಣಗೊಂಡಿದೆ / Exported ${p.month}_${p.year}.csv`);
     }
 
     function exportJSON() {
-      const blob = new Blob([JSON.stringify(rootState, null, 2)], { type: 'application/json;charset=utf-8;' });
+      const p = getActivePeriod();
+      const payload = {
+        app: 'PM POSHAN (Akshara Dasoha) MIS & Official Report Generator',
+        exportedAt: new Date().toISOString(),
+        state: rootState
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `GMK_Badami_PM_POSHAN_Backup_${new Date().toISOString().slice(0, 10)}.json`;
+      a.download = `GMK_Badami_PM_POSHAN_Backup_${p.month}_${p.year}.json`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      showToast('ಸಂಪೂರ್ಣ JSON ಬ್ಯಾಕಪ್ ಡೌನ್‌ಲೋಡ್ ಆಗಿದೆ / Exported full JSON backup.');
+      showToast('JSON ಬ್ಯಾಕಪ್ ಉಳಿಸಲಾಗಿದೆ / Saved JSON backup.');
     }
 
     function triggerJsonRestore() {
       const inp = document.getElementById('jsonRestoreInput');
-      if (inp) { inp.value = ''; inp.click(); }
+      if (inp) {
+        inp.value = '';
+        inp.click();
+      }
     }
 
-    function handleJsonRestoreFile(event) {
-      const file = event.target.files && event.target.files[0];
+    function handleJsonRestoreFile(evt) {
+      const file = evt.target?.files?.[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = (e) => {
+      reader.onload = function (e) {
         try {
-          const parsed = JSON.parse(e.target.result);
-          if (!parsed || typeof parsed !== 'object' || !parsed.periods || typeof parsed.periods !== 'object') {
-            showToast('ಅಮಾನ್ಯ JSON ಬ್ಯಾಕಪ್ ಫೈಲ್ / Invalid JSON backup structure.', 'warn');
-            return;
-          }
-          const keys = Object.keys(parsed.periods);
-          if (keys.length === 0) {
-            showToast('JSON ಫೈಲ್‌ನಲ್ಲಿ ತಿಂಗಳ ದಾಖಲೆಗಳಿಲ್ಲ / No period records in JSON file.', 'warn');
+          const parsed = JSON.parse(String(e.target?.result || '{}'));
+          const candidate = parsed.state || parsed;
+          if (!candidate || !candidate.periods || typeof candidate.periods !== 'object') {
+            showToast('ಅಮಾನ್ಯ ಬ್ಯಾಕಪ್ ಫೈಲ್ / Invalid JSON backup file.', 'warn');
             return;
           }
           rootState = {
-            schoolName: parsed.schoolName || rootState.schoolName,
-            udiseCode: parsed.udiseCode || rootState.udiseCode,
-            langMode: parsed.langMode || rootState.langMode,
-            activeTab: parsed.activeTab || 'monthly_mis',
-            activePeriodKey: parsed.periods[parsed.activePeriodKey] ? parsed.activePeriodKey : keys[0],
-            periods: parsed.periods
+            schoolName: candidate.schoolName || rootState.schoolName,
+            udiseCode: candidate.udiseCode || rootState.udiseCode,
+            langMode: candidate.langMode || 'both',
+            activeTab: candidate.activeTab || 'monthly_mis',
+            activePeriodKey: candidate.activePeriodKey || Object.keys(candidate.periods)[0] || '2026-November',
+            periods: candidate.periods
           };
           saveState();
           setLangMode(rootState.langMode);
           switchTab(rootState.activeTab);
           syncUiToActivePeriod();
-          showToast(`${keys.length} ತಿಂಗಳ JSON ಬ್ಯಾಕಪ್ ಮರುಸ್ಥಾಪಿಸಲಾಗಿದೆ / Restored ${keys.length} period(s).`);
+          showToast('ಬ್ಯಾಕಪ್ ಮರುಸ್ಥಾಪಿಸಲಾಗಿದೆ / JSON backup restored successfully.');
         } catch (err) {
-          console.error('JSON Restore error:', err);
-          showToast('JSON ಫೈಲ್ ಓದಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ / Failed to parse JSON file.', 'warn');
+          console.error('JSON restore error:', err);
+          showToast('ಬ್ಯಾಕಪ್ ಓದಲು ವಿಫಲವಾಗಿದೆ / Failed to parse JSON backup.', 'warn');
         }
       };
       reader.readAsText(file);
     }
 
-    document.addEventListener('DOMContentLoaded', () => {
+    window.addEventListener('DOMContentLoaded', () => {
       loadState();
-      setLangMode(rootState.langMode);
-      switchTab(rootState.activeTab);
+      setLangMode(rootState.langMode || 'both');
+      switchTab(rootState.activeTab || 'monthly_mis');
       syncUiToActivePeriod();
     });
   </script>
