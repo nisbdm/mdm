@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PM POSHAN (ಅಕ್ಷರ ದಾಸೋಹ) MIS & Monthly Report Generator — GMK High School Badami</title>
+  <title>PM POSHAN (ಅಕ್ಷರ ದಾಸೋಹ) MIS & Official 2-Page Badami Report Generator</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -19,9 +19,7 @@
       color: #0f172a;
     }
 
-    .num-tab {
-      font-variant-numeric: tabular-nums;
-    }
+    .num-tab { font-variant-numeric: tabular-nums; }
 
     /* Bilingual Visibility Modes */
     body[data-lang="kn"] .lang-en { display: none !important; }
@@ -32,14 +30,12 @@
       font-weight: 500;
     }
 
-    /* Executive Card Surface */
     .exec-card {
       background: #ffffff;
       border: 1px solid #e2e8f0;
       box-shadow: 0 4px 18px -2px rgba(15, 23, 42, 0.06);
     }
 
-    /* Hero Gradient */
     .hero-pattern {
       background-color: #064e3b;
       background-image:
@@ -48,13 +44,10 @@
         linear-gradient(135deg, #064e3b 0%, #065f46 48%, #0f766e 100%);
     }
 
-    /* Custom Scrollbars */
     .mis-scroll::-webkit-scrollbar { height: 9px; width: 9px; }
     .mis-scroll::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 9999px; }
     .mis-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
-    .mis-scroll::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
 
-    /* Clean Number Inputs & Zero Dimming */
     input[type="number"].cell-num {
       -moz-appearance: textfield;
       appearance: textfield;
@@ -64,24 +57,31 @@
       -webkit-appearance: none;
       margin: 0;
     }
-    input.is-zero {
-      color: #94a3b8 !important;
-      font-weight: 400 !important;
-    }
-    input.is-zero:focus {
-      color: #0f172a !important;
-      font-weight: 700 !important;
-    }
+    input.is-zero { color: #94a3b8 !important; font-weight: 400 !important; }
+    input.is-zero:focus { color: #0f172a !important; font-weight: 700 !important; }
 
     .cell-print-val { display: none; }
     .print-only { display: none; }
 
-    /* Print A4 Official Formatting */
+    /* Official 2-Page Badami MIS Print Table Borders */
+    table.official-tbl {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11px;
+    }
+    table.official-tbl th,
+    table.official-tbl td {
+      border: 1px solid #334155;
+      padding: 4px 5px;
+    }
+    table.official-tbl thead th {
+      background-color: #ecfdf5;
+      color: #064e3b;
+      font-weight: 800;
+    }
+
     @media print {
-      @page {
-        size: A4 landscape;
-        margin: 6mm 8mm;
-      }
+      @page { size: A4 landscape; margin: 6mm 8mm; }
       body {
         background: #ffffff !important;
         color: #000000 !important;
@@ -91,73 +91,45 @@
       }
       .no-print { display: none !important; }
       .print-only { display: block !important; }
-      .print-container {
-        width: 100% !important;
-        max-width: 100% !important;
-        margin: 0 !important;
-        padding: 0 !important;
-      }
-      .exec-card {
-        box-shadow: none !important;
-        border: 1px solid #334155 !important;
-        border-radius: 0 !important;
-      }
-      .mis-scroll {
-        overflow: visible !important;
-        max-height: none !important;
-      }
-      table.mis-table {
-        width: 100% !important;
-        border-collapse: collapse !important;
-        font-size: 7pt !important;
-      }
-      table.mis-table th,
-      table.mis-table td {
-        border: 1px solid #334155 !important;
+      .print-container { width: 100% !important; max-width: 100% !important; margin: 0 !important; padding: 0 !important; }
+      .exec-card { box-shadow: none !important; border: none !important; border-radius: 0 !important; }
+      .mis-scroll { overflow: visible !important; max-height: none !important; }
+      table.mis-table, table.official-tbl { width: 100% !important; border-collapse: collapse !important; font-size: 7pt !important; }
+      table.mis-table th, table.mis-table td, table.official-tbl th, table.official-tbl td {
+        border: 1px solid #1e293b !important;
         padding: 2px 3px !important;
       }
       .cell-input, .cell-select { display: none !important; }
       .cell-print-val { display: inline !important; }
       .report-sheet-section { display: none !important; }
-      body[data-print-scope="single"] .report-sheet-section[data-active-sheet="true"] {
-        display: block !important;
-      }
+      body[data-print-scope="single"] .report-sheet-section[data-active-sheet="true"] { display: block !important; }
       body[data-print-scope="all"] .report-sheet-section {
         display: block !important;
         page-break-after: always;
         break-after: page;
         margin-bottom: 0 !important;
       }
-      body[data-print-scope="all"] .report-sheet-section:last-of-type {
-        page-break-after: auto;
-        break-after: auto;
+      .official-page-break {
+        page-break-after: always;
+        break-after: page;
       }
     }
   </style>
 </head>
 <body data-lang="both" data-print-scope="single" class="min-h-screen antialiased selection:bg-emerald-200 selection:text-emerald-950">
 
-  <!-- Toast Notification Container -->
   <div id="toastBox" aria-live="polite" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm no-print"></div>
 
-  <!-- ===================================================================== -->
-  <!-- TOP INSTITUTIONAL BANNER & MULTI-MONTH CONTROLS                       -->
-  <!-- ===================================================================== -->
+  <!-- TOP HEADER -->
   <header class="hero-pattern text-white shadow-lg border-b-4 border-amber-400 no-print">
     <div class="max-w-[1780px] mx-auto px-4 sm:px-6 py-4 space-y-3.5">
-
-      <!-- Row 1: Institutional Title + Language Pill Switcher -->
       <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3">
         <div class="flex items-start gap-3">
-          <div class="hidden sm:flex w-11 h-11 rounded-2xl bg-amber-400/20 border border-amber-300/40 items-center justify-center text-xl shrink-0 shadow-inner">
-            🍽️
-          </div>
+          <div class="hidden sm:flex w-11 h-11 rounded-2xl bg-amber-400/20 border border-amber-300/40 items-center justify-center text-xl shrink-0">🍽️</div>
           <div>
             <div class="flex flex-wrap items-center gap-2 text-[11px] sm:text-xs font-semibold text-emerald-100/95">
               <span>ಜಿಲ್ಲಾ ಪಂಚಾಯತ ಬಾಗಲಕೋಟೆ • ಶಾಲಾ ಶಿಕ್ಷಣ ಇಲಾಖೆ, ಪಿಎಂ ಪೋಷಣೆ ನಿರ್ಮಾಣ್ ಯೋಜನೆ (ಅಕ್ಷರ ದಾಸೋಹ), ತಾಲ್ಲೂಕು ಪಂಚಾಯತ ಬಾದಾಮಿ</span>
-              <span class="px-2 py-0.5 rounded-full bg-amber-400 text-emerald-950 font-extrabold text-[10px] tracking-wide uppercase">
-                MIS & Official Report Suite
-              </span>
+              <span class="px-2 py-0.5 rounded-full bg-amber-400 text-emerald-950 font-extrabold text-[10px] tracking-wide uppercase">2-Page Official MIS</span>
             </div>
             <h1 class="text-lg sm:text-2xl font-extrabold tracking-tight text-white mt-0.5">
               <span class="lang-kn">ಶಾಲಾ ಮಾಸಿಕ (ಎಂ.ಐ.ಎಸ್) ಮಾಹಿತಿ ತಯಾರಿಕೆ ವೆಬ್‌ಸೈಟ್</span>
@@ -166,60 +138,27 @@
           </div>
         </div>
 
-        <!-- Language Segmented Toggle -->
-        <div class="flex items-center gap-2 self-start xl:self-center">
-          <div class="inline-flex items-center rounded-full bg-emerald-950/60 p-1 border border-emerald-400/30 shadow-inner" role="group" aria-label="Language Switcher">
-            <button type="button" data-lang-btn="kn" onclick="setLangMode('kn')"
-              class="px-3 py-1 rounded-full text-xs font-bold transition cursor-pointer text-emerald-100 hover:text-white">
-              ಕನ್ನಡ
-            </button>
-            <button type="button" data-lang-btn="en" onclick="setLangMode('en')"
-              class="px-3 py-1 rounded-full text-xs font-bold transition cursor-pointer text-emerald-100 hover:text-white">
-              English
-            </button>
-            <button type="button" data-lang-btn="both" onclick="setLangMode('both')"
-              class="px-3 py-1 rounded-full text-xs font-bold transition cursor-pointer bg-amber-400 text-emerald-950 shadow">
-              Both
-            </button>
-          </div>
+        <div class="inline-flex items-center rounded-full bg-emerald-950/60 p-1 border border-emerald-400/30 self-start xl:self-center">
+          <button type="button" data-lang-btn="kn" onclick="setLangMode('kn')" class="px-3 py-1 rounded-full text-xs font-bold text-emerald-100 hover:text-white cursor-pointer">ಕನ್ನಡ</button>
+          <button type="button" data-lang-btn="en" onclick="setLangMode('en')" class="px-3 py-1 rounded-full text-xs font-bold text-emerald-100 hover:text-white cursor-pointer">English</button>
+          <button type="button" data-lang-btn="both" onclick="setLangMode('both')" class="px-3 py-1 rounded-full text-xs font-bold bg-amber-400 text-emerald-950 shadow cursor-pointer">Both</button>
         </div>
       </div>
 
-      <!-- Row 2: School Identity, Period Switcher & Action Bar -->
       <div class="bg-emerald-950/45 border border-emerald-400/25 rounded-2xl p-3 flex flex-col gap-3">
         <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
-
-          <!-- Editable School Identity + UDISE -->
           <div class="flex flex-wrap items-center gap-2 flex-1 min-w-0">
-            <label for="inpSchoolName" class="sr-only">School Name</label>
-            <input
-              id="inpSchoolName"
-              type="text"
-              value="ಜಿ.ಎಂ.ಕೆ ಪ್ರೌಢಶಾಲೆ ಬಾದಾಮಿ ತಾ:ಬಾದಾಮಿ ಜಿ:ಬಾಗಲಕೋಟೆ"
-              onchange="updateHeaderMeta()"
-              class="bg-white/10 hover:bg-white/15 focus:bg-white focus:text-slate-950 text-white font-bold text-xs sm:text-sm rounded-xl px-3 py-1.5 border border-white/25 focus:outline-none focus:ring-2 focus:ring-amber-400 w-full sm:w-[390px] transition"
-            />
-            <input
-              id="inpUdiseCode"
-              type="text"
-              value="UDISE: 29020105503"
-              onchange="updateHeaderMeta()"
-              class="bg-white/10 hover:bg-white/15 focus:bg-white focus:text-slate-950 text-amber-200 font-bold text-xs rounded-xl px-3 py-1.5 border border-white/20 focus:outline-none focus:ring-2 focus:ring-amber-400 w-44 transition"
-            />
-            <span id="headerPeriodTag" class="inline-flex items-center px-3 py-1 rounded-full bg-amber-400/20 text-amber-200 border border-amber-300/30 text-xs font-extrabold">
-              ನವೆಂಬರ್ / November 2026
-            </span>
+            <input id="inpSchoolName" type="text" value="ಜಿ.ಎಂ.ಕೆ ಪ್ರೌಢಶಾಲೆ ಬಾದಾಮಿ ತಾ:ಬಾದಾಮಿ ಜಿ:ಬಾಗಲಕೋಟೆ" onchange="updateHeaderMeta()"
+              class="bg-white/10 hover:bg-white/15 focus:bg-white focus:text-slate-950 text-white font-bold text-xs sm:text-sm rounded-xl px-3 py-1.5 border border-white/25 w-full sm:w-[390px] transition" />
+            <input id="inpUdiseCode" type="text" value="29020105503" onchange="updateHeaderMeta()" placeholder="UDISE"
+              class="bg-white/10 hover:bg-white/15 focus:bg-white focus:text-slate-950 text-amber-200 font-bold text-xs rounded-xl px-3 py-1.5 border border-white/20 w-40 transition" />
+            <span id="headerPeriodTag" class="inline-flex items-center px-3 py-1 rounded-full bg-amber-400/20 text-amber-200 border border-amber-300/30 text-xs font-extrabold">ನವೆಂಬರ್ / November 2026</span>
           </div>
 
-          <!-- Month / Year Navigator & Quick Action Pills -->
           <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
-            <div class="inline-flex items-center bg-emerald-950/75 border border-emerald-400/30 rounded-full p-0.5 shadow-inner">
-              <button type="button" onclick="stepPeriod(-1)" title="Previous Month"
-                class="px-2.5 py-1 rounded-full text-xs font-extrabold text-emerald-100 hover:bg-white/15 transition cursor-pointer">
-                ◀ Prev
-              </button>
-              <select id="selMonth" onchange="switchPeriod()" aria-label="Select Month"
-                class="bg-transparent text-white font-extrabold text-xs px-2 py-1 focus:outline-none cursor-pointer">
+            <div class="inline-flex items-center bg-emerald-950/75 border border-emerald-400/30 rounded-full p-0.5">
+              <button type="button" onclick="stepPeriod(-1)" class="px-2.5 py-1 rounded-full text-xs font-extrabold text-emerald-100 hover:bg-white/15 cursor-pointer">◀ Prev</button>
+              <select id="selMonth" onchange="switchPeriod()" class="bg-transparent text-white font-extrabold text-xs px-2 py-1 focus:outline-none cursor-pointer">
                 <option value="January" class="text-slate-900">January (ಜನವರಿ)</option>
                 <option value="February" class="text-slate-900">February (ಫೆಬ್ರವರಿ)</option>
                 <option value="March" class="text-slate-900">March (ಮಾರ್ಚ್)</option>
@@ -233,700 +172,291 @@
                 <option value="November" selected class="text-slate-900">November (ನವೆಂಬರ್)</option>
                 <option value="December" class="text-slate-900">December (ಡಿಸೆಂಬರ್)</option>
               </select>
-              <select id="selYear" onchange="switchPeriod()" aria-label="Select Year"
-                class="bg-transparent text-amber-300 font-extrabold text-xs px-2 py-1 border-l border-emerald-500/30 focus:outline-none cursor-pointer">
+              <select id="selYear" onchange="switchPeriod()" class="bg-transparent text-amber-300 font-extrabold text-xs px-2 py-1 border-l border-emerald-500/30 focus:outline-none cursor-pointer">
                 <option value="2025" class="text-slate-900">2025</option>
                 <option value="2026" selected class="text-slate-900">2026</option>
                 <option value="2027" class="text-slate-900">2027</option>
                 <option value="2028" class="text-slate-900">2028</option>
               </select>
-              <button type="button" onclick="stepPeriod(1)" title="Next Month"
-                class="px-2.5 py-1 rounded-full text-xs font-extrabold text-emerald-100 hover:bg-white/15 transition cursor-pointer">
-                Next ▶
-              </button>
+              <button type="button" onclick="stepPeriod(1)" class="px-2.5 py-1 rounded-full text-xs font-extrabold text-emerald-100 hover:bg-white/15 cursor-pointer">Next ▶</button>
             </div>
 
-            <button type="button" onclick="saveCurrentPeriod({ showToast: true })"
-              class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-400 hover:bg-emerald-300 text-emerald-950 font-extrabold text-xs shadow transition cursor-pointer">
-              <span>💾</span>
-              <span class="lang-kn">ಉಳಿಸಿ</span>
-              <span class="lang-en">Save</span>
-            </button>
-
-            <button type="button" onclick="printCurrentTab()"
-              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white hover:bg-amber-50 text-emerald-950 font-extrabold text-xs shadow transition cursor-pointer">
-              <span>🖨️</span>
-              <span class="lang-kn">ಪ್ರಸ್ತುತ ವರದಿ ಮುದ್ರಿಸಿ</span>
-              <span class="lang-en">Print Active Report</span>
-            </button>
-
-            <button type="button" onclick="printAllReportsPacket()"
-              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-400 hover:bg-amber-300 text-emerald-950 font-extrabold text-xs shadow transition cursor-pointer">
-              <span>📚</span>
-              <span class="lang-kn">ಎಲ್ಲಾ ವರದಿಗಳು (A4)</span>
-              <span class="lang-en">Print All Reports</span>
-            </button>
-
-            <button type="button" onclick="exportCSV()"
-              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs border border-emerald-300/30 transition cursor-pointer">
-              <span>📊</span>
-              <span>CSV</span>
-            </button>
-
-            <button type="button" onclick="exportJSON()"
-              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-teal-700 hover:bg-teal-600 text-white font-bold text-xs border border-teal-300/30 transition cursor-pointer">
-              <span>💾</span>
-              <span>Backup</span>
-            </button>
-
-            <button type="button" onclick="triggerJsonRestore()"
-              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs border border-indigo-300/30 transition cursor-pointer">
-              <span>📂</span>
-              <span>Restore</span>
-            </button>
+            <button type="button" onclick="saveCurrentPeriod({ showToast: true })" class="px-3.5 py-1.5 rounded-full bg-emerald-400 hover:bg-emerald-300 text-emerald-950 font-extrabold text-xs shadow cursor-pointer">💾 <span class="lang-kn">ಉಳಿಸಿ</span><span class="lang-en">Save</span></button>
+            <button type="button" onclick="printCurrentTab()" class="px-3 py-1.5 rounded-full bg-white hover:bg-amber-50 text-emerald-950 font-extrabold text-xs shadow cursor-pointer">🖨️ <span class="lang-kn">ಮುದ್ರಿಸಿ</span><span class="lang-en">Print Active</span></button>
+            <button type="button" onclick="printAllReportsPacket()" class="px-3 py-1.5 rounded-full bg-amber-400 hover:bg-amber-300 text-emerald-950 font-extrabold text-xs shadow cursor-pointer">📚 <span class="lang-kn">ಎಲ್ಲಾ ವರದಿಗಳು</span><span class="lang-en">Print All</span></button>
+            <button type="button" onclick="exportCSV()" class="px-3 py-1.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs cursor-pointer">📊 CSV</button>
+            <button type="button" onclick="exportJSON()" class="px-3 py-1.5 rounded-full bg-teal-700 hover:bg-teal-600 text-white font-bold text-xs cursor-pointer">💾 Backup</button>
+            <button type="button" onclick="triggerJsonRestore()" class="px-3 py-1.5 rounded-full bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs cursor-pointer">📂 Restore</button>
             <input id="jsonRestoreInput" type="file" accept=".json,application/json" onchange="handleJsonRestoreFile(event)" class="hidden" />
-
-            <button type="button" id="btnResetNov2026" onclick="handleResetNov2026()"
-              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-rose-500/85 hover:bg-rose-500 text-white font-bold text-xs border border-rose-300/40 transition cursor-pointer">
-              <span>↺</span>
-              <span id="lblResetNov2026">Reset Nov 2026</span>
-            </button>
+            <button type="button" onclick="handleResetNov2026()" class="px-3 py-1.5 rounded-full bg-rose-500/85 hover:bg-rose-500 text-white font-bold text-xs cursor-pointer">↺ <span id="lblResetNov2026">Reset Nov 2026</span></button>
           </div>
         </div>
 
-        <!-- Saved Periods Strip + Opening Balance & Carry-Forward Triggers -->
         <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-emerald-400/20 text-xs">
           <div class="flex flex-wrap items-center gap-2">
-            <span class="text-emerald-200 font-semibold text-[11px]">
-              <span class="lang-kn">ಉಳಿಸಿದ ತಿಂಗಳುಗಳು:</span>
-              <span class="lang-en">Saved Periods:</span>
-            </span>
+            <span class="text-emerald-200 font-semibold text-[11px]"><span class="lang-kn">ಉಳಿಸಿದ ತಿಂಗಳುಗಳು:</span><span class="lang-en">Saved Periods:</span></span>
             <div id="savedPeriodsChips" class="flex flex-wrap items-center gap-1.5"></div>
             <span id="lastSavedBadge" class="text-[11px] text-amber-200/90 font-semibold num-tab"></span>
           </div>
-
           <div class="flex flex-wrap items-center gap-2">
-            <button type="button" onclick="carryForwardFromPrevMonth()"
-              class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/30 hover:bg-emerald-500/45 text-amber-200 border border-amber-300/35 font-bold transition cursor-pointer">
-              <span>↪️</span>
-              <span class="lang-kn">ಹಿಂದಿನ ತಿಂಗಳ ಅಂತಿಮ ಶಿಲ್ಕು ಮುಂದುವರಿಸಿ</span>
-              <span class="lang-en">Carry Forward Prev. Closing</span>
-            </button>
-
-            <button type="button" onclick="openOpeningBalanceModal()"
-              class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-amber-400 hover:bg-amber-300 text-emerald-950 border border-amber-200 font-extrabold shadow-sm transition cursor-pointer">
-              <span>⚖️</span>
-              <span class="lang-kn">ಆರಂಭಿಕ ಶಿಲ್ಕು (Opening Balance)</span>
-              <span class="lang-en">Opening Balances (ಆರಂಭಿಕ ಶಿಲ್ಕು)</span>
-            </button>
+            <button type="button" onclick="carryForwardFromPrevMonth()" class="px-3 py-1 rounded-full bg-emerald-500/30 hover:bg-emerald-500/45 text-amber-200 border border-amber-300/35 font-bold cursor-pointer">↪️ <span class="lang-kn">ಹಿಂದಿನ ತಿಂಗಳ ಅಂತಿಮ ಶಿಲ್ಕು ಮುಂದುವರಿಸಿ</span><span class="lang-en">Carry Forward Prev. Closing</span></button>
+            <button type="button" onclick="openOpeningBalanceModal()" class="px-3.5 py-1 rounded-full bg-amber-400 hover:bg-amber-300 text-emerald-950 font-extrabold shadow-sm cursor-pointer">⚖️ <span class="lang-kn">ಆರಂಭಿಕ ಶಿಲ್ಕು</span><span class="lang-en">Opening Balances</span></button>
           </div>
         </div>
       </div>
     </div>
   </header>
 
-  <!-- ===================================================================== -->
-  <!-- OPENING BALANCE (ಆರಂಭಿಕ ಶಿಲ್ಕು) MODAL EDITOR                          -->
-  <!-- ===================================================================== -->
-  <div id="openingBalanceModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/65 backdrop-blur-xs p-3 sm:p-5 no-print" role="dialog" aria-modal="true" aria-labelledby="obModalTitle">
+  <!-- OPENING BALANCE MODAL -->
+  <div id="openingBalanceModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/65 p-3 sm:p-5 no-print" role="dialog" aria-modal="true">
     <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-5xl max-h-[92vh] flex flex-col overflow-hidden">
-      <!-- Modal Header -->
-      <div class="hero-pattern text-white px-5 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b-4 border-amber-400">
-        <div>
-          <div class="text-[11px] font-bold uppercase tracking-wider text-amber-200">
-            <span class="lang-kn">ಪಿಎಂ ಪೋಷಣೆ (ಅಕ್ಷರ ದಾಸೋಹ) • ಜಿ.ಎಂ.ಕೆ ಪ್ರೌಢಶಾಲೆ ಬಾದಾಮಿ</span>
-            <span class="lang-en">PM POSHAN (Akshara Dasoha) • GMK High School Badami</span>
-          </div>
-          <h2 id="obModalTitle" class="text-base sm:text-xl font-extrabold">
-            <span class="lang-kn">ಆರಂಭಿಕ ಶಿಲ್ಕು ಸಂಪಾದಕ (Opening Balance Editor)</span>
-            <span class="lang-en">Opening Balance Editor (ಆರಂಭಿಕ ಶಿಲ್ಕು)</span>
-            <span id="obModalPeriodBadge" class="ml-2 px-2.5 py-0.5 rounded-full bg-amber-400 text-emerald-950 text-xs font-extrabold">November 2026</span>
-          </h2>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-2">
-          <button type="button" onclick="carryForwardFromPrevMonth(); populateOpeningBalanceModal();"
-            class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-xs font-extrabold text-amber-200 transition cursor-pointer">
-            ◀ <span class="lang-kn">ಹಿಂದಿನ ತಿಂಗಳ ಅಂತಿಮ ಶಿಲ್ಕು</span> <span class="lang-en">Copy Prev Month Closing</span>
-          </button>
-          <button type="button" onclick="resetOpeningBalancesToNov2026(); populateOpeningBalanceModal();"
-            class="px-3 py-1.5 rounded-xl bg-rose-500/85 hover:bg-rose-500 border border-rose-300/40 text-xs font-extrabold text-white transition cursor-pointer">
-            ↺ <span class="lang-kn">ನವೆಂಬರ್ 2026 ಮಾದರಿ</span> <span class="lang-en">Reset Nov 2026 Defaults</span>
-          </button>
-          <button type="button" onclick="closeOpeningBalanceModal()" aria-label="Close Opening Balance Modal"
-            class="px-3 py-1.5 rounded-xl bg-emerald-950/70 hover:bg-emerald-950 text-white text-xs font-extrabold transition cursor-pointer">
-            ✕
-          </button>
-        </div>
-      </div>
-
-      <!-- Modal Scrollable Body -->
-      <div class="p-4 sm:p-5 overflow-y-auto space-y-5 text-xs num-tab bg-slate-50/60">
-
-        <!-- 1. Cooking Cost Opening Balance -->
-        <div class="bg-white rounded-2xl border border-emerald-200 p-4 shadow-xs space-y-3">
-          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-2 border-b border-emerald-100">
-            <div>
-              <h3 class="text-sm font-extrabold text-emerald-950">
-                1. <span class="lang-kn">ಅಡುಗೆ ತಯಾರಿಕ ವೆಚ್ಚ ಆರಂಭಿಕ ಶಿಲ್ಕು (Cooking Cost Opening Balance — ₹)</span>
-                <span class="lang-en">Cooking Cost Opening Balance (₹)</span>
-              </h3>
-              <p class="text-[11px] text-slate-500">
-                <span class="lang-kn">1–5/8 ಮತ್ತು 6–7/9–10 ವರ್ಗಗಳ ಆರಂಭಿಕ ಶಿಲ್ಕು ನಮೂದಿಸಿ; ಒಟ್ಟು ಮತ್ತು ಅಂತಿಮ ಶಿಲ್ಕು ತಾನಾಗಿಯೇ ನವೀಕೃತವಾಗುತ್ತವೆ.</span>
-                <span class="lang-en">Edit Class 1–5/8 and Class 6–7/9–10 opening balances; totals and closing balances recalculate live.</span>
-              </p>
-            </div>
-            <button type="button" onclick="syncCookCasteToTotals()"
-              class="self-start px-3 py-1.5 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-950 text-[11px] font-extrabold transition cursor-pointer">
-              ⇄ <span class="lang-kn">SC+ST+OBC → ಒಟ್ಟು</span> <span class="lang-en">Sync SC+ST+OBC → Totals</span>
-            </button>
-          </div>
-
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            <!-- Class 1-5 / 8 -->
-            <div class="rounded-xl border border-slate-200 p-3 bg-emerald-50/35 space-y-2.5">
-              <div class="font-extrabold text-emerald-950 flex items-center justify-between">
-                <span>1–5 / 8 ತರಗತಿ (Class 1–5 / 8)</span>
-                <span id="obCook15CalcTot" class="px-2 py-0.5 rounded-full bg-emerald-200/80 text-emerald-950 text-[11px]">₹ 88,895.95</span>
-              </div>
-              <div class="grid grid-cols-3 gap-2">
-                <div>
-                  <label class="block text-[11px] font-bold text-slate-600">SC (₹)</label>
-                  <input id="obCook15Sc" type="number" step="0.01" oninput="onOpeningBalanceFormInput()" class="mt-0.5 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 font-bold text-right" />
-                </div>
-                <div>
-                  <label class="block text-[11px] font-bold text-slate-600">ST (₹)</label>
-                  <input id="obCook15St" type="number" step="0.01" oninput="onOpeningBalanceFormInput()" class="mt-0.5 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 font-bold text-right" />
-                </div>
-                <div>
-                  <label class="block text-[11px] font-bold text-slate-600">OBC (₹)</label>
-                  <input id="obCook15Obc" type="number" step="0.01" oninput="onOpeningBalanceFormInput()" class="mt-0.5 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 font-bold text-right" />
-                </div>
-              </div>
-              <div class="grid grid-cols-2 gap-2 pt-1">
-                <div>
-                  <label class="block text-[11px] font-extrabold text-emerald-950">1–5/8 ಒಟ್ಟು ಆರಂಭಿಕ (Total Op ₹)</label>
-                  <input id="obCook15Tot" type="number" step="0.01" oninput="onOpeningBalanceFormInput()" class="mt-0.5 w-full rounded-lg border border-emerald-300 bg-white px-2.5 py-1.5 font-extrabold text-right text-emerald-950" />
-                </div>
-                <div>
-                  <label class="block text-[11px] font-bold text-slate-600">1–5/8 Register Day-1 Op (₹)</label>
-                  <input id="obReg15Day1Cook" type="number" step="0.01" oninput="onOpeningBalanceFormInput()" class="mt-0.5 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 font-bold text-right" />
-                </div>
-              </div>
-            </div>
-
-            <!-- Class 6-7 / 9-10 -->
-            <div class="rounded-xl border border-slate-200 p-3 bg-indigo-50/35 space-y-2.5">
-              <div class="font-extrabold text-indigo-950 flex items-center justify-between">
-                <span>6–7 / 9–10 ತರಗತಿ (Class 6–7 / 9–10)</span>
-                <span id="obCook67CalcTot" class="px-2 py-0.5 rounded-full bg-indigo-200/80 text-indigo-950 text-[11px]">₹ 3,06,732.60</span>
-              </div>
-              <div class="grid grid-cols-3 gap-2">
-                <div>
-                  <label class="block text-[11px] font-bold text-slate-600">SC (₹)</label>
-                  <input id="obCook67Sc" type="number" step="0.01" oninput="onOpeningBalanceFormInput()" class="mt-0.5 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 font-bold text-right" />
-                </div>
-                <div>
-                  <label class="block text-[11px] font-bold text-slate-600">ST (₹)</label>
-                  <input id="obCook67St" type="number" step="0.01" oninput="onOpeningBalanceFormInput()" class="mt-0.5 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 font-bold text-right" />
-                </div>
-                <div>
-                  <label class="block text-[11px] font-bold text-slate-600">OBC (₹)</label>
-                  <input id="obCook67Obc" type="number" step="0.01" oninput="onOpeningBalanceFormInput()" class="mt-0.5 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 font-bold text-right" />
-                </div>
-              </div>
-              <div class="grid grid-cols-2 gap-2 pt-1">
-                <div>
-                  <label class="block text-[11px] font-extrabold text-indigo-950">6–7/9–10 ಒಟ್ಟು ಆರಂಭಿಕ (Total Op ₹)</label>
-                  <input id="obCook67Tot" type="number" step="0.01" oninput="onOpeningBalanceFormInput()" class="mt-0.5 w-full rounded-lg border border-indigo-300 bg-white px-2.5 py-1.5 font-extrabold text-right text-indigo-950" />
-                </div>
-                <div>
-                  <label class="block text-[11px] font-bold text-slate-600">6–7/9–10 Register Day-1 Op (₹)</label>
-                  <input id="obReg610Day1Cook" type="number" step="0.01" oninput="onOpeningBalanceFormInput()" class="mt-0.5 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 font-bold text-right" />
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 2. Ksheera Bhagya & Supplementary Nutrition Opening Balance -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <div class="bg-white rounded-2xl border border-sky-200 p-4 shadow-xs space-y-3">
-            <div class="flex items-center justify-between pb-2 border-b border-sky-100">
-              <h3 class="text-sm font-extrabold text-sky-950">
-                2. <span class="lang-kn">ಕ್ಷೀರ ಭಾಗ್ಯ ಆರಂಭಿಕ ಶಿಲ್ಕು (Ksheera Bhagya Op ₹)</span>
-                <span class="lang-en">Ksheera Bhagya Opening Balance (₹)</span>
-              </h3>
-              <span id="obKsheeraTotBadge" class="px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-950 text-[11px] font-extrabold">₹ 73,863.00</span>
-            </div>
-            <div class="grid grid-cols-3 gap-2">
-              <div>
-                <label class="block text-[11px] font-bold text-slate-600">SC (₹)</label>
-                <input id="obKsheeraSc" type="number" step="0.01" oninput="onOpeningBalanceFormInput()" class="mt-0.5 w-full rounded-lg border border-slate-300 px-2.5 py-1.5 font-bold text-right" />
-              </div>
-              <div>
-                <label class="block text-[11px] font-bold text-slate-600">ST (₹)</label>
-                <input id="obKsheeraSt" type="number" step="0.01" oninput="onOpeningBalanceFormInput()" class="mt-0.5 w-full rounded-lg border border-slate-300 px-2.5 py-1.5 font-bold text-right" />
-              </div>
-              <div>
-                <label class="block text-[11px] font-bold text-slate-600">OBC (₹)</label>
-                <input id="obKsheeraObc" type="number" step="0.01" oninput="onOpeningBalanceFormInput()" class="mt-0.5 w-full rounded-lg border border-slate-300 px-2.5 py-1.5 font-bold text-right" />
-              </div>
-            </div>
-          </div>
-
-          <div class="bg-white rounded-2xl border border-amber-200 p-4 shadow-xs space-y-3">
-            <div class="flex items-center justify-between pb-2 border-b border-amber-100">
-              <h3 class="text-sm font-extrabold text-amber-950">
-                3. <span class="lang-kn">ಪೂರಕ ಪೌಷ್ಟಿಕ / ತರಕಾರಿ ಆರಂಭಿಕ ಶಿಲ್ಕು (Govt & APF Op ₹)</span>
-                <span class="lang-en">Supplementary / Veg Opening Balance — Govt & APF (₹)</span>
-              </h3>
-              <span id="obSuppGovtTotBadge" class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-950 text-[11px] font-extrabold">Govt: ₹ 58,769.00</span>
-            </div>
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-              <div>
-                <label class="block text-[11px] font-bold text-slate-600">Govt SC (₹)</label>
-                <input id="obSuppGovtSc" type="number" step="0.01" oninput="onOpeningBalanceFormInput()" class="mt-0.5 w-full rounded-lg border border-slate-300 px-2.5 py-1.5 font-bold text-right" />
-              </div>
-              <div>
-                <label class="block text-[11px] font-bold text-slate-600">Govt ST (₹)</label>
-                <input id="obSuppGovtSt" type="number" step="0.01" oninput="onOpeningBalanceFormInput()" class="mt-0.5 w-full rounded-lg border border-slate-300 px-2.5 py-1.5 font-bold text-right" />
-              </div>
-              <div>
-                <label class="block text-[11px] font-bold text-slate-600">Govt OBC (₹)</label>
-                <input id="obSuppGovtObc" type="number" step="0.01" oninput="onOpeningBalanceFormInput()" class="mt-0.5 w-full rounded-lg border border-slate-300 px-2.5 py-1.5 font-bold text-right" />
-              </div>
-              <div>
-                <label class="block text-[11px] font-extrabold text-purple-950">APF Op (₹)</label>
-                <input id="obSuppApfOp" type="number" step="0.01" oninput="onOpeningBalanceFormInput()" class="mt-0.5 w-full rounded-lg border border-purple-300 bg-purple-50/40 px-2 py-1.5 font-extrabold text-right text-purple-950" />
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 3. Food Grains, Milk Powder, Ragi Malt & LPG Opening Balance -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs space-y-3">
-          <h3 class="text-sm font-extrabold text-slate-900 pb-2 border-b border-slate-100">
-            4. <span class="lang-kn">ಆಹಾರ ಧಾನ್ಯ, ಹಾಲಿನ ಪುಡಿ, ರಾಗಿ ಮಾಲ್ಟ್ ಮತ್ತು ಸಿಲಿಂಡರ್ ಆರಂಭಿಕ ಶಿಲ್ಕು</span>
-            <span class="lang-en">Food Grains, Milk Powder, Ragi Malt & LPG Opening Balances</span>
-          </h3>
-
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            <div class="rounded-xl border border-slate-200 p-3 bg-slate-50/60 space-y-2">
-              <div class="font-extrabold text-emerald-950">1–5 / 8 ತರಗತಿ ಧಾನ್ಯ ಆರಂಭಿಕ (kg)</div>
-              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                <div>
-                  <label class="block text-[11px] font-bold text-slate-600">ಅಕ್ಕಿ (Rice)</label>
-                  <input id="obG15Rice" type="number" step="0.001" oninput="onOpeningBalanceFormInput()" class="mt-0.5 w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 font-bold text-right" />
-                </div>
-                <div>
-                  <label class="block text-[11px] font-bold text-slate-600">ಗೋಧಿ (Wheat)</label>
-                  <input id="obG15Wheat" type="number" step="0.001" oninput="onOpeningBalanceFormInput()" class="mt-0.5 w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 font-bold text-right" />
-                </div>
-                <div>
-                  <label class="block text-[11px] font-bold text-slate-600">ಬೇಳೆ (Dal)</label>
-                  <input id="obG15Dal" type="number" step="0.001" oninput="onOpeningBalanceFormInput()" class="mt-0.5 w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 font-bold text-right" />
-                </div>
-                <div>
-                  <label class="block text-[11px] font-bold text-slate-600">ಎಣ್ಣೆ (Oil)</label>
-                  <input id="obG15Oil" type="number" step="0.001" oninput="onOpeningBalanceFormInput()" class="mt-0.5 w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 font-bold text-right" />
-                </div>
-              </div>
-            </div>
-
-            <div class="rounded-xl border border-slate-200 p-3 bg-slate-50/60 space-y-2">
-              <div class="font-extrabold text-indigo-950">6–7 / 9–10 ತರಗತಿ ಧಾನ್ಯ ಆರಂಭಿಕ (kg)</div>
-              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                <div>
-                  <label class="block text-[11px] font-bold text-slate-600">ಅಕ್ಕಿ (Rice)</label>
-                  <input id="obG67Rice" type="number" step="0.001" oninput="onOpeningBalanceFormInput()" class="mt-0.5 w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 font-bold text-right" />
-                </div>
-                <div>
-                  <label class="block text-[11px] font-bold text-slate-600">ಗೋಧಿ (Wheat)</label>
-                  <input id="obG67Wheat" type="number" step="0.001" oninput="onOpeningBalanceFormInput()" class="mt-0.5 w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 font-bold text-right" />
-                </div>
-                <div>
-                  <label class="block text-[11px] font-bold text-slate-600">ಬೇಳೆ (Dal)</label>
-                  <input id="obG67Dal" type="number" step="0.001" oninput="onOpeningBalanceFormInput()" class="mt-0.5 w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 font-bold text-right" />
-                </div>
-                <div>
-                  <label class="block text-[11px] font-bold text-slate-600">ಎಣ್ಣೆ (Oil)</label>
-                  <input id="obG67Oil" type="number" step="0.001" oninput="onOpeningBalanceFormInput()" class="mt-0.5 w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 font-bold text-right" />
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
-            <div>
-              <label class="block text-[11px] font-bold text-slate-600">ಹಾಲಿನ ಪುಡಿ (Milk Powder Op kg)</label>
-              <input id="obMilkOp" type="number" step="0.001" oninput="onOpeningBalanceFormInput()" class="mt-0.5 w-full rounded-lg border border-slate-300 px-2.5 py-1.5 font-bold text-right" />
-            </div>
-            <div>
-              <label class="block text-[11px] font-bold text-slate-600">ರಾಗಿ ಮಾಲ್ಟ್ (Ragi Malt Op kg)</label>
-              <input id="obRagiOp" type="number" step="0.001" oninput="onOpeningBalanceFormInput()" class="mt-0.5 w-full rounded-lg border border-slate-300 px-2.5 py-1.5 font-bold text-right" />
-            </div>
-            <div>
-              <label class="block text-[11px] font-bold text-slate-600">ಗ್ಯಾಸ್ ಸಿಲಿಂಡರ್ (LPG Cylinders Op)</label>
-              <input id="obLpgOp" type="number" step="1" oninput="onOpeningBalanceFormInput()" class="mt-0.5 w-full rounded-lg border border-slate-300 px-2.5 py-1.5 font-bold text-right" />
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Modal Footer -->
-      <div class="px-5 py-3.5 bg-slate-100 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
-        <span class="text-[11px] text-slate-600 font-semibold">
-          <span class="lang-kn">ಬದಲಾವಣೆಗಳು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಉಳಿಯುತ್ತವೆ.</span>
-          <span class="lang-en">Changes recalculate all tables and save automatically.</span>
-        </span>
+      <div class="hero-pattern text-white px-5 py-4 flex flex-wrap items-center justify-between gap-2 border-b-4 border-amber-400">
+        <h2 class="text-base sm:text-xl font-extrabold">
+          <span class="lang-kn">ಆರಂಭಿಕ ಶಿಲ್ಕು ಸಂಪಾದಕ</span><span class="lang-en">Opening Balance Editor</span>
+          <span id="obModalPeriodBadge" class="ml-2 px-2.5 py-0.5 rounded-full bg-amber-400 text-emerald-950 text-xs font-extrabold">November 2026</span>
+        </h2>
         <div class="flex items-center gap-2">
-          <button type="button" onclick="closeOpeningBalanceModal()"
-            class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-extrabold transition cursor-pointer">
-            <span class="lang-kn">ಮುಚ್ಚಿ</span>
-            <span class="lang-en">Cancel</span>
-          </button>
-          <button type="button" onclick="saveCurrentPeriod({ showToast: true }); closeOpeningBalanceModal();"
-            class="px-5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-extrabold shadow transition cursor-pointer">
-            ✓ <span class="lang-kn">ಉಳಿಸಿ ಮತ್ತು ಅನ್ವಯಿಸಿ</span>
-            <span class="lang-en">Save & Apply</span>
-          </button>
+          <button type="button" onclick="carryForwardFromPrevMonth(); populateOpeningBalanceModal();" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-extrabold text-amber-200 cursor-pointer">◀ Copy Prev Closing</button>
+          <button type="button" onclick="closeOpeningBalanceModal()" class="px-3 py-1.5 rounded-xl bg-emerald-950/70 text-white text-xs font-extrabold cursor-pointer">✕</button>
         </div>
+      </div>
+      <div class="p-4 overflow-y-auto space-y-4 text-xs num-tab bg-slate-50/60">
+        <div class="bg-white rounded-xl border border-emerald-200 p-4 space-y-3">
+          <div class="flex items-center justify-between"><h3 class="font-extrabold text-emerald-950">1. Cooking Cost Opening (₹)</h3><button type="button" onclick="syncCookCasteToTotals()" class="px-2.5 py-1 rounded bg-emerald-100 text-emerald-950 font-bold cursor-pointer">⇄ Sync SC+ST+OBC → Totals</button></div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="grid grid-cols-4 gap-2">
+              <label class="font-bold">1–5 SC<input id="obCook15Sc" type="number" step="0.01" oninput="onOpeningBalanceFormInput()" class="w-full rounded border px-2 py-1 text-right" /></label>
+              <label class="font-bold">1–5 ST<input id="obCook15St" type="number" step="0.01" oninput="onOpeningBalanceFormInput()" class="w-full rounded border px-2 py-1 text-right" /></label>
+              <label class="font-bold">1–5 OBC<input id="obCook15Obc" type="number" step="0.01" oninput="onOpeningBalanceFormInput()" class="w-full rounded border px-2 py-1 text-right" /></label>
+              <label class="font-extrabold text-emerald-950">1–5 Tot<input id="obCook15Tot" type="number" step="0.01" oninput="onOpeningBalanceFormInput()" class="w-full rounded border border-emerald-400 px-2 py-1 text-right" /></label>
+            </div>
+            <div class="grid grid-cols-4 gap-2">
+              <label class="font-bold">6–7/9–10 SC<input id="obCook67Sc" type="number" step="0.01" oninput="onOpeningBalanceFormInput()" class="w-full rounded border px-2 py-1 text-right" /></label>
+              <label class="font-bold">6–7/9–10 ST<input id="obCook67St" type="number" step="0.01" oninput="onOpeningBalanceFormInput()" class="w-full rounded border px-2 py-1 text-right" /></label>
+              <label class="font-bold">6–7/9–10 OBC<input id="obCook67Obc" type="number" step="0.01" oninput="onOpeningBalanceFormInput()" class="w-full rounded border px-2 py-1 text-right" /></label>
+              <label class="font-extrabold text-indigo-950">6–7/9–10 Tot<input id="obCook67Tot" type="number" step="0.01" oninput="onOpeningBalanceFormInput()" class="w-full rounded border border-indigo-400 px-2 py-1 text-right" /></label>
+            </div>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-white rounded-xl border border-sky-200 p-4 grid grid-cols-3 gap-2">
+            <label class="font-bold">Ksheera SC ₹<input id="obKsheeraSc" type="number" step="0.01" oninput="onOpeningBalanceFormInput()" class="w-full rounded border px-2 py-1 text-right" /></label>
+            <label class="font-bold">Ksheera ST ₹<input id="obKsheeraSt" type="number" step="0.01" oninput="onOpeningBalanceFormInput()" class="w-full rounded border px-2 py-1 text-right" /></label>
+            <label class="font-bold">Ksheera OBC ₹<input id="obKsheeraObc" type="number" step="0.01" oninput="onOpeningBalanceFormInput()" class="w-full rounded border px-2 py-1 text-right" /></label>
+          </div>
+          <div class="bg-white rounded-xl border border-amber-200 p-4 grid grid-cols-4 gap-2">
+            <label class="font-bold">Govt SC ₹<input id="obSuppGovtSc" type="number" step="0.01" oninput="onOpeningBalanceFormInput()" class="w-full rounded border px-2 py-1 text-right" /></label>
+            <label class="font-bold">Govt ST ₹<input id="obSuppGovtSt" type="number" step="0.01" oninput="onOpeningBalanceFormInput()" class="w-full rounded border px-2 py-1 text-right" /></label>
+            <label class="font-bold">Govt OBC ₹<input id="obSuppGovtObc" type="number" step="0.01" oninput="onOpeningBalanceFormInput()" class="w-full rounded border px-2 py-1 text-right" /></label>
+            <label class="font-extrabold text-purple-950">APF Op ₹<input id="obSuppApfOp" type="number" step="0.01" oninput="onOpeningBalanceFormInput()" class="w-full rounded border border-purple-400 px-2 py-1 text-right" /></label>
+          </div>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-4 grid grid-cols-2 sm:grid-cols-6 gap-2">
+          <label class="font-bold">1–5 Rice kg<input id="obG15Rice" type="number" step="0.001" oninput="onOpeningBalanceFormInput()" class="w-full rounded border px-2 py-1 text-right" /></label>
+          <label class="font-bold">1–5 Wheat kg<input id="obG15Wheat" type="number" step="0.001" oninput="onOpeningBalanceFormInput()" class="w-full rounded border px-2 py-1 text-right" /></label>
+          <label class="font-bold">1–5 Dal kg<input id="obG15Dal" type="number" step="0.001" oninput="onOpeningBalanceFormInput()" class="w-full rounded border px-2 py-1 text-right" /></label>
+          <label class="font-bold">1–5 Oil kg<input id="obG15Oil" type="number" step="0.001" oninput="onOpeningBalanceFormInput()" class="w-full rounded border px-2 py-1 text-right" /></label>
+          <label class="font-bold">Milk Powder kg<input id="obMilkOp" type="number" step="0.001" oninput="onOpeningBalanceFormInput()" class="w-full rounded border px-2 py-1 text-right" /></label>
+          <label class="font-bold">Ragi Malt kg<input id="obRagiOp" type="number" step="0.001" oninput="onOpeningBalanceFormInput()" class="w-full rounded border px-2 py-1 text-right" /></label>
+          <label class="font-bold">6–7 Rice kg<input id="obG67Rice" type="number" step="0.001" oninput="onOpeningBalanceFormInput()" class="w-full rounded border px-2 py-1 text-right" /></label>
+          <label class="font-bold">6–7 Wheat kg<input id="obG67Wheat" type="number" step="0.001" oninput="onOpeningBalanceFormInput()" class="w-full rounded border px-2 py-1 text-right" /></label>
+          <label class="font-bold">6–7 Dal kg<input id="obG67Dal" type="number" step="0.001" oninput="onOpeningBalanceFormInput()" class="w-full rounded border px-2 py-1 text-right" /></label>
+          <label class="font-bold">6–7 Oil kg<input id="obG67Oil" type="number" step="0.001" oninput="onOpeningBalanceFormInput()" class="w-full rounded border px-2 py-1 text-right" /></label>
+          <label class="font-bold">LPG Cylinders<input id="obLpgOp" type="number" step="1" oninput="onOpeningBalanceFormInput()" class="w-full rounded border px-2 py-1 text-right" /></label>
+        </div>
+      </div>
+      <div class="px-5 py-3 bg-slate-100 border-t flex items-center justify-end gap-2">
+        <button type="button" onclick="closeOpeningBalanceModal()" class="px-4 py-1.5 rounded-xl bg-slate-200 font-bold text-xs cursor-pointer">Cancel</button>
+        <button type="button" onclick="saveCurrentPeriod({ showToast: true }); closeOpeningBalanceModal();" class="px-5 py-1.5 rounded-xl bg-emerald-700 text-white font-extrabold text-xs cursor-pointer">✓ Save & Apply</button>
       </div>
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- MAIN WORKSPACE: RATES BAR, KPI STRIP, 7-TAB BAR & REPORT SHEETS      -->
-  <!-- ===================================================================== -->
-  <main class="print-container max-w-[1780px] mx-auto px-4 sm:px-6 py-5 space-y-5">
+  <!-- MAIN WORKSPACE -->
+  <main class="print-container max-w-[1780px] mx-auto px-4 sm:px-6 py-5 space-y-4">
 
     <!-- Editable Egg, Banana & Cooking Rate Rules Bar -->
-    <section class="exec-card rounded-2xl p-3.5 sm:p-4 bg-gradient-to-r from-amber-50/70 via-white to-emerald-50/70 border border-amber-200/80 num-tab no-print">
-      <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3">
-        <div class="flex flex-wrap items-center gap-3 text-xs">
-          <span class="px-2.5 py-1 rounded-full bg-amber-400 text-emerald-950 font-extrabold text-[11px]">
-            🥚🍌 <span class="lang-kn">ದರಗಳು ಮತ್ತು ಸ್ವಯಂ ಲೆಕ್ಕ</span> <span class="lang-en">Editable Rates & Auto-Calc</span>
-          </span>
-
-          <label class="flex items-center gap-1.5 font-extrabold text-slate-800">
-            <span>🥚 <span class="lang-kn">ಮೊಟ್ಟೆ ದರ (₹):</span><span class="lang-en">Egg Rate (₹):</span></span>
-            <input id="rateEgg" type="number" step="0.01" onchange="onRateConfigChange('eggRate', this.value)"
-              class="w-20 rounded-lg border border-amber-300 bg-white px-2 py-1 text-right font-extrabold text-amber-950 focus:outline-none focus:ring-2 focus:ring-amber-400" />
-          </label>
-
-          <label class="flex items-center gap-1.5 font-extrabold text-slate-800">
-            <span>🍌 <span class="lang-kn">ಬಾಳೆಹಣ್ಣು ದರ (₹):</span><span class="lang-en">Banana Rate (₹):</span></span>
-            <input id="rateBanana" type="number" step="0.01" onchange="onRateConfigChange('bananaRate', this.value)"
-              class="w-20 rounded-lg border border-amber-300 bg-white px-2 py-1 text-right font-extrabold text-amber-950 focus:outline-none focus:ring-2 focus:ring-amber-400" />
-          </label>
-
-          <label class="flex items-center gap-1.5 font-extrabold text-slate-800">
-            <span>1–5/8 <span class="lang-kn">ದರ (₹):</span><span class="lang-en">Rate (₹):</span></span>
-            <input id="rateCook15" type="number" step="0.01" onchange="onRateConfigChange('cookRate15', this.value)"
-              class="w-20 rounded-lg border border-emerald-300 bg-white px-2 py-1 text-right font-extrabold text-emerald-950 focus:outline-none focus:ring-2 focus:ring-emerald-400" />
-          </label>
-
-          <label class="flex items-center gap-1.5 font-extrabold text-slate-800">
-            <span>6–7/9–10 <span class="lang-kn">ದರ (₹):</span><span class="lang-en">Rate (₹):</span></span>
-            <input id="rateCook67" type="number" step="0.01" onchange="onRateConfigChange('cookRate67', this.value)"
-              class="w-20 rounded-lg border border-indigo-300 bg-white px-2 py-1 text-right font-extrabold text-indigo-950 focus:outline-none focus:ring-2 focus:ring-indigo-400" />
-          </label>
+    <section class="exec-card rounded-2xl p-3 bg-gradient-to-r from-amber-50/70 via-white to-emerald-50/70 border border-amber-200/80 num-tab no-print">
+      <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-2.5 text-xs">
+        <div class="flex flex-wrap items-center gap-3">
+          <span class="px-2.5 py-1 rounded-full bg-amber-400 text-emerald-950 font-extrabold text-[11px]">🥚🍌 Editable Rates</span>
+          <label class="font-extrabold">Egg ₹: <input id="rateEgg" type="number" step="0.01" onchange="onRateConfigChange('eggRate', this.value)" class="w-16 rounded border border-amber-300 bg-white px-1.5 py-0.5 text-right" /></label>
+          <label class="font-extrabold">Banana ₹: <input id="rateBanana" type="number" step="0.01" onchange="onRateConfigChange('bananaRate', this.value)" class="w-16 rounded border border-amber-300 bg-white px-1.5 py-0.5 text-right" /></label>
+          <label class="font-extrabold">1–5/8 ₹: <input id="rateCook15" type="number" step="0.01" onchange="onRateConfigChange('cookRate15', this.value)" class="w-16 rounded border border-emerald-300 bg-white px-1.5 py-0.5 text-right" /></label>
+          <label class="font-extrabold">6–7/9–10 ₹: <input id="rateCook67" type="number" step="0.01" onchange="onRateConfigChange('cookRate67', this.value)" class="w-16 rounded border border-indigo-300 bg-white px-1.5 py-0.5 text-right" /></label>
+          <label class="font-extrabold">Ksheera ₹: <input id="rateKsheera" type="number" step="0.01" onchange="onRateConfigChange('ksheeraRate', this.value)" class="w-16 rounded border border-sky-300 bg-white px-1.5 py-0.5 text-right" /></label>
         </div>
-
-        <div class="flex flex-wrap items-center gap-2 text-xs">
-          <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 font-bold text-emerald-950 cursor-pointer">
-            <input id="chkAutoCookFromMeals" type="checkbox" onchange="onRateConfigChange('autoCookFromMeals', this.checked)" class="rounded accent-emerald-700" />
-            <span><span class="lang-kn">ಹಾಜರಾತಿಯಿಂದ ಅಡುಗೆ ವೆಚ್ಚ ಲೆಕ್ಕಿಸಿ</span><span class="lang-en">Auto-Calc Cooking Cost from Meals</span></span>
-          </label>
-
-          <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 font-bold text-amber-950 cursor-pointer">
-            <input id="chkAutoSuppFromEggBan" type="checkbox" onchange="onRateConfigChange('autoSuppFromEggBan', this.checked)" class="rounded accent-amber-600" />
-            <span><span class="lang-kn">ಮೊಟ್ಟೆ/ಬಾಳೆಹಣ್ಣಿನಿಂದ ಪೌಷ್ಟಿಕ ವೆಚ್ಚ ಲೆಕ್ಕಿಸಿ</span><span class="lang-en">Auto-Calc Supp. Cost from Egg/Banana</span></span>
-          </label>
-
-          <button type="button" onclick="applyRatesToAllDays()"
-            class="px-3 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold transition cursor-pointer">
-            ⚡ <span class="lang-kn">ಎಲ್ಲಾ ದಿನಗಳಿಗೆ ಅನ್ವಯಿಸಿ</span><span class="lang-en">Apply to All Days</span>
-          </button>
-
-          <button type="button" onclick="saveCurrentPeriod({ showToast: true })"
-            class="px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-emerald-950 font-extrabold transition cursor-pointer">
-            💾 <span class="lang-kn">ಉಳಿಸಿ</span><span class="lang-en">Save</span>
-          </button>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="applyRatesToAllDays()" class="px-3 py-1 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold cursor-pointer">⚡ Apply Rates to All Days</button>
+          <button type="button" onclick="saveCurrentPeriod({ showToast: true })" class="px-3 py-1 rounded-xl bg-amber-400 hover:bg-amber-300 text-emerald-950 font-extrabold cursor-pointer">💾 Save</button>
         </div>
       </div>
     </section>
 
-    <!-- Top KPI Summary Strip -->
+    <!-- KPI Strip -->
     <section id="kpiStrip" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 num-tab no-print"></section>
 
-    <!-- 7 Official Report Tabs -->
-    <nav id="reportTabsNav" aria-label="Official MIS Reports" class="flex items-center gap-1.5 overflow-x-auto pb-1 no-print">
-      <button type="button" data-tab="register" onclick="switchReportTab('register')" class="report-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap transition cursor-pointer">
-        1. <span class="lang-kn">ಮಾಸಿಕ MIS ವಹಿ</span> <span class="lang-en">Monthly MIS Register</span>
+    <!-- Report Tabs -->
+    <nav id="reportTabsNav" class="flex items-center gap-1.5 overflow-x-auto pb-1 no-print">
+      <button type="button" data-tab="officialmis" onclick="switchReportTab('officialmis')" class="report-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap cursor-pointer">
+        1. <span class="lang-kn">ಅಧಿಕೃತ 2-ಪುಟ MIS</span> <span class="lang-en">Official 2-Page Badami MIS</span>
       </button>
-      <button type="button" data-tab="cooking" onclick="switchReportTab('cooking')" class="report-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap transition cursor-pointer">
-        2. <span class="lang-kn">ಅಡುಗೆ ವೆಚ್ಚ ವರದಿ</span> <span class="lang-en">Cooking Cost</span>
+      <button type="button" data-tab="register" onclick="switchReportTab('register')" class="report-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap cursor-pointer">
+        2. <span class="lang-kn">ದೈನಂದಿನ MIS ವಹಿ</span> <span class="lang-en">Daily Register</span>
       </button>
-      <button type="button" data-tab="grains" onclick="switchReportTab('grains')" class="report-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap transition cursor-pointer">
-        3. <span class="lang-kn">ಧಾನ್ಯ ಮತ್ತು ದಾಸ್ತಾನು</span> <span class="lang-en">Grains & Stock</span>
+      <button type="button" data-tab="nutrition" onclick="switchReportTab('nutrition')" class="report-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap cursor-pointer">
+        3. <span class="lang-kn">ತರಕಾರಿ & ಪೌಷ್ಟಿಕ ವೆಚ್ಚ</span> <span class="lang-en">Veg & Nutrition Cost</span>
       </button>
-      <button type="button" data-tab="nutrition" onclick="switchReportTab('nutrition')" class="report-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap transition cursor-pointer">
-        4. <span class="lang-kn">ತರಕಾರಿ ಮತ್ತು ಪೌಷ್ಟಿಕ ವರದಿ</span> <span class="lang-en">Veg & Nutrition Cost</span>
+      <button type="button" data-tab="cooking" onclick="switchReportTab('cooking')" class="report-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap cursor-pointer">
+        4. <span class="lang-kn">ಅಡುಗೆ ವೆಚ್ಚ</span> <span class="lang-en">Cooking Cost</span>
       </button>
-      <button type="button" data-tab="attendance" onclick="switchReportTab('attendance')" class="report-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap transition cursor-pointer">
-        5. <span class="lang-kn">ವರ್ಗವಾರು ಹಾಜರಾತಿ</span> <span class="lang-en">Category Attendance</span>
-      </button>
-      <button type="button" data-tab="abstract" onclick="switchReportTab('abstract')" class="report-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap transition cursor-pointer">
-        6. <span class="lang-kn">ಮಾಸಿಕ ಸಾರಾಂಶ</span> <span class="lang-en">Monthly Abstract</span>
-      </button>
-      <button type="button" data-tab="printcopy" onclick="switchReportTab('printcopy')" class="report-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap transition cursor-pointer">
-        7. <span class="lang-kn">A4 ಮುದ್ರಣ ಪ್ರತಿ</span> <span class="lang-en">A4 Office Copy</span>
+      <button type="button" data-tab="grains" onclick="switchReportTab('grains')" class="report-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap cursor-pointer">
+        5. <span class="lang-kn">ಧಾನ್ಯ & ದಾಸ್ತಾನು</span> <span class="lang-en">Grains & Stock</span>
       </button>
     </nav>
 
     <!-- =================================================================== -->
-    <!-- TAB 1: MONTHLY MIS REGISTER (DAILY ENTRY)                           -->
+    <!-- TAB 1: EXACT 2-PAGE OFFICIAL BADAMI MIS REPORT SHEET                -->
     <!-- =================================================================== -->
-    <section data-report-sheet="register" class="report-sheet-section exec-card rounded-2xl overflow-hidden">
-      <div class="p-4 sm:p-5 border-b border-slate-200 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3 bg-emerald-50/40">
+    <section data-report-sheet="officialmis" class="report-sheet-section exec-card rounded-2xl overflow-hidden">
+      <div class="p-3 sm:p-4 border-b border-slate-200 bg-emerald-50/50 flex flex-wrap items-center justify-between gap-2 no-print">
         <div>
-          <h2 class="text-base sm:text-lg font-extrabold text-emerald-950">
-            <span class="lang-kn">ದೈನಂದಿನ ಪಿಎಂ ಪೋಷಣೆ (ಅಕ್ಷರ ದಾಸೋಹ) MIS ನೋಂದಣಿ ವಹಿ</span>
-            <span class="lang-en">Daily PM POSHAN MIS Register</span>
+          <h2 class="text-sm sm:text-base font-extrabold text-emerald-950">
+            <span class="lang-kn">ಅಧಿಕೃತ 2-ಪುಟ ಶಾಲಾ ಮಾಸಿಕ (ಎಂ.ಐ.ಎಸ್) ಮಾಹಿತಿ — ಬಾದಾಮಿ ತಾಲ್ಲೂಕು ಮಾದರಿ</span>
+            <span class="lang-en">Official 2-Page Badami Taluk PM POSHAN MIS Format</span>
           </h2>
-          <p class="text-xs text-slate-600 mt-0.5">
-            <span class="lang-kn">ಹಾಜರಾತಿ, ಮೊಟ್ಟೆ/ಬಾಳೆಹಣ್ಣು, ತರಕಾರಿ ವೆಚ್ಚ ಮತ್ತು ಅಡುಗೆ ವೆಚ್ಚ ನಮೂದಿಸಿ; ಎಲ್ಲಾ ಶಿಲ್ಕುಗಳು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಲೆಕ್ಕವಾಗುತ್ತವೆ.</span>
-            <span class="lang-en">Enter attendance, egg/banana counts, vegetable cost, and cooking cost; running balances and reports update automatically.</span>
-          </p>
+          <p class="text-[11px] text-slate-600">All fields are editable and save automatically with the 💾 Save button. Prints cleanly across 2 A4 pages.</p>
         </div>
-
-        <div class="flex flex-wrap items-center gap-2 text-xs no-print">
-          <button type="button" onclick="addRegisterDay()"
-            class="px-3 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold shadow-xs transition cursor-pointer">
-            + <span class="lang-kn">ದಿನ ಸೇರಿಸಿ</span> <span class="lang-en">Add Day</span>
-          </button>
-          <button type="button" onclick="removeLastRegisterDay()"
-            class="px-3 py-1.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-extrabold transition cursor-pointer">
-            − <span class="lang-kn">ಕೊನೆಯ ದಿನ ಅಳಿಸಿ</span> <span class="lang-en">Remove Last Day</span>
-          </button>
-          <button type="button" onclick="saveCurrentPeriod({ showToast: true })"
-            class="px-3.5 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-emerald-950 font-extrabold shadow-xs transition cursor-pointer">
-            💾 <span class="lang-kn">ಉಳಿಸಿ</span> <span class="lang-en">Save</span>
-          </button>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="syncOfficialFromTotals()" class="px-3 py-1.5 rounded-xl bg-white hover:bg-emerald-50 border border-emerald-300 text-emerald-950 text-xs font-extrabold cursor-pointer">↻ Sync Totals from Register</button>
+          <button type="button" onclick="saveCurrentPeriod({ showToast: true })" class="px-3.5 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-extrabold cursor-pointer">💾 Save MIS</button>
+          <button type="button" onclick="printCurrentTab()" class="px-3.5 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-emerald-950 text-xs font-extrabold cursor-pointer">🖨️ Print 2-Page A4</button>
         </div>
       </div>
+      <div id="officialMisContainer" class="p-3 sm:p-5 space-y-6 num-tab"></div>
+    </section>
 
+    <!-- TAB 2: DAILY MIS REGISTER -->
+    <section data-report-sheet="register" class="report-sheet-section exec-card rounded-2xl overflow-hidden hidden">
+      <div class="p-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 bg-emerald-50/40 no-print">
+        <h2 class="text-base font-extrabold text-emerald-950">ದೈನಂದಿನ ಪಿಎಂ ಪೋಷಣೆ (ಅಕ್ಷರ ದಾಸೋಹ) MIS ನೋಂದಣಿ ವಹಿ / Daily MIS Register</h2>
+        <div class="flex items-center gap-2 text-xs">
+          <button type="button" onclick="addRegisterDay()" class="px-3 py-1.5 rounded-xl bg-emerald-700 text-white font-extrabold cursor-pointer">+ Add Day</button>
+          <button type="button" onclick="removeLastRegisterDay()" class="px-3 py-1.5 rounded-xl bg-slate-200 text-slate-800 font-extrabold cursor-pointer">− Remove Last</button>
+          <button type="button" onclick="saveCurrentPeriod({ showToast: true })" class="px-3 py-1.5 rounded-xl bg-amber-400 text-emerald-950 font-extrabold cursor-pointer">💾 Save</button>
+        </div>
+      </div>
       <div id="registerTableContainer" class="mis-scroll overflow-x-auto max-h-[70vh] num-tab"></div>
     </section>
 
-    <!-- =================================================================== -->
-    <!-- TAB 2: COOKING COST STATEMENT                                       -->
-    <!-- =================================================================== -->
-    <section data-report-sheet="cooking" class="report-sheet-section exec-card rounded-2xl overflow-hidden">
-      <div class="p-4 sm:p-5 border-b border-slate-200 bg-emerald-50/40 flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <h2 class="text-base sm:text-lg font-extrabold text-emerald-950">
-            <span class="lang-kn">ಅಡುಗೆ ತಯಾರಿಕ ವೆಚ್ಚ (Cooking Cost) ಮಾಸಿಕ ವಿವರ</span>
-            <span class="lang-en">Monthly Cooking Cost Statement</span>
-          </h2>
-          <p class="text-xs text-slate-600 mt-0.5">
-            <span class="lang-kn">1–5/8 ಮತ್ತು 6–7/9–10 ವರ್ಗಗಳ SC, ST, OBC ಆರಂಭಿಕ ಶಿಲ್ಕು, ಜಮೆ, ವೆಚ್ಚ ಮತ್ತು ಅಂತಿಮ ಶಿಲ್ಕು.</span>
-            <span class="lang-en">Category-wise (SC, ST, OBC) opening balance, receipts, expenditure, and closing balance across class groups.</span>
-          </p>
-        </div>
-        <button type="button" onclick="saveCurrentPeriod({ showToast: true })"
-          class="px-3.5 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-extrabold shadow transition cursor-pointer no-print">
-          💾 <span class="lang-kn">ಉಳಿಸಿ</span> <span class="lang-en">Save</span>
-        </button>
-      </div>
-      <div id="cookingReportContainer" class="p-4 sm:p-5 overflow-x-auto num-tab"></div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- TAB 3: GRAINS & STOCK LEDGER                                        -->
-    <!-- =================================================================== -->
-    <section data-report-sheet="grains" class="report-sheet-section exec-card rounded-2xl overflow-hidden">
-      <div class="p-4 sm:p-5 border-b border-slate-200 bg-teal-50/40 flex flex-wrap items-center justify-between gap-2">
-        <h2 class="text-base sm:text-lg font-extrabold text-teal-950">
-          <span class="lang-kn">ಆಹಾರ ಧಾನ್ಯ, ಹಾಲಿನ ಪುಡಿ, ರಾಗಿ ಮಾಲ್ಟ್ ಮತ್ತು ಸಿಲಿಂಡರ್ ದಾಸ್ತಾನು ವಹಿ</span>
-          <span class="lang-en">Food Grains, Milk Powder, Ragi Malt & LPG Stock Ledger</span>
-        </h2>
-        <button type="button" onclick="saveCurrentPeriod({ showToast: true })"
-          class="px-3.5 py-1.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-extrabold shadow transition cursor-pointer no-print">
-          💾 <span class="lang-kn">ಉಳಿಸಿ</span> <span class="lang-en">Save</span>
-        </button>
-      </div>
-      <div id="grainsReportContainer" class="p-4 sm:p-5 overflow-x-auto num-tab"></div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- TAB 4: VEGETABLE REPORT COST, EGG/BANANA & NUTRITION                -->
-    <!-- =================================================================== -->
-    <section data-report-sheet="nutrition" class="report-sheet-section exec-card rounded-2xl overflow-hidden">
-      <div class="p-4 sm:p-5 border-b border-slate-200 bg-sky-50/40 flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h2 class="text-base sm:text-lg font-extrabold text-sky-950">
-            <span class="lang-kn">ತರಕಾರಿ ವೆಚ್ಚ (Vegetable Report Cost), ಮೊಟ್ಟೆ/ಬಾಳೆಹಣ್ಣು ಮತ್ತು ಪೌಷ್ಟಿಕ ವರದಿ</span>
-            <span class="lang-en">Editable Vegetable Report Cost, Egg/Banana & Supplementary Nutrition Report</span>
-          </h2>
-          <p class="text-xs text-slate-600 mt-0.5">
-            <span class="lang-kn">ಮಾಸಿಕ ತರಕಾರಿ ವೆಚ್ಚವನ್ನು ನೇರವಾಗಿ ತಿದ್ದುಪಡಿ ಮಾಡಿ ಅಥವಾ ದಿನವಾರು ತರಕಾರಿ ವೆಚ್ಚ ನಮೂದಿಸಿ; ಎಲ್ಲಾ ವರದಿಗಳಲ್ಲಿ ತಕ್ಷಣ ನವೀಕರಣವಾಗುತ್ತದೆ.</span>
-            <span class="lang-en">Edit the monthly vegetable report cost directly or enter daily vegetable costs; updates totals and balances immediately.</span>
-          </p>
-        </div>
-        <button type="button" onclick="saveCurrentPeriod({ showToast: true })"
-          class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-extrabold shadow transition cursor-pointer no-print">
-          💾 <span class="lang-kn">ವರದಿ ಉಳಿಸಿ</span> <span class="lang-en">Save Report</span>
-        </button>
+    <!-- TAB 3: VEGETABLE & NUTRITION REPORT -->
+    <section data-report-sheet="nutrition" class="report-sheet-section exec-card rounded-2xl overflow-hidden hidden">
+      <div class="p-4 border-b border-slate-200 bg-sky-50/40 flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-base font-extrabold text-sky-950">ತರಕಾರಿ ವೆಚ್ಚ (Editable Vegetable Report Cost), ಮೊಟ್ಟೆ/ಬಾಳೆಹಣ್ಣು & ಪೌಷ್ಟಿಕ ವರದಿ</h2>
+        <button type="button" onclick="saveCurrentPeriod({ showToast: true })" class="px-3.5 py-1.5 rounded-xl bg-emerald-700 text-white text-xs font-extrabold cursor-pointer no-print">💾 Save</button>
       </div>
       <div id="nutritionReportContainer" class="p-4 sm:p-5 space-y-5 overflow-x-auto num-tab"></div>
     </section>
 
-    <!-- =================================================================== -->
-    <!-- TAB 5: CATEGORY ATTENDANCE SUMMARY                                  -->
-    <!-- =================================================================== -->
-    <section data-report-sheet="attendance" class="report-sheet-section exec-card rounded-2xl overflow-hidden">
-      <div class="p-4 sm:p-5 border-b border-slate-200 bg-amber-50/40">
-        <h2 class="text-base sm:text-lg font-extrabold text-amber-950">
-          <span class="lang-kn">ವರ್ಗವಾರು ಮತ್ತು ತರಗತಿವಾರು ಮಾಸಿಕ ಹಾಜರಾತಿ ಸಾರಾಂಶ</span>
-          <span class="lang-en">Category & Class-Group Monthly Meal Attendance Summary</span>
-        </h2>
+    <!-- TAB 4: COOKING COST -->
+    <section data-report-sheet="cooking" class="report-sheet-section exec-card rounded-2xl overflow-hidden hidden">
+      <div class="p-4 border-b border-slate-200 bg-emerald-50/40">
+        <h2 class="text-base font-extrabold text-emerald-950">ಅಡುಗೆ ತಯಾರಿಕ ವೆಚ್ಚ (Cooking Cost) ಮಾಸಿಕ ವಿವರ</h2>
       </div>
-      <div id="attendanceReportContainer" class="p-4 sm:p-5 overflow-x-auto num-tab"></div>
+      <div id="cookingReportContainer" class="p-4 sm:p-5 overflow-x-auto num-tab"></div>
     </section>
 
-    <!-- =================================================================== -->
-    <!-- TAB 6: MONTHLY ABSTRACT / CHALLAN                                   -->
-    <!-- =================================================================== -->
-    <section data-report-sheet="abstract" class="report-sheet-section exec-card rounded-2xl overflow-hidden">
-      <div class="p-4 sm:p-5 border-b border-slate-200 bg-slate-50">
-        <h2 class="text-base sm:text-lg font-extrabold text-slate-900">
-          <span class="lang-kn">ಮಾಸಿಕ ಏಕೀಕೃತ ವರದಿ / ಸಾರಾಂಶ (Monthly Abstract)</span>
-          <span class="lang-en">Consolidated Monthly Abstract</span>
-        </h2>
+    <!-- TAB 5: GRAINS & STOCK -->
+    <section data-report-sheet="grains" class="report-sheet-section exec-card rounded-2xl overflow-hidden hidden">
+      <div class="p-4 border-b border-slate-200 bg-teal-50/40">
+        <h2 class="text-base font-extrabold text-teal-950">ಆಹಾರ ಧಾನ್ಯ, ಹಾಲಿನ ಪುಡಿ, ರಾಗಿ ಮಾಲ್ಟ್ ಮತ್ತು ಸಿಲಿಂಡರ್ ದಾಸ್ತಾನು ವಹಿ</h2>
       </div>
-      <div id="abstractReportContainer" class="p-4 sm:p-5 overflow-x-auto num-tab"></div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- TAB 7: A4 OFFICE COPY / PRINT PREVIEW                               -->
-    <!-- =================================================================== -->
-    <section data-report-sheet="printcopy" class="report-sheet-section exec-card rounded-2xl overflow-hidden">
-      <div class="p-4 sm:p-5 border-b border-slate-200 bg-emerald-50/40 flex flex-wrap items-center justify-between gap-3 no-print">
-        <div>
-          <h2 class="text-base sm:text-lg font-extrabold text-emerald-950">
-            <span class="lang-kn">ಕಚೇರಿ ಪ್ರತಿ — A4 ಮುದ್ರಣ ಸಿದ್ಧ ಪತ್ರ</span>
-            <span class="lang-en">Office Copy — A4 Print-Ready Statement</span>
-          </h2>
-          <p class="text-xs text-slate-600">
-            <span class="lang-kn">ಮುಖ್ಯೋಪಾಧ್ಯಾಯರು ಹಾಗೂ ಅಕ್ಷರ ದಾಸೋಹ ಸಹಾಯಕರ ಸಹಿ ಮತ್ತು ದೃಢೀಕರಣಕ್ಕಾಗಿ ಸಿದ್ಧಪಡಿಸಿದ ಪ್ರತಿ.</span>
-            <span class="lang-en">Prepared for Headmaster and Akshara Dasoha staff signature and block office submission.</span>
-          </p>
-        </div>
-        <button type="button" onclick="printAllReportsPacket()"
-          class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-extrabold shadow transition cursor-pointer">
-          🖨️ <span class="lang-kn">ಎಲ್ಲಾ ಪುಟಗಳನ್ನು ಮುದ್ರಿಸಿ</span> <span class="lang-en">Print Full Packet</span>
-        </button>
-      </div>
-      <div id="printCopyContainer" class="p-4 sm:p-6 num-tab"></div>
+      <div id="grainsReportContainer" class="p-4 sm:p-5 overflow-x-auto num-tab"></div>
     </section>
 
   </main>
 
-  <!-- ===================================================================== -->
-  <!-- APPLICATION STATE, PERSISTENCE, CALCULATIONS & RENDERERS            -->
-  <!-- ===================================================================== -->
   <script>
-    const STORAGE_KEY_PREFIX = "pm_poshan_gmk_badami_v1_";
-    const MONTHS_ORDER = [
-      "January", "February", "March", "April", "May", "June",
-      "July", "August", "September", "October", "November", "December"
-    ];
-    const MONTH_KN = {
-      January: "ಜನವರಿ", February: "ಫೆಬ್ರವರಿ", March: "ಮಾರ್ಚ್", April: "ಏಪ್ರಿಲ್",
-      May: "ಮೇ", June: "ಜೂನ್", July: "ಜುಲೈ", August: "ಆಗಸ್ಟ್",
-      September: "ಸೆಪ್ಟೆಂಬರ್", October: "ಅಕ್ಟೋಬರ್", November: "ನವೆಂಬರ್", December: "ಡಿಸೆಂಬರ್"
-    };
+    const STORAGE_KEY_PREFIX = "pm_poshan_badami_official_v2_";
+    const MONTHS_ORDER = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+    const MONTH_KN = { January:"ಜನವರಿ",February:"ಫೆಬ್ರವರಿ",March:"ಮಾರ್ಚ್",April:"ಏಪ್ರಿಲ್",May:"ಮೇ",June:"ಜೂನ್",July:"ಜುಲೈ",August:"ಆಗಸ್ಟ್",September:"ಸೆಪ್ಟೆಂಬರ್",October:"ಅಕ್ಟೋಬರ್",November:"ನವೆಂಬರ್",December:"ಡಿಸೆಂಬರ್" };
 
-    let activeTab = "register";
+    let activeTab = "officialmis";
     let autoSaveTimer = null;
 
     function createDefaultRateConfig() {
+      return { eggRate: 6.00, bananaRate: 6.00, cookRate15: 3.55, cookRate67: 3.55, ksheeraRate: 0.44 };
+    }
+
+    function createDefaultOfficialData() {
       return {
-        eggRate: 6.00,
-        bananaRate: 6.00,
-        cookRate15: 6.78,
-        cookRate67: 10.17,
-        autoCookFromMeals: false,
-        autoSuppFromEggBan: false
+        kitchenCenterNo: "",
+        schoolDays: 22,
+        mealDays: 22,
+        hmNameMobile: "ಶ್ರೀ. ಎಸ್.ಜಿ. ಚವ್ಹಾಣ & 9110452220",
+        nodalNameMobile: "",
+        staff: [
+          { name: "", dob: "", cat: "ಸಾಮಾನ್ಯ", present: 22, absent: 0, honorarium: 4700, remarks: "" },
+          { name: "", dob: "", cat: "ಪ.ಜಾತಿ", present: 22, absent: 0, honorarium: 4600, remarks: "" },
+          { name: "", dob: "", cat: "ಪ.ಪಂಗಡ", present: 22, absent: 0, honorarium: 4600, remarks: "" },
+          { name: "", dob: "", cat: "ಓಬಿಸಿ", present: 22, absent: 0, honorarium: 4600, remarks: "" },
+          { name: "", dob: "", cat: "", present: 0, absent: 0, honorarium: 0, remarks: "" },
+          { name: "", dob: "", cat: "", present: 0, absent: 0, honorarium: 0, remarks: "" },
+          { name: "", dob: "", cat: "", present: 0, absent: 0, honorarium: 0, remarks: "" }
+        ],
+        ifaBoys: 0,
+        ifaGirls: 0,
+        rbskScreened: 0,
+        rbskReferred: 0,
+        lpgSanctioned: 11,
+        kitchenGarden: "ಇದೆ",
+        steelUtensils: "ಇದೆ",
+        publicComplaints: "ಇಲ್ಲ",
+        toorOilNote8: 0,
+        toorOilNote910: 0
       };
     }
 
     function createNov2026OpeningBalances() {
       return {
-        cook15: { sc: 21450.00, st: 14820.50, obc: 52625.45, tot: 88895.95 },
-        cook67: { sc: 74210.00, st: 49820.60, obc: 182702.00, tot: 306732.60 },
-        regDay1Cook15: 88895.95,
-        regDay1Cook610: 306732.60,
-        ksheera: { sc: 17850.00, st: 12410.00, obc: 43603.00 },
-        suppGovt: { sc: 14200.00, st: 9850.00, obc: 34719.00 },
-        suppApfOp: 12450.00,
-        grains15: { rice: 145.500, wheat: 18.000, dal: 24.250, oil: 11.400 },
-        grains67: { rice: 412.800, wheat: 42.000, dal: 68.500, oil: 29.600 },
-        milkOp: 16.500,
-        ragiOp: 14.200,
-        lpgOp: 4
+        cook15: { sc: 19353.55, st: 6074.45, obc: 22616.00, tot: 48044.00 },
+        cook67: { sc: 19353.55, st: 6074.45, obc: 20771.75, tot: 62741.30 },
+        ksheera: { sc: 13733.24, st: 14143.32, obc: 36574.24 },
+        suppGovt: { sc: -2902.00, st: -202.00, obc: -9650.00 },
+        suppApfOp: -110630.50,
+        grains15: { rice: 100.350, wheat: 34.500, dal: 0.000, oil: 0.000 },
+        grains67: { rice: 0.000, wheat: 0.000, dal: 0.000, oil: 0.000 },
+        milkOp: 63.264,
+        ragiOp: 0.000,
+        lpgOp: 0
       };
     }
 
     function createDefaultDayRow(dayNum) {
       return {
-        day: dayNum,
-        dateLabel: `${dayNum}`,
-        att15Sc: 0, att15St: 0, att15Obc: 0,
-        att67Sc: 0, att67St: 0, att67Obc: 0,
-        eggCount: 0,
-        bananaCount: 0,
-        vegCost: 0,
-        rice15: 0, rice67: 0,
-        wheat15: 0, wheat67: 0,
-        dal15: 0, dal67: 0,
-        oil15: 0, oil67: 0,
-        milkKg: 0, ragiKg: 0,
-        cookReceipt15: 0, cookReceipt67: 0,
-        cookExp15: 0, cookExp67: 0,
-        ksheeraExp: 0,
-        suppGovtExp: 0, suppApfExp: 0,
-        lpgUsed: 0,
-        remarks: ""
+        day: dayNum, att15Sc: 0, att15St: 0, att15Obc: 0, att67Sc: 0, att67St: 0, att67Obc: 0,
+        eggCount: 0, bananaCount: 0, vegCost: 0,
+        rice15: 0, rice67: 0, wheat15: 0, wheat67: 0, dal15: 0, dal67: 0, oil15: 0, oil67: 0,
+        milkKg: 0, ragiKg: 0, cookExp15: 0, cookExp67: 0, ksheeraExp: 0, suppGovtExp: 0, suppApfExp: 0, lpgUsed: 0
       };
     }
 
     function createDefaultEntries(month, year) {
-      const monthIdx = MONTHS_ORDER.indexOf(month);
-      const daysInMonth = new Date(Number(year), monthIdx + 1, 0).getDate();
-      const rows = [];
-      for (let d = 1; d <= daysInMonth; d++) {
-        rows.push(createDefaultDayRow(d));
-      }
+      const mIdx = MONTHS_ORDER.indexOf(month);
+      const count = new Date(Number(year), mIdx + 1, 0).getDate();
+      const days = [];
+      for (let d = 1; d <= count; d++) days.push(createDefaultDayRow(d));
       return {
-        days: rows,
+        days,
         receipts: {
-          cook15: 0, cook67: 0,
-          ksheeraSc: 0, ksheeraSt: 0, ksheeraObc: 0,
+          cook15: 0, cook67: 0, ksheeraSc: 0, ksheeraSt: 0, ksheeraObc: 0,
           suppGovtSc: 0, suppGovtSt: 0, suppGovtObc: 0, suppApf: 0,
           vegReportCostOverride: null,
-          rice15: 0, wheat15: 0, dal15: 0, oil15: 0,
-          rice67: 0, wheat67: 0, dal67: 0, oil67: 0,
-          milk: 0, ragi: 0, lpg: 0
+          rice15: 450.000, wheat15: 0, dal15: 79.390, oil15: 42.970,
+          rice67: 1000.000, wheat67: 0, dal67: 220.530, oil67: 91.733,
+          milk: 126.000, ragi: 51.000, lpg: 10
         },
-        certifications: {
-          headmasterName: "",
-          assistantName: "",
-          placeDate: ""
-        }
+        official: createDefaultOfficialData()
       };
     }
 
@@ -934,54 +464,27 @@
       month: "November",
       year: "2026",
       schoolName: "ಜಿ.ಎಂ.ಕೆ ಪ್ರೌಢಶಾಲೆ ಬಾದಾಮಿ ತಾ:ಬಾದಾಮಿ ಜಿ:ಬಾಗಲಕೋಟೆ",
-      udiseCode: "UDISE: 29020105503",
+      udiseCode: "29020105503",
       rates: createDefaultRateConfig(),
       openingBalances: createNov2026OpeningBalances(),
       entries: createDefaultEntries("November", "2026")
     };
 
-    function getSelectedMonth() {
-      return document.getElementById("selMonth")?.value || state.month;
-    }
-
-    function getSelectedYear() {
-      return document.getElementById("selYear")?.value || state.year;
-    }
-
-    function getPeriodKey(month = getSelectedMonth(), year = getSelectedYear()) {
-      return `${STORAGE_KEY_PREFIX}${year}_${month}`;
-    }
+    const getSelectedMonth = () => document.getElementById("selMonth")?.value || state.month;
+    const getSelectedYear = () => document.getElementById("selYear")?.value || state.year;
+    const getPeriodKey = (m = getSelectedMonth(), y = getSelectedYear()) => `${STORAGE_KEY_PREFIX}${y}_${m}`;
+    const escapeHtml = (s) => String(s ?? "").replace(/&/g,"&").replace(/</g,"<").replace(/>/g,">").replace(/"/g,""");
+    const fmtINR = (v) => "₹ " + (Number(v) || 0).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const fmtNum = (v, d = 0) => (Number(v) || 0).toLocaleString("en-IN", { minimumFractionDigits: d, maximumFractionDigits: d });
 
     function showToastMsg(message) {
       const box = document.getElementById("toastBox");
       if (!box) return;
-      const toast = document.createElement("div");
-      toast.className = "bg-emerald-950 text-white border border-amber-400/50 rounded-xl px-4 py-2.5 text-xs font-bold shadow-xl flex items-center gap-2";
-      toast.innerHTML = `<span class="text-amber-300">✓</span><span>${escapeHtml(message)}</span>`;
-      box.appendChild(toast);
-      setTimeout(() => {
-        toast.style.opacity = "0";
-        toast.style.transition = "opacity 250ms ease";
-        setTimeout(() => toast.remove(), 260);
-      }, 2600);
-    }
-
-    function escapeHtml(str) {
-      return String(str ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    function fmtINR(val) {
-      const n = Number(val) || 0;
-      return "₹ " + n.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    }
-
-    function fmtNum(val, decimals = 0) {
-      const n = Number(val) || 0;
-      return n.toLocaleString("en-IN", { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+      const t = document.createElement("div");
+      t.className = "bg-emerald-950 text-white border border-amber-400/50 rounded-xl px-4 py-2.5 text-xs font-bold shadow-xl flex items-center gap-2";
+      t.innerHTML = `<span class="text-amber-300">✓</span><span>${escapeHtml(message)}</span>`;
+      box.appendChild(t);
+      setTimeout(() => { t.style.opacity = "0"; setTimeout(() => t.remove(), 250); }, 2500);
     }
 
     function setLangMode(mode) {
@@ -989,102 +492,55 @@
       document.querySelectorAll("[data-lang-btn]").forEach(btn => {
         const active = btn.getAttribute("data-lang-btn") === mode;
         btn.className = active
-          ? "px-3 py-1 rounded-full text-xs font-bold transition cursor-pointer bg-amber-400 text-emerald-950 shadow"
-          : "px-3 py-1 rounded-full text-xs font-bold transition cursor-pointer text-emerald-100 hover:text-white";
+          ? "px-3 py-1 rounded-full text-xs font-bold bg-amber-400 text-emerald-950 shadow cursor-pointer"
+          : "px-3 py-1 rounded-full text-xs font-bold text-emerald-100 hover:text-white cursor-pointer";
       });
     }
 
     function updateHeaderMeta() {
       state.schoolName = document.getElementById("inpSchoolName")?.value.trim() || state.schoolName;
       state.udiseCode = document.getElementById("inpUdiseCode")?.value.trim() || state.udiseCode;
-      const m = getSelectedMonth();
-      const y = getSelectedYear();
+      const m = getSelectedMonth(), y = getSelectedYear();
       const tag = document.getElementById("headerPeriodTag");
       if (tag) tag.textContent = `${MONTH_KN[m] || m} / ${m} ${y}`;
-
-      const resetLbl = document.getElementById("lblResetNov2026");
-      if (resetLbl) {
-        resetLbl.textContent = (m === "November" && y === "2026")
-          ? "Reset Nov 2026"
-          : `Reset ${m.slice(0, 3)} ${y}`;
-      }
+      const rl = document.getElementById("lblResetNov2026");
+      if (rl) rl.textContent = (m === "November" && y === "2026") ? "Reset Nov 2026" : `Reset ${m.slice(0,3)} ${y}`;
       scheduleAutoSave();
     }
 
     function syncRateControlsToUI() {
       const r = state.rates || createDefaultRateConfig();
-      const setVal = (id, v) => {
-        const el = document.getElementById(id);
-        if (el) el.value = Number(v) || 0;
-      };
-      setVal("rateEgg", r.eggRate);
-      setVal("rateBanana", r.bananaRate);
-      setVal("rateCook15", r.cookRate15);
-      setVal("rateCook67", r.cookRate67);
-
-      const c1 = document.getElementById("chkAutoCookFromMeals");
-      const c2 = document.getElementById("chkAutoSuppFromEggBan");
-      if (c1) c1.checked = Boolean(r.autoCookFromMeals);
-      if (c2) c2.checked = Boolean(r.autoSuppFromEggBan);
+      const setV = (id, v) => { const el = document.getElementById(id); if (el) el.value = Number(v) || 0; };
+      setV("rateEgg", r.eggRate); setV("rateBanana", r.bananaRate); setV("rateCook15", r.cookRate15); setV("rateCook67", r.cookRate67); setV("rateKsheera", r.ksheeraRate);
     }
 
-    function onRateConfigChange(field, rawVal) {
-      if (!state.rates) state.rates = createDefaultRateConfig();
-      if (field === "autoCookFromMeals" || field === "autoSuppFromEggBan") {
-        state.rates[field] = Boolean(rawVal);
-      } else {
-        state.rates[field] = parseFloat(rawVal) || 0;
-      }
-
-      if (field === "autoCookFromMeals" && state.rates.autoCookFromMeals) {
-        recalcCookingFromMeals();
-      }
-      if (field === "autoSuppFromEggBan" && state.rates.autoSuppFromEggBan) {
-        recalcSuppFromEggBanana();
-      }
-
+    function onRateConfigChange(field, val) {
+      state.rates[field] = parseFloat(val) || 0;
       scheduleAutoSave();
       renderAll();
     }
 
-    function recalcCookingFromMeals() {
-      const r15 = Number(state.rates?.cookRate15) || 0;
-      const r67 = Number(state.rates?.cookRate67) || 0;
-      for (const row of (state.entries.days || [])) {
-        const m15 = (Number(row.att15Sc) || 0) + (Number(row.att15St) || 0) + (Number(row.att15Obc) || 0);
-        const m67 = (Number(row.att67Sc) || 0) + (Number(row.att67St) || 0) + (Number(row.att67Obc) || 0);
-        row.cookExp15 = Number((m15 * r15).toFixed(2));
-        row.cookExp67 = Number((m67 * r67).toFixed(2));
-      }
-    }
-
-    function recalcSuppFromEggBanana() {
-      const eggR = Number(state.rates?.eggRate) || 0;
-      const banR = Number(state.rates?.bananaRate) || 0;
-      for (const row of (state.entries.days || [])) {
-        const eggs = Number(row.eggCount) || 0;
-        const bans = Number(row.bananaCount) || 0;
-        row.suppGovtExp = Number((eggs * eggR + bans * banR).toFixed(2));
-      }
-    }
-
     function applyRatesToAllDays() {
-      recalcCookingFromMeals();
-      recalcSuppFromEggBanana();
+      const r = state.rates;
+      for (const row of state.entries.days) {
+        const m15 = (Number(row.att15Sc)||0) + (Number(row.att15St)||0) + (Number(row.att15Obc)||0);
+        const m67 = (Number(row.att67Sc)||0) + (Number(row.att67St)||0) + (Number(row.att67Obc)||0);
+        row.cookExp15 = Number((m15 * r.cookRate15).toFixed(2));
+        row.cookExp67 = Number((m67 * r.cookRate67).toFixed(2));
+        row.ksheeraExp = Number(((m15 + m67) * r.ksheeraRate).toFixed(2));
+        row.suppGovtExp = Number(((Number(row.eggCount)||0) * r.eggRate + (Number(row.bananaCount)||0) * r.bananaRate).toFixed(2));
+      }
       saveCurrentPeriod({ showToast: true });
       renderAll();
-      showToastMsg("Applied Egg, Banana & Cooking rates across all days");
     }
 
     function collectCurrentPeriodSnapshot() {
       return {
-        version: 2,
-        savedAt: new Date().toISOString(),
-        month: getSelectedMonth(),
-        year: getSelectedYear(),
+        version: 2, savedAt: new Date().toISOString(),
+        month: getSelectedMonth(), year: getSelectedYear(),
         schoolName: document.getElementById("inpSchoolName")?.value || state.schoolName,
         udiseCode: document.getElementById("inpUdiseCode")?.value || state.udiseCode,
-        rates: JSON.parse(JSON.stringify(state.rates || createDefaultRateConfig())),
+        rates: JSON.parse(JSON.stringify(state.rates)),
         openingBalances: JSON.parse(JSON.stringify(state.openingBalances)),
         entries: JSON.parse(JSON.stringify(state.entries))
       };
@@ -1093,44 +549,24 @@
     function saveCurrentPeriod({ showToast = false } = {}) {
       try {
         updateHeaderMeta();
-        const m = getSelectedMonth();
-        const y = getSelectedYear();
-        state.month = m;
-        state.year = y;
-        const key = getPeriodKey(m, y);
+        const m = getSelectedMonth(), y = getSelectedYear();
+        state.month = m; state.year = y;
         const payload = collectCurrentPeriodSnapshot();
-        localStorage.setItem(key, JSON.stringify(payload));
+        localStorage.setItem(getPeriodKey(m, y), JSON.stringify(payload));
         renderSavedPeriodsChips();
-        updateLastSavedBadge(payload.savedAt);
-        if (showToast) {
-          showToastMsg(`Saved ${MONTH_KN[m]} (${m}) ${y}`);
-        }
+        const el = document.getElementById("lastSavedBadge");
+        if (el) el.textContent = "• Saved " + new Date(payload.savedAt).toLocaleTimeString("en-IN", { hour:"2-digit", minute:"2-digit", second:"2-digit" });
+        if (showToast) showToastMsg(`Saved ${MONTH_KN[m]} (${m}) ${y}`);
         return true;
       } catch (err) {
-        console.error("Failed to save period:", err);
-        showToastMsg("Storage full or unavailable. Use Backup (JSON) to save safely.");
+        showToastMsg("Storage full or unavailable. Use Backup (JSON).");
         return false;
       }
     }
 
     function scheduleAutoSave() {
       clearTimeout(autoSaveTimer);
-      autoSaveTimer = setTimeout(() => {
-        saveCurrentPeriod({ showToast: false });
-      }, 300);
-    }
-
-    function updateLastSavedBadge(isoString) {
-      const el = document.getElementById("lastSavedBadge");
-      if (!el || !isoString) return;
-      const dt = new Date(isoString);
-      if (Number.isNaN(dt.getTime())) return;
-      const timeStr = dt.toLocaleTimeString("en-IN", {
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit"
-      });
-      el.textContent = `• Saved ${timeStr}`;
+      autoSaveTimer = setTimeout(() => saveCurrentPeriod({ showToast: false }), 300);
     }
 
     function listSavedPeriods() {
@@ -1139,1227 +575,581 @@
         const k = localStorage.key(i);
         if (!k || !k.startsWith(STORAGE_KEY_PREFIX)) continue;
         try {
-          const parsed = JSON.parse(localStorage.getItem(k));
-          if (parsed && parsed.month && parsed.year) {
-            const mIdx = MONTHS_ORDER.indexOf(parsed.month);
-            items.push({
-              key: k,
-              month: parsed.month,
-              year: String(parsed.year),
-              savedAt: parsed.savedAt || "",
-              sortKey: Number(parsed.year) * 100 + (mIdx >= 0 ? mIdx : 0)
-            });
+          const p = JSON.parse(localStorage.getItem(k));
+          if (p && p.month && p.year) {
+            items.push({ key: k, month: p.month, year: String(p.year), sortKey: Number(p.year) * 100 + Math.max(0, MONTHS_ORDER.indexOf(p.month)) });
           }
         } catch (_) {}
       }
-      items.sort((a, b) => b.sortKey - a.sortKey);
-      return items;
+      return items.sort((a, b) => b.sortKey - a.sortKey);
     }
 
     function renderSavedPeriodsChips() {
-      const container = document.getElementById("savedPeriodsChips");
-      if (!container) return;
-      const periods = listSavedPeriods();
-      const curM = getSelectedMonth();
-      const curY = getSelectedYear();
-
-      if (!periods.length) {
-        container.innerHTML = `<span class="text-[11px] text-emerald-100/70 italic">No saved months yet</span>`;
-        return;
-      }
-
-      container.innerHTML = periods.map(p => {
-        const isCur = p.month === curM && p.year === curY;
-        const cls = isCur
-          ? "px-2.5 py-0.5 rounded-full bg-amber-400 text-emerald-950 font-extrabold text-[11px] shadow-xs cursor-pointer"
-          : "px-2.5 py-0.5 rounded-full bg-emerald-900/75 hover:bg-emerald-800 text-emerald-100 border border-emerald-400/25 font-bold text-[11px] transition cursor-pointer";
-        return `<button type="button" onclick="loadPeriod('${p.month}', '${p.year}')" class="${cls}">${p.month.slice(0, 3)} ${p.year}</button>`;
-      }).join("");
+      const box = document.getElementById("savedPeriodsChips");
+      if (!box) return;
+      const list = listSavedPeriods();
+      const curM = getSelectedMonth(), curY = getSelectedYear();
+      box.innerHTML = list.length
+        ? list.map(p => {
+            const isCur = p.month === curM && p.year === curY;
+            return `<button type="button" onclick="loadPeriod('${p.month}','${p.year}')" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold cursor-pointer ${isCur ? "bg-amber-400 text-emerald-950 font-extrabold" : "bg-emerald-900/75 text-emerald-100 border border-emerald-400/25"}">${p.month.slice(0,3)} ${p.year}</button>`;
+          }).join("")
+        : `<span class="text-[11px] text-emerald-100/70 italic">No saved months yet</span>`;
     }
 
     function loadPeriod(month, year) {
-      const selM = document.getElementById("selMonth");
-      const selY = document.getElementById("selYear");
-      if (selM) selM.value = month;
-      if (selY) selY.value = String(year);
-
-      state.month = month;
-      state.year = String(year);
-
+      document.getElementById("selMonth").value = month;
+      document.getElementById("selYear").value = String(year);
+      state.month = month; state.year = String(year);
       const raw = localStorage.getItem(getPeriodKey(month, year));
       if (raw) {
         try {
-          const parsed = JSON.parse(raw);
-          state.schoolName = parsed.schoolName || state.schoolName;
-          state.udiseCode = parsed.udiseCode || state.udiseCode;
-          state.rates = { ...createDefaultRateConfig(), ...(parsed.rates || {}) };
-          state.openingBalances = {
-            ...createNov2026OpeningBalances(),
-            ...(parsed.openingBalances || {})
-          };
-          const defEntries = createDefaultEntries(month, year);
+          const p = JSON.parse(raw);
+          state.schoolName = p.schoolName || state.schoolName;
+          state.udiseCode = p.udiseCode || state.udiseCode;
+          state.rates = { ...createDefaultRateConfig(), ...(p.rates || {}) };
+          state.openingBalances = { ...createNov2026OpeningBalances(), ...(p.openingBalances || {}) };
+          const defE = createDefaultEntries(month, year);
           state.entries = {
-            ...defEntries,
-            ...(parsed.entries || {}),
-            receipts: { ...defEntries.receipts, ...((parsed.entries && parsed.entries.receipts) || {}) },
-            certifications: { ...defEntries.certifications, ...((parsed.entries && parsed.entries.certifications) || {}) },
-            days: (parsed.entries && Array.isArray(parsed.entries.days) && parsed.entries.days.length)
-              ? parsed.entries.days.map((d, idx) => ({ ...createDefaultDayRow(idx + 1), ...d }))
-              : defEntries.days
+            ...defE, ...(p.entries || {}),
+            receipts: { ...defE.receipts, ...(p.entries?.receipts || {}) },
+            official: { ...createDefaultOfficialData(), ...(p.entries?.official || {}) }
           };
-          updateLastSavedBadge(parsed.savedAt);
-        } catch (err) {
-          console.error("Load error:", err);
-        }
+        } catch (_) {}
       } else {
         state.entries = createDefaultEntries(month, year);
-        if (!(month === "November" && String(year) === "2026")) {
-          state.openingBalances = {
-            cook15: { sc: 0, st: 0, obc: 0, tot: 0 },
-            cook67: { sc: 0, st: 0, obc: 0, tot: 0 },
-            regDay1Cook15: 0,
-            regDay1Cook610: 0,
-            ksheera: { sc: 0, st: 0, obc: 0 },
-            suppGovt: { sc: 0, st: 0, obc: 0 },
-            suppApfOp: 0,
-            grains15: { rice: 0, wheat: 0, dal: 0, oil: 0 },
-            grains67: { rice: 0, wheat: 0, dal: 0, oil: 0 },
-            milkOp: 0,
-            ragiOp: 0,
-            lpgOp: 0
-          };
-        } else {
-          state.openingBalances = createNov2026OpeningBalances();
-        }
-        const badge = document.getElementById("lastSavedBadge");
-        if (badge) badge.textContent = "";
+        state.openingBalances = (month === "November" && String(year) === "2026")
+          ? createNov2026OpeningBalances()
+          : { cook15:{sc:0,st:0,obc:0,tot:0}, cook67:{sc:0,st:0,obc:0,tot:0}, ksheera:{sc:0,st:0,obc:0}, suppGovt:{sc:0,st:0,obc:0}, suppApfOp:0, grains15:{rice:0,wheat:0,dal:0,oil:0}, grains67:{rice:0,wheat:0,dal:0,oil:0}, milkOp:0, ragiOp:0, lpgOp:0 };
       }
-
-      const inpSchool = document.getElementById("inpSchoolName");
-      const inpUdise = document.getElementById("inpUdiseCode");
-      if (inpSchool) inpSchool.value = state.schoolName;
-      if (inpUdise) inpUdise.value = state.udiseCode;
+      document.getElementById("inpSchoolName").value = state.schoolName;
+      document.getElementById("inpUdiseCode").value = state.udiseCode;
       syncRateControlsToUI();
-
       updateHeaderMeta();
       renderSavedPeriodsChips();
       renderAll();
     }
 
-    function switchPeriod() {
-      loadPeriod(getSelectedMonth(), getSelectedYear());
-    }
+    function switchPeriod() { loadPeriod(getSelectedMonth(), getSelectedYear()); }
 
     function stepPeriod(delta) {
-      let idx = MONTHS_ORDER.indexOf(getSelectedMonth());
+      let idx = MONTHS_ORDER.indexOf(getSelectedMonth()) + delta;
       let yr = Number(getSelectedYear());
-      if (idx < 0) idx = 10;
-      idx += delta;
-      if (idx < 0) {
-        idx = 11;
-        yr -= 1;
-      } else if (idx > 11) {
-        idx = 0;
-        yr += 1;
-      }
-      const nextMonth = MONTHS_ORDER[idx];
-      const nextYear = String(yr);
-      const selY = document.getElementById("selYear");
-      if (selY && !Array.from(selY.options).some(o => o.value === nextYear)) {
-        const opt = document.createElement("option");
-        opt.value = nextYear;
-        opt.textContent = nextYear;
-        opt.className = "text-slate-900";
-        selY.appendChild(opt);
-      }
-      loadPeriod(nextMonth, nextYear);
-    }
-
-    function getPreviousMonthYear(month, year) {
-      let idx = MONTHS_ORDER.indexOf(month);
-      let yr = Number(year);
-      if (idx <= 0) {
-        return { month: "December", year: String(yr - 1) };
-      }
-      return { month: MONTHS_ORDER[idx - 1], year: String(yr) };
+      if (idx < 0) { idx = 11; yr--; } else if (idx > 11) { idx = 0; yr++; }
+      loadPeriod(MONTHS_ORDER[idx], String(yr));
     }
 
     function computeTotals() {
       const ob = state.openingBalances;
       const days = state.entries.days || [];
       const rec = state.entries.receipts || {};
-      const rates = state.rates || createDefaultRateConfig();
+      const r = state.rates || createDefaultRateConfig();
+      const sum = (f) => days.reduce((a, row) => a + (Number(row[f]) || 0), 0);
 
-      const sumDay = (field) => days.reduce((acc, r) => acc + (Number(r[field]) || 0), 0);
-
-      const att15Sc = sumDay("att15Sc");
-      const att15St = sumDay("att15St");
-      const att15Obc = sumDay("att15Obc");
+      const att15Sc = sum("att15Sc"), att15St = sum("att15St"), att15Obc = sum("att15Obc");
+      const att67Sc = sum("att67Sc"), att67St = sum("att67St"), att67Obc = sum("att67Obc");
       const att15Tot = att15Sc + att15St + att15Obc;
-
-      const att67Sc = sumDay("att67Sc");
-      const att67St = sumDay("att67St");
-      const att67Obc = sumDay("att67Obc");
       const att67Tot = att67Sc + att67St + att67Obc;
-
-      const attGrandTot = att15Tot + att67Tot;
-      const activeDays = days.filter(r =>
-        (Number(r.att15Sc) + Number(r.att15St) + Number(r.att15Obc) +
-         Number(r.att67Sc) + Number(r.att67St) + Number(r.att67Obc)) > 0
-      ).length;
-
-      const eggCountTot = sumDay("eggCount");
-      const bananaCountTot = sumDay("bananaCount");
-      const eggCostTot = eggCountTot * (Number(rates.eggRate) || 0);
-      const bananaCostTot = bananaCountTot * (Number(rates.bananaRate) || 0);
-      const vegDailySum = sumDay("vegCost");
+      const eggCountTot = sum("eggCount"), bananaCountTot = sum("bananaCount");
+      const vegDailySum = sum("vegCost");
       const hasVegOverride = rec.vegReportCostOverride !== null && rec.vegReportCostOverride !== undefined && rec.vegReportCostOverride !== "";
       const vegReportCost = hasVegOverride ? (Number(rec.vegReportCostOverride) || 0) : vegDailySum;
 
-      const rice15Used = sumDay("rice15"), rice67Used = sumDay("rice67");
-      const wheat15Used = sumDay("wheat15"), wheat67Used = sumDay("wheat67");
-      const dal15Used = sumDay("dal15"), dal67Used = sumDay("dal67");
-      const oil15Used = sumDay("oil15"), oil67Used = sumDay("oil67");
+      const rice15Used = sum("rice15"), rice67Used = sum("rice67");
+      const wheat15Used = sum("wheat15"), wheat67Used = sum("wheat67");
+      const dal15Used = sum("dal15"), dal67Used = sum("dal67");
+      const oil15Used = sum("oil15"), oil67Used = sum("oil67");
+      const milkUsed = sum("milkKg"), ragiUsed = sum("ragiKg"), lpgUsed = sum("lpgUsed");
 
-      const rice15Rec = Number(rec.rice15) || 0, rice67Rec = Number(rec.rice67) || 0;
-      const wheat15Rec = Number(rec.wheat15) || 0, wheat67Rec = Number(rec.wheat67) || 0;
-      const dal15Rec = Number(rec.dal15) || 0, dal67Rec = Number(rec.dal67) || 0;
-      const oil15Rec = Number(rec.oil15) || 0, oil67Rec = Number(rec.oil67) || 0;
+      const cook15Exp = sum("cookExp15"), cook67Exp = sum("cookExp67");
+      const ksheeraExp = sum("ksheeraExp");
+      const suppGovtExp = sum("suppGovtExp"), suppApfExp = sum("suppApfExp");
 
-      const rice15Cl = (Number(ob.grains15?.rice) || 0) + rice15Rec - rice15Used;
-      const rice67Cl = (Number(ob.grains67?.rice) || 0) + rice67Rec - rice67Used;
-      const wheat15Cl = (Number(ob.grains15?.wheat) || 0) + wheat15Rec - wheat15Used;
-      const wheat67Cl = (Number(ob.grains67?.wheat) || 0) + wheat67Rec - wheat67Used;
-      const dal15Cl = (Number(ob.grains15?.dal) || 0) + dal15Rec - dal15Used;
-      const dal67Cl = (Number(ob.grains67?.dal) || 0) + dal67Rec - dal67Used;
-      const oil15Cl = (Number(ob.grains15?.oil) || 0) + oil15Rec - oil15Used;
-      const oil67Cl = (Number(ob.grains67?.oil) || 0) + oil67Rec - oil67Used;
+      const cook15OpTot = Number(ob.cook15?.tot) || ((Number(ob.cook15?.sc)||0)+(Number(ob.cook15?.st)||0)+(Number(ob.cook15?.obc)||0));
+      const cook67OpTot = Number(ob.cook67?.tot) || ((Number(ob.cook67?.sc)||0)+(Number(ob.cook67?.st)||0)+(Number(ob.cook67?.obc)||0));
+      const cook15Cl = cook15OpTot + (Number(rec.cook15)||0) - cook15Exp;
+      const cook67Cl = cook67OpTot + (Number(rec.cook67)||0) - cook67Exp;
 
-      const milkUsed = sumDay("milkKg");
-      const ragiUsed = sumDay("ragiKg");
-      const lpgUsed = sumDay("lpgUsed");
-
-      const milkRec = Number(rec.milk) || 0;
-      const ragiRec = Number(rec.ragi) || 0;
-      const lpgRec = Number(rec.lpg) || 0;
-
-      const milkCl = (Number(ob.milkOp) || 0) + milkRec - milkUsed;
-      const ragiCl = (Number(ob.ragiOp) || 0) + ragiRec - ragiUsed;
-      const lpgCl = (Number(ob.lpgOp) || 0) + lpgRec - lpgUsed;
-
-      const cook15OpTot = Number(ob.cook15?.tot) || ((Number(ob.cook15?.sc) || 0) + (Number(ob.cook15?.st) || 0) + (Number(ob.cook15?.obc) || 0));
-      const cook67OpTot = Number(ob.cook67?.tot) || ((Number(ob.cook67?.sc) || 0) + (Number(ob.cook67?.st) || 0) + (Number(ob.cook67?.obc) || 0));
-
-      const cook15Rec = (Number(rec.cook15) || 0) + sumDay("cookReceipt15");
-      const cook67Rec = (Number(rec.cook67) || 0) + sumDay("cookReceipt67");
-      const cook15Exp = sumDay("cookExp15");
-      const cook67Exp = sumDay("cookExp67");
-
-      const cook15Cl = cook15OpTot + cook15Rec - cook15Exp;
-      const cook67Cl = cook67OpTot + cook67Rec - cook67Exp;
-
-      const ksheeraOpTot = (Number(ob.ksheera?.sc) || 0) + (Number(ob.ksheera?.st) || 0) + (Number(ob.ksheera?.obc) || 0);
-      const ksheeraRecTot = (Number(rec.ksheeraSc) || 0) + (Number(rec.ksheeraSt) || 0) + (Number(rec.ksheeraObc) || 0);
-      const ksheeraExpTot = sumDay("ksheeraExp");
-      const ksheeraClTot = ksheeraOpTot + ksheeraRecTot - ksheeraExpTot;
-
-      const suppGovtOpTot = (Number(ob.suppGovt?.sc) || 0) + (Number(ob.suppGovt?.st) || 0) + (Number(ob.suppGovt?.obc) || 0);
-      const suppGovtRecTot = (Number(rec.suppGovtSc) || 0) + (Number(rec.suppGovtSt) || 0) + (Number(rec.suppGovtObc) || 0);
-      const suppGovtExpTot = sumDay("suppGovtExp");
-      const suppGovtClTot = suppGovtOpTot + suppGovtRecTot - suppGovtExpTot;
-
-      const suppApfOp = Number(ob.suppApfOp) || 0;
-      const suppApfRec = Number(rec.suppApf) || 0;
-      const suppApfExp = sumDay("suppApfExp");
-      const suppApfCl = suppApfOp + suppApfRec - suppApfExp;
+      const ksheeraOpTot = (Number(ob.ksheera?.sc)||0)+(Number(ob.ksheera?.st)||0)+(Number(ob.ksheera?.obc)||0);
+      const ksheeraRecTot = (Number(rec.ksheeraSc)||0)+(Number(rec.ksheeraSt)||0)+(Number(rec.ksheeraObc)||0);
+      const suppGovtOpTot = (Number(ob.suppGovt?.sc)||0)+(Number(ob.suppGovt?.st)||0)+(Number(ob.suppGovt?.obc)||0);
+      const suppGovtRecTot = (Number(rec.suppGovtSc)||0)+(Number(rec.suppGovtSt)||0)+(Number(rec.suppGovtObc)||0);
 
       return {
-        activeDays,
-        att15Sc, att15St, att15Obc, att15Tot,
-        att67Sc, att67St, att67Obc, att67Tot,
-        attGrandTot,
+        att15Sc, att15St, att15Obc, att15Tot, att67Sc, att67St, att67Obc, att67Tot, attGrandTot: att15Tot + att67Tot,
         eggCountTot, bananaCountTot,
-        eggCostTot, bananaCostTot,
+        eggCostTot: eggCountTot * r.eggRate, bananaCostTot: bananaCountTot * r.bananaRate,
         vegDailySum, vegReportCost, hasVegOverride,
-        rice15Used, rice67Used, rice15Rec, rice67Rec, rice15Cl, rice67Cl,
-        wheat15Used, wheat67Used, wheat15Rec, wheat67Rec, wheat15Cl, wheat67Cl,
-        dal15Used, dal67Used, dal15Rec, dal67Rec, dal15Cl, dal67Cl,
-        oil15Used, oil67Used, oil15Rec, oil67Rec, oil15Cl, oil67Cl,
-        milkUsed, milkRec, milkCl,
-        ragiUsed, ragiRec, ragiCl,
-        lpgUsed, lpgRec, lpgCl,
-        cook15OpTot, cook67OpTot, cook15Rec, cook67Rec, cook15Exp, cook67Exp, cook15Cl, cook67Cl,
-        cookGrandOp: cook15OpTot + cook67OpTot,
-        cookGrandRec: cook15Rec + cook67Rec,
-        cookGrandExp: cook15Exp + cook67Exp,
-        cookGrandCl: cook15Cl + cook67Cl,
-        ksheeraOpTot, ksheeraRecTot, ksheeraExpTot, ksheeraClTot,
-        suppGovtOpTot, suppGovtRecTot, suppGovtExpTot, suppGovtClTot,
-        suppApfOp, suppApfRec, suppApfExp, suppApfCl
+        rice15Used, rice67Used, rice15Cl: (ob.grains15?.rice||0)+(rec.rice15||0)-rice15Used, rice67Cl: (ob.grains67?.rice||0)+(rec.rice67||0)-rice67Used,
+        wheat15Used, wheat67Used, wheat15Cl: (ob.grains15?.wheat||0)+(rec.wheat15||0)-wheat15Used, wheat67Cl: (ob.grains67?.wheat||0)+(rec.wheat67||0)-wheat67Used,
+        dal15Used, dal67Used, dal15Cl: (ob.grains15?.dal||0)+(rec.dal15||0)-dal15Used, dal67Cl: (ob.grains67?.dal||0)+(rec.dal67||0)-dal67Used,
+        oil15Used, oil67Used, oil15Cl: (ob.grains15?.oil||0)+(rec.oil15||0)-oil15Used, oil67Cl: (ob.grains67?.oil||0)+(rec.oil67||0)-oil67Used,
+        milkUsed, milkCl: (ob.milkOp||0)+(rec.milk||0)-milkUsed,
+        ragiUsed, ragiCl: (ob.ragiOp||0)+(rec.ragi||0)-ragiUsed,
+        lpgUsed, lpgCl: (ob.lpgOp||0)+(rec.lpg||0)-lpgUsed,
+        cook15OpTot, cook67OpTot, cook15Exp, cook67Exp, cook15Cl, cook67Cl,
+        cookGrandOp: cook15OpTot + cook67OpTot, cookGrandExp: cook15Exp + cook67Exp, cookGrandCl: cook15Cl + cook67Cl,
+        ksheeraOpTot, ksheeraRecTot, ksheeraExp, ksheeraCl: ksheeraOpTot + ksheeraRecTot - ksheeraExp,
+        suppGovtOpTot, suppGovtRecTot, suppGovtExp, suppGovtCl: suppGovtOpTot + suppGovtRecTot - suppGovtExp,
+        suppApfOp: Number(ob.suppApfOp)||0, suppApfRec: Number(rec.suppApf)||0, suppApfExp, suppApfCl: (Number(ob.suppApfOp)||0)+(Number(rec.suppApf)||0)-suppApfExp
       };
     }
 
     function carryForwardFromPrevMonth() {
-      const prev = getPreviousMonthYear(getSelectedMonth(), getSelectedYear());
-      const rawPrev = localStorage.getItem(getPeriodKey(prev.month, prev.year));
-      if (!rawPrev) {
-        showToastMsg(`No saved data found for ${prev.month} ${prev.year} to carry forward.`);
-        return;
-      }
-      try {
-        const prevData = JSON.parse(rawPrev);
-        const savedState = { ...state };
-        state.openingBalances = prevData.openingBalances || createNov2026OpeningBalances();
-        state.entries = prevData.entries || createDefaultEntries(prev.month, prev.year);
-        const prevTot = computeTotals();
-        state = savedState;
-
-        state.openingBalances.cook15.tot = Number(prevTot.cook15Cl.toFixed(2));
-        state.openingBalances.cook67.tot = Number(prevTot.cook67Cl.toFixed(2));
-        state.openingBalances.regDay1Cook15 = Number(prevTot.cook15Cl.toFixed(2));
-        state.openingBalances.regDay1Cook610 = Number(prevTot.cook67Cl.toFixed(2));
-        state.openingBalances.suppApfOp = Number(prevTot.suppApfCl.toFixed(2));
-
-        state.openingBalances.grains15.rice = Number(prevTot.rice15Cl.toFixed(3));
-        state.openingBalances.grains67.rice = Number(prevTot.rice67Cl.toFixed(3));
-        state.openingBalances.grains15.wheat = Number(prevTot.wheat15Cl.toFixed(3));
-        state.openingBalances.grains67.wheat = Number(prevTot.wheat67Cl.toFixed(3));
-        state.openingBalances.grains15.dal = Number(prevTot.dal15Cl.toFixed(3));
-        state.openingBalances.grains67.dal = Number(prevTot.dal67Cl.toFixed(3));
-        state.openingBalances.grains15.oil = Number(prevTot.oil15Cl.toFixed(3));
-        state.openingBalances.grains67.oil = Number(prevTot.oil67Cl.toFixed(3));
-
-        state.openingBalances.milkOp = Number(prevTot.milkCl.toFixed(3));
-        state.openingBalances.ragiOp = Number(prevTot.ragiCl.toFixed(3));
-        state.openingBalances.lpgOp = Math.round(prevTot.lpgCl);
-
-        saveCurrentPeriod({ showToast: true });
-        renderAll();
-        showToastMsg(`Carried forward closing balances from ${prev.month} ${prev.year}`);
-      } catch (err) {
-        console.error("Carry forward error:", err);
-        showToastMsg("Could not carry forward previous month closing.");
-      }
+      let idx = MONTHS_ORDER.indexOf(getSelectedMonth()) - 1;
+      let yr = Number(getSelectedYear());
+      if (idx < 0) { idx = 11; yr--; }
+      const raw = localStorage.getItem(getPeriodKey(MONTHS_ORDER[idx], String(yr)));
+      if (!raw) { showToastMsg(`No saved data for ${MONTHS_ORDER[idx]} ${yr}`); return; }
+      const prev = JSON.parse(raw);
+      const saved = { ...state };
+      state.openingBalances = prev.openingBalances; state.entries = prev.entries;
+      const pt = computeTotals();
+      state = saved;
+      state.openingBalances.cook15.tot = Number(pt.cook15Cl.toFixed(2));
+      state.openingBalances.cook67.tot = Number(pt.cook67Cl.toFixed(2));
+      state.openingBalances.grains15.rice = Number(pt.rice15Cl.toFixed(3));
+      state.openingBalances.grains67.rice = Number(pt.rice67Cl.toFixed(3));
+      state.openingBalances.milkOp = Number(pt.milkCl.toFixed(3));
+      state.openingBalances.ragiOp = Number(pt.ragiCl.toFixed(3));
+      state.openingBalances.lpgOp = Math.round(pt.lpgCl);
+      saveCurrentPeriod({ showToast: true });
+      renderAll();
     }
 
     function openOpeningBalanceModal() {
       populateOpeningBalanceModal();
-      const modal = document.getElementById("openingBalanceModal");
-      if (modal) {
-        modal.classList.remove("hidden");
-        modal.classList.add("flex");
-      }
+      const m = document.getElementById("openingBalanceModal");
+      m.classList.remove("hidden"); m.classList.add("flex");
     }
-
     function closeOpeningBalanceModal() {
-      const modal = document.getElementById("openingBalanceModal");
-      if (modal) {
-        modal.classList.add("hidden");
-        modal.classList.remove("flex");
-      }
+      const m = document.getElementById("openingBalanceModal");
+      m.classList.add("hidden"); m.classList.remove("flex");
     }
-
     function populateOpeningBalanceModal() {
       const ob = state.openingBalances;
-      const badge = document.getElementById("obModalPeriodBadge");
-      if (badge) badge.textContent = `${getSelectedMonth()} ${getSelectedYear()}`;
-
-      const setVal = (id, v) => {
-        const el = document.getElementById(id);
-        if (el) el.value = Number(v) || 0;
-      };
-
-      setVal("obCook15Sc", ob.cook15?.sc);
-      setVal("obCook15St", ob.cook15?.st);
-      setVal("obCook15Obc", ob.cook15?.obc);
-      setVal("obCook15Tot", ob.cook15?.tot);
-      setVal("obReg15Day1Cook", ob.regDay1Cook15);
-
-      setVal("obCook67Sc", ob.cook67?.sc);
-      setVal("obCook67St", ob.cook67?.st);
-      setVal("obCook67Obc", ob.cook67?.obc);
-      setVal("obCook67Tot", ob.cook67?.tot);
-      setVal("obReg610Day1Cook", ob.regDay1Cook610);
-
-      setVal("obKsheeraSc", ob.ksheera?.sc);
-      setVal("obKsheeraSt", ob.ksheera?.st);
-      setVal("obKsheeraObc", ob.ksheera?.obc);
-
-      setVal("obSuppGovtSc", ob.suppGovt?.sc);
-      setVal("obSuppGovtSt", ob.suppGovt?.st);
-      setVal("obSuppGovtObc", ob.suppGovt?.obc);
-      setVal("obSuppApfOp", ob.suppApfOp);
-
-      setVal("obG15Rice", ob.grains15?.rice);
-      setVal("obG15Wheat", ob.grains15?.wheat);
-      setVal("obG15Dal", ob.grains15?.dal);
-      setVal("obG15Oil", ob.grains15?.oil);
-
-      setVal("obG67Rice", ob.grains67?.rice);
-      setVal("obG67Wheat", ob.grains67?.wheat);
-      setVal("obG67Dal", ob.grains67?.dal);
-      setVal("obG67Oil", ob.grains67?.oil);
-
-      setVal("obMilkOp", ob.milkOp);
-      setVal("obRagiOp", ob.ragiOp);
-      setVal("obLpgOp", ob.lpgOp);
-
-      updateOpeningBalanceModalBadges();
+      const s = (id, v) => { const el = document.getElementById(id); if (el) el.value = Number(v)||0; };
+      document.getElementById("obModalPeriodBadge").textContent = `${getSelectedMonth()} ${getSelectedYear()}`;
+      s("obCook15Sc",ob.cook15?.sc); s("obCook15St",ob.cook15?.st); s("obCook15Obc",ob.cook15?.obc); s("obCook15Tot",ob.cook15?.tot);
+      s("obCook67Sc",ob.cook67?.sc); s("obCook67St",ob.cook67?.st); s("obCook67Obc",ob.cook67?.obc); s("obCook67Tot",ob.cook67?.tot);
+      s("obKsheeraSc",ob.ksheera?.sc); s("obKsheeraSt",ob.ksheera?.st); s("obKsheeraObc",ob.ksheera?.obc);
+      s("obSuppGovtSc",ob.suppGovt?.sc); s("obSuppGovtSt",ob.suppGovt?.st); s("obSuppGovtObc",ob.suppGovt?.obc); s("obSuppApfOp",ob.suppApfOp);
+      s("obG15Rice",ob.grains15?.rice); s("obG15Wheat",ob.grains15?.wheat); s("obG15Dal",ob.grains15?.dal); s("obG15Oil",ob.grains15?.oil);
+      s("obG67Rice",ob.grains67?.rice); s("obG67Wheat",ob.grains67?.wheat); s("obG67Dal",ob.grains67?.dal); s("obG67Oil",ob.grains67?.oil);
+      s("obMilkOp",ob.milkOp); s("obRagiOp",ob.ragiOp); s("obLpgOp",ob.lpgOp);
     }
-
-    function readNumInput(id) {
-      return Number(document.getElementById(id)?.value) || 0;
-    }
-
-    function updateOpeningBalanceModalBadges() {
-      const c15Sum = readNumInput("obCook15Sc") + readNumInput("obCook15St") + readNumInput("obCook15Obc");
-      const c67Sum = readNumInput("obCook67Sc") + readNumInput("obCook67St") + readNumInput("obCook67Obc");
-      const kSum = readNumInput("obKsheeraSc") + readNumInput("obKsheeraSt") + readNumInput("obKsheeraObc");
-      const sgSum = readNumInput("obSuppGovtSc") + readNumInput("obSuppGovtSt") + readNumInput("obSuppGovtObc");
-
-      const b15 = document.getElementById("obCook15CalcTot");
-      const b67 = document.getElementById("obCook67CalcTot");
-      const bK = document.getElementById("obKsheeraTotBadge");
-      const bSG = document.getElementById("obSuppGovtTotBadge");
-      if (b15) b15.textContent = fmtINR(readNumInput("obCook15Tot") || c15Sum);
-      if (b67) b67.textContent = fmtINR(readNumInput("obCook67Tot") || c67Sum);
-      if (bK) bK.textContent = fmtINR(kSum);
-      if (bSG) bSG.textContent = "Govt: " + fmtINR(sgSum);
-    }
-
+    const rN = (id) => Number(document.getElementById(id)?.value) || 0;
     function syncCookCasteToTotals() {
-      const c15 = readNumInput("obCook15Sc") + readNumInput("obCook15St") + readNumInput("obCook15Obc");
-      const c67 = readNumInput("obCook67Sc") + readNumInput("obCook67St") + readNumInput("obCook67Obc");
-      document.getElementById("obCook15Tot").value = c15.toFixed(2);
-      document.getElementById("obCook67Tot").value = c67.toFixed(2);
+      document.getElementById("obCook15Tot").value = (rN("obCook15Sc")+rN("obCook15St")+rN("obCook15Obc")).toFixed(2);
+      document.getElementById("obCook67Tot").value = (rN("obCook67Sc")+rN("obCook67St")+rN("obCook67Obc")).toFixed(2);
       onOpeningBalanceFormInput();
     }
-
     function onOpeningBalanceFormInput() {
       state.openingBalances = {
-        cook15: {
-          sc: readNumInput("obCook15Sc"),
-          st: readNumInput("obCook15St"),
-          obc: readNumInput("obCook15Obc"),
-          tot: readNumInput("obCook15Tot")
-        },
-        cook67: {
-          sc: readNumInput("obCook67Sc"),
-          st: readNumInput("obCook67St"),
-          obc: readNumInput("obCook67Obc"),
-          tot: readNumInput("obCook67Tot")
-        },
-        regDay1Cook15: readNumInput("obReg15Day1Cook"),
-        regDay1Cook610: readNumInput("obReg610Day1Cook"),
-        ksheera: {
-          sc: readNumInput("obKsheeraSc"),
-          st: readNumInput("obKsheeraSt"),
-          obc: readNumInput("obKsheeraObc")
-        },
-        suppGovt: {
-          sc: readNumInput("obSuppGovtSc"),
-          st: readNumInput("obSuppGovtSt"),
-          obc: readNumInput("obSuppGovtObc")
-        },
-        suppApfOp: readNumInput("obSuppApfOp"),
-        grains15: {
-          rice: readNumInput("obG15Rice"),
-          wheat: readNumInput("obG15Wheat"),
-          dal: readNumInput("obG15Dal"),
-          oil: readNumInput("obG15Oil")
-        },
-        grains67: {
-          rice: readNumInput("obG67Rice"),
-          wheat: readNumInput("obG67Wheat"),
-          dal: readNumInput("obG67Dal"),
-          oil: readNumInput("obG67Oil")
-        },
-        milkOp: readNumInput("obMilkOp"),
-        ragiOp: readNumInput("obRagiOp"),
-        lpgOp: readNumInput("obLpgOp")
+        cook15: { sc:rN("obCook15Sc"), st:rN("obCook15St"), obc:rN("obCook15Obc"), tot:rN("obCook15Tot") },
+        cook67: { sc:rN("obCook67Sc"), st:rN("obCook67St"), obc:rN("obCook67Obc"), tot:rN("obCook67Tot") },
+        ksheera: { sc:rN("obKsheeraSc"), st:rN("obKsheeraSt"), obc:rN("obKsheeraObc") },
+        suppGovt: { sc:rN("obSuppGovtSc"), st:rN("obSuppGovtSt"), obc:rN("obSuppGovtObc") },
+        suppApfOp: rN("obSuppApfOp"),
+        grains15: { rice:rN("obG15Rice"), wheat:rN("obG15Wheat"), dal:rN("obG15Dal"), oil:rN("obG15Oil") },
+        grains67: { rice:rN("obG67Rice"), wheat:rN("obG67Wheat"), dal:rN("obG67Dal"), oil:rN("obG67Oil") },
+        milkOp: rN("obMilkOp"), ragiOp: rN("obRagiOp"), lpgOp: rN("obLpgOp")
       };
-      updateOpeningBalanceModalBadges();
-      scheduleAutoSave();
-      renderNonRegisterSheets();
-      renderKpiStrip();
-    }
-
-    function resetOpeningBalancesToNov2026() {
-      state.openingBalances = createNov2026OpeningBalances();
       scheduleAutoSave();
       renderAll();
     }
 
     function handleResetNov2026() {
-      const m = getSelectedMonth();
-      const y = getSelectedYear();
-      const isNov26 = m === "November" && y === "2026";
+      const m = getSelectedMonth(), y = getSelectedYear();
       state.rates = createDefaultRateConfig();
-      state.openingBalances = isNov26
-        ? createNov2026OpeningBalances()
-        : {
-            cook15: { sc: 0, st: 0, obc: 0, tot: 0 },
-            cook67: { sc: 0, st: 0, obc: 0, tot: 0 },
-            regDay1Cook15: 0, regDay1Cook610: 0,
-            ksheera: { sc: 0, st: 0, obc: 0 },
-            suppGovt: { sc: 0, st: 0, obc: 0 },
-            suppApfOp: 0,
-            grains15: { rice: 0, wheat: 0, dal: 0, oil: 0 },
-            grains67: { rice: 0, wheat: 0, dal: 0, oil: 0 },
-            milkOp: 0, ragiOp: 0, lpgOp: 0
-          };
+      state.openingBalances = (m==="November" && y==="2026") ? createNov2026OpeningBalances() : { cook15:{sc:0,st:0,obc:0,tot:0}, cook67:{sc:0,st:0,obc:0,tot:0}, ksheera:{sc:0,st:0,obc:0}, suppGovt:{sc:0,st:0,obc:0}, suppApfOp:0, grains15:{rice:0,wheat:0,dal:0,oil:0}, grains67:{rice:0,wheat:0,dal:0,oil:0}, milkOp:0, ragiOp:0, lpgOp:0 };
       state.entries = createDefaultEntries(m, y);
       syncRateControlsToUI();
       saveCurrentPeriod({ showToast: true });
       renderAll();
     }
 
-    function addRegisterDay() {
-      const nextDay = (state.entries.days?.length || 0) + 1;
-      state.entries.days.push(createDefaultDayRow(nextDay));
+    function onOfficialMetaChange(field, val) {
+      state.entries.official[field] = val;
+      scheduleAutoSave();
+    }
+    function onStaffChange(idx, field, val) {
+      state.entries.official.staff[idx][field] = (field === "present" || field === "absent" || field === "honorarium") ? (parseFloat(val) || 0) : val;
+      scheduleAutoSave();
+    }
+    function syncOfficialFromTotals() {
+      saveCurrentPeriod({ showToast: true });
+      renderOfficialMis();
+      showToastMsg("Synced 2-Page Official MIS from Register & Opening Balances");
+    }
+
+    function addRegisterDay() { state.entries.days.push(createDefaultDayRow(state.entries.days.length + 1)); scheduleAutoSave(); renderAll(); }
+    function removeLastRegisterDay() { if (state.entries.days.length > 1) { state.entries.days.pop(); scheduleAutoSave(); renderAll(); } }
+    function onDayFieldChange(idx, field, val, isFloat) {
+      state.entries.days[idx][field] = isFloat ? (parseFloat(val)||0) : (parseInt(val,10)||0);
+      if (field === "vegCost") state.entries.receipts.vegReportCostOverride = null;
+      scheduleAutoSave();
+      renderAll();
+    }
+    function onReceiptFieldChange(field, val, isFloat = true) {
+      state.entries.receipts[field] = (field === "vegReportCostOverride" && String(val).trim() === "") ? null : (isFloat ? (parseFloat(val)||0) : (parseInt(val,10)||0));
       scheduleAutoSave();
       renderAll();
     }
 
-    function removeLastRegisterDay() {
-      if ((state.entries.days?.length || 0) <= 1) return;
-      state.entries.days.pop();
-      scheduleAutoSave();
-      renderAll();
-    }
-
-    function onDayFieldChange(rowIdx, field, rawVal, isFloat = false) {
-      const row = state.entries.days[rowIdx];
-      if (!row) return;
-      if (field === "remarks") {
-        row.remarks = rawVal;
-      } else {
-        row[field] = isFloat ? (parseFloat(rawVal) || 0) : (parseInt(rawVal, 10) || 0);
-      }
-
-      if (state.rates?.autoCookFromMeals && (field.startsWith("att15") || field.startsWith("att67"))) {
-        const m15 = (Number(row.att15Sc) || 0) + (Number(row.att15St) || 0) + (Number(row.att15Obc) || 0);
-        const m67 = (Number(row.att67Sc) || 0) + (Number(row.att67St) || 0) + (Number(row.att67Obc) || 0);
-        row.cookExp15 = Number((m15 * (Number(state.rates.cookRate15) || 0)).toFixed(2));
-        row.cookExp67 = Number((m67 * (Number(state.rates.cookRate67) || 0)).toFixed(2));
-      }
-
-      if (state.rates?.autoSuppFromEggBan && (field === "eggCount" || field === "bananaCount")) {
-        row.suppGovtExp = Number(
-          ((Number(row.eggCount) || 0) * (Number(state.rates.eggRate) || 0) +
-           (Number(row.bananaCount) || 0) * (Number(state.rates.bananaRate) || 0)).toFixed(2)
-        );
-      }
-
-      if (field === "vegCost") {
-        state.entries.receipts.vegReportCostOverride = null;
-      }
-
-      scheduleAutoSave();
-      renderKpiStrip();
-      renderRegisterTable();
-      renderNonRegisterSheets();
-    }
-
-    function onReceiptFieldChange(field, rawVal, isFloat = true) {
-      if (field === "vegReportCostOverride") {
-        const trimmed = String(rawVal ?? "").trim();
-        state.entries.receipts.vegReportCostOverride = trimmed === "" ? null : (parseFloat(trimmed) || 0);
-      } else {
-        state.entries.receipts[field] = isFloat ? (parseFloat(rawVal) || 0) : (parseInt(rawVal, 10) || 0);
-      }
-      scheduleAutoSave();
-      renderKpiStrip();
-      renderNonRegisterSheets();
-    }
-
-    function onCertFieldChange(field, val) {
-      state.entries.certifications[field] = val;
-      scheduleAutoSave();
-    }
-
-    function switchReportTab(tabName) {
-      activeTab = tabName;
+    function switchReportTab(tab) {
+      activeTab = tab;
       document.querySelectorAll(".report-tab-btn").forEach(btn => {
-        const isActive = btn.getAttribute("data-tab") === tabName;
-        btn.className = isActive
-          ? "report-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap transition cursor-pointer bg-emerald-800 text-white shadow"
-          : "report-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap transition cursor-pointer bg-white text-slate-700 hover:bg-emerald-50 border border-slate-200";
+        const a = btn.getAttribute("data-tab") === tab;
+        btn.className = a
+          ? "report-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap cursor-pointer bg-emerald-800 text-white shadow"
+          : "report-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap cursor-pointer bg-white text-slate-700 border border-slate-200 hover:bg-emerald-50";
       });
       document.querySelectorAll("[data-report-sheet]").forEach(sec => {
-        const match = sec.getAttribute("data-report-sheet") === tabName;
-        sec.classList.toggle("hidden", !match);
-        sec.setAttribute("data-active-sheet", match ? "true" : "false");
+        const m = sec.getAttribute("data-report-sheet") === tab;
+        sec.classList.toggle("hidden", !m);
+        sec.setAttribute("data-active-sheet", m ? "true" : "false");
       });
     }
 
-    function printCurrentTab() {
-      document.body.setAttribute("data-print-scope", "single");
-      window.print();
-    }
-
-    function printAllReportsPacket() {
-      document.body.setAttribute("data-print-scope", "all");
-      window.print();
-      setTimeout(() => {
-        document.body.setAttribute("data-print-scope", "single");
-      }, 600);
-    }
+    function printCurrentTab() { document.body.setAttribute("data-print-scope", "single"); window.print(); }
+    function printAllReportsPacket() { document.body.setAttribute("data-print-scope", "all"); window.print(); setTimeout(() => document.body.setAttribute("data-print-scope", "single"), 500); }
 
     function exportCSV() {
       const t = computeTotals();
-      const lines = [
-        ["School", state.schoolName],
-        ["UDISE", state.udiseCode],
-        ["Period", `${state.month} ${state.year}`],
-        ["Egg Rate (INR)", state.rates?.eggRate ?? 0],
-        ["Banana Rate (INR)", state.rates?.bananaRate ?? 0],
-        ["Active Meal Days", t.activeDays],
-        ["Total Meals Served", t.attGrandTot],
-        ["Eggs Served", t.eggCountTot],
-        ["Bananas Served", t.bananaCountTot],
-        ["Vegetable Report Cost (INR)", t.vegReportCost.toFixed(2)],
-        ["Cooking Cost Opening Total (INR)", t.cookGrandOp.toFixed(2)],
-        ["Cooking Cost Expenditure Total (INR)", t.cookGrandExp.toFixed(2)],
-        ["Cooking Cost Closing Total (INR)", t.cookGrandCl.toFixed(2)],
-        [],
-        ["Day", "1-5/8 SC", "1-5/8 ST", "1-5/8 OBC", "6-7/9-10 SC", "6-7/9-10 ST", "6-7/9-10 OBC", "Eggs", "Bananas", "Veg Cost (INR)", "Rice 1-5/8 (kg)", "Rice 6-7/9-10 (kg)", "Cook Exp 1-5/8", "Cook Exp 6-7/9-10"]
-      ];
-      for (const r of state.entries.days) {
-        lines.push([
-          r.day, r.att15Sc, r.att15St, r.att15Obc,
-          r.att67Sc, r.att67St, r.att67Obc,
-          r.eggCount, r.bananaCount, r.vegCost,
-          r.rice15, r.rice67, r.cookExp15, r.cookExp67
-        ]);
-      }
-      const csvContent = lines.map(row => row.map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(",")).join("\n");
-      const blob = new Blob(["\ufeff" + csvContent], { type: "text/csv;charset=utf-8;" });
-      const url = URL.createObjectURL(blob);
+      const lines = [["School", state.schoolName], ["UDISE", state.udiseCode], ["Period", `${state.month} ${state.year}`], ["Veg Report Cost", t.vegReportCost.toFixed(2)], ["Cooking Exp", t.cookGrandExp.toFixed(2)], ["Egg+Banana Cost", (t.eggCostTot+t.bananaCostTot).toFixed(2)]];
+      const csv = lines.map(r => r.map(v => `"${String(v).replace(/"/g,'""')}"`).join(",")).join("\n");
       const a = document.createElement("a");
-      a.href = url;
+      a.href = URL.createObjectURL(new Blob(["\ufeff"+csv], { type:"text/csv;charset=utf-8;" }));
       a.download = `PM_POSHAN_MIS_${state.month}_${state.year}.csv`;
       a.click();
-      URL.revokeObjectURL(url);
-      showToastMsg("Exported CSV spreadsheet");
+      showToastMsg("Exported CSV");
     }
-
     function exportJSON() {
-      const backup = {
-        exportedAt: new Date().toISOString(),
-        activePeriod: `${state.month} ${state.year}`,
-        periods: {}
-      };
-      for (const p of listSavedPeriods()) {
-        backup.periods[p.key] = JSON.parse(localStorage.getItem(p.key));
-      }
-      const curKey = getPeriodKey();
-      backup.periods[curKey] = collectCurrentPeriodSnapshot();
-
-      const blob = new Blob([JSON.stringify(backup, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
+      const backup = { exportedAt: new Date().toISOString(), periods: {} };
+      for (const p of listSavedPeriods()) backup.periods[p.key] = JSON.parse(localStorage.getItem(p.key));
+      backup.periods[getPeriodKey()] = collectCurrentPeriodSnapshot();
       const a = document.createElement("a");
-      const stamp = new Date().toISOString().slice(0, 10);
-      a.href = url;
-      a.download = `pm_poshan_mis_backup_${stamp}.json`;
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(backup, null, 2)], { type:"application/json" }));
+      a.download = `pm_poshan_mis_backup_${new Date().toISOString().slice(0,10)}.json`;
       a.click();
-      URL.revokeObjectURL(url);
-      showToastMsg("Downloaded JSON backup");
+      showToastMsg("Downloaded JSON Backup");
     }
-
-    function triggerJsonRestore() {
-      document.getElementById("jsonRestoreInput")?.click();
-    }
-
-    function handleJsonRestoreFile(event) {
-      const file = event.target.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
+    function triggerJsonRestore() { document.getElementById("jsonRestoreInput")?.click(); }
+    function handleJsonRestoreFile(ev) {
+      const f = ev.target.files?.[0]; if (!f) return;
+      const rd = new FileReader();
+      rd.onload = () => {
         try {
-          const data = JSON.parse(String(reader.result));
-          let restoredCount = 0;
-          if (data.periods && typeof data.periods === "object") {
-            for (const [k, val] of Object.entries(data.periods)) {
-              if (k.startsWith(STORAGE_KEY_PREFIX) && val) {
-                localStorage.setItem(k, JSON.stringify(val));
-                restoredCount++;
-              }
-            }
-          } else if (data.month && data.year) {
-            localStorage.setItem(getPeriodKey(data.month, data.year), JSON.stringify(data));
-            restoredCount = 1;
-          }
-          renderSavedPeriodsChips();
+          const d = JSON.parse(String(rd.result));
+          if (d.periods) Object.entries(d.periods).forEach(([k, v]) => { if (k.startsWith(STORAGE_KEY_PREFIX)) localStorage.setItem(k, JSON.stringify(v)); });
           loadPeriod(getSelectedMonth(), getSelectedYear());
-          showToastMsg(`Restored ${restoredCount} period snapshot(s)`);
-        } catch (err) {
-          console.error("Restore error:", err);
-          showToastMsg("Invalid backup JSON file.");
-        }
+          showToastMsg("Backup restored");
+        } catch (_) { showToastMsg("Invalid JSON file"); }
       };
-      reader.readAsText(file);
-      event.target.value = "";
+      rd.readAsText(f); ev.target.value = "";
     }
 
     function renderKpiStrip() {
       const t = computeTotals();
-      const el = document.getElementById("kpiStrip");
-      if (!el) return;
       const cards = [
-        {
-          label: "Active Meal Days / ದಿನಗಳು",
-          val: fmtNum(t.activeDays),
-          sub: `${fmtNum(t.attGrandTot)} total meals`
-        },
-        {
-          label: "Eggs & Bananas / ಮೊಟ್ಟೆ-ಬಾಳೆ",
-          val: `${fmtNum(t.eggCountTot)} / ${fmtNum(t.bananaCountTot)}`,
-          sub: `Cost: ${fmtINR(t.eggCostTot + t.bananaCostTot)}`
-        },
-        {
-          label: "Veg Report Cost / ತರಕಾರಿ ವೆಚ್ಚ",
-          val: fmtINR(t.vegReportCost),
-          sub: t.hasVegOverride ? "Monthly override active" : `Sum of daily veg: ${fmtINR(t.vegDailySum)}`
-        },
-        {
-          label: "Cook Op. Balance / ಆರಂಭಿಕ",
-          val: fmtINR(t.cookGrandOp),
-          sub: `1–5/8 ${fmtINR(t.cook15OpTot)} + 6–7 ${fmtINR(t.cook67OpTot)}`
-        },
-        {
-          label: "Cook Expenditure / ವೆಚ್ಚ",
-          val: fmtINR(t.cookGrandExp),
-          sub: `Rec: ${fmtINR(t.cookGrandRec)}`
-        },
-        {
-          label: "Cook Closing / ಅಂತಿಮ ಶಿಲ್ಕು",
-          val: fmtINR(t.cookGrandCl),
-          sub: `Rice Cl: ${(t.rice15Cl + t.rice67Cl).toFixed(2)} kg`
-        }
+        { l: "Total Meals / ಒಟ್ಟು", v: fmtNum(t.attGrandTot), s: `1–5/8: ${t.att15Tot} | 6–7/9–10: ${t.att67Tot}` },
+        { l: "Egg / Banana", v: `${t.eggCountTot} / ${t.bananaCountTot}`, s: fmtINR(t.eggCostTot + t.bananaCostTot) },
+        { l: "Veg Report Cost", v: fmtINR(t.vegReportCost), s: t.hasVegOverride ? "Manual override" : "Sum of daily veg" },
+        { l: "Cooking Exp / ವೆಚ್ಚ", v: fmtINR(t.cookGrandExp), s: `Cl: ${fmtINR(t.cookGrandCl)}` },
+        { l: "Ksheera Exp / ಕ್ಷೀರ", v: fmtINR(t.ksheeraExp), s: `Cl: ${fmtINR(t.ksheeraCl)}` },
+        { l: "Total MDM + Egg/Ban", v: fmtINR(t.cookGrandExp + t.ksheeraExp + t.suppGovtExp + t.suppApfExp), s: "Monthly expenditure" }
       ];
-
-      el.innerHTML = cards.map(c => `
-        <div class="exec-card rounded-2xl p-3.5 border-l-4 border-emerald-600">
-          <div class="text-[11px] font-bold text-slate-500 truncate">${escapeHtml(c.label)}</div>
-          <div class="text-base sm:text-lg font-extrabold text-slate-900 mt-0.5">${escapeHtml(c.val)}</div>
-          <div class="text-[11px] text-slate-500 truncate mt-0.5">${escapeHtml(c.sub)}</div>
-        </div>
-      `).join("");
+      document.getElementById("kpiStrip").innerHTML = cards.map(c => `<div class="exec-card rounded-2xl p-3 border-l-4 border-emerald-600"><div class="text-[11px] font-bold text-slate-500 truncate">${c.l}</div><div class="text-base font-extrabold mt-0.5">${c.v}</div><div class="text-[11px] text-slate-500 truncate">${c.s}</div></div>`).join("");
     }
 
-    function numCellInput(rowIdx, field, val, step = "1", isFloat = false) {
-      const num = Number(val) || 0;
-      const zeroClass = num === 0 ? "is-zero" : "";
-      return `
-        <input
-          type="number"
-          step="${step}"
-          value="${val}"
-          onchange="onDayFieldChange(${rowIdx}, '${field}', this.value, ${isFloat})"
-          class="cell-input cell-num w-16 px-1.5 py-1 text-right rounded border border-slate-200 focus:border-emerald-600 focus:outline-none text-xs font-semibold ${zeroClass}"
-        />
-        <span class="cell-print-val">${isFloat ? num.toFixed(2) : num}</span>
+    function renderOfficialMis() {
+      const t = computeTotals();
+      const ob = state.openingBalances;
+      const rec = state.entries.receipts;
+      const off = state.entries.official || createDefaultOfficialData();
+      const totalMdmExp = t.cookGrandExp + t.ksheeraExp;
+      const totalEggBanExp = t.suppGovtExp + t.suppApfExp;
+      const grandTotalAmt = totalMdmExp + totalEggBanExp;
+
+      const staffRows = off.staff.map((s, i) => `
+        <tr>
+          <td class="text-center font-bold">${i + 1}</td>
+          <td><input type="text" value="${escapeHtml(s.name)}" onchange="onStaffChange(${i},'name',this.value)" class="cell-input w-full px-1 py-0.5 border border-transparent focus:border-emerald-500 rounded" /><span class="cell-print-val">${escapeHtml(s.name)}</span></td>
+          <td class="text-center"><input type="text" value="${escapeHtml(s.dob)}" onchange="onStaffChange(${i},'dob',this.value)" class="cell-input w-20 text-center" /><span class="cell-print-val">${escapeHtml(s.dob)}</span></td>
+          <td class="text-center"><input type="text" value="${escapeHtml(s.cat)}" onchange="onStaffChange(${i},'cat',this.value)" class="cell-input w-16 text-center" /><span class="cell-print-val">${escapeHtml(s.cat)}</span></td>
+          <td class="text-right"><input type="number" value="${s.present}" onchange="onStaffChange(${i},'present',this.value)" class="cell-input w-12 text-right" /><span class="cell-print-val">${s.present}</span></td>
+          <td class="text-right"><input type="number" value="${s.absent}" onchange="onStaffChange(${i},'absent',this.value)" class="cell-input w-12 text-right" /><span class="cell-print-val">${s.absent}</span></td>
+          <td class="text-right"><input type="number" value="${s.honorarium}" onchange="onStaffChange(${i},'honorarium',this.value)" class="cell-input w-20 text-right font-bold" /><span class="cell-print-val">${s.honorarium}</span></td>
+          <td><input type="text" value="${escapeHtml(s.remarks)}" onchange="onStaffChange(${i},'remarks',this.value)" class="cell-input w-full" /><span class="cell-print-val">${escapeHtml(s.remarks)}</span></td>
+        </tr>
+      `).join("");
+
+      document.getElementById("officialMisContainer").innerHTML = `
+        <!-- ===================== PAGE 1 ===================== -->
+        <div class="official-page-break space-y-3 border border-slate-300 rounded-xl p-4 bg-white">
+          <div class="text-center space-y-0.5 pb-2 border-b-2 border-slate-800">
+            <div class="font-bold text-xs">ಜಿಲ್ಲಾ ಪಂಚಾಯತ ಬಾಗಲಕೋಟೆ</div>
+            <div class="font-bold text-xs">ಶಾಲಾ ಶಿಕ್ಷಣ ಇಲಾಖೆ, ಪಿಎಂ ಪೋಷಣೆ ನಿರ್ಮಾಣ್ ಯೋಜನೆ (ಅಕ್ಷರ ದಾಸೋಹ)</div>
+            <div class="font-bold text-xs">ಅಕ್ಷರ ದಾಸೋಹ ಯೋಜನೆ ತಾಲ್ಲೂಕು ಪಂಚಾಯತ ಬಾದಾಮಿ</div>
+            <div class="font-extrabold text-sm sm:text-base text-emerald-950">ಶಾಲಾ ಮಾಸಿಕ (ಎಂ.ಐ.ಎಸ್) ಮಾಹಿತಿ</div>
+          </div>
+
+          <table class="official-tbl">
+            <tr>
+              <td class="font-bold bg-slate-50 w-1/4">• ಶಾಲೆ/ಅಡುಗೆ ಕೇಂದ್ರ ಹೆಸರು:</td>
+              <td class="font-extrabold w-2/4">${escapeHtml(state.schoolName)}</td>
+              <td class="font-bold bg-slate-50">ತಿಂಗಳು:</td>
+              <td class="font-extrabold">${escapeHtml(state.month)} ${escapeHtml(state.year)}</td>
+            </tr>
+            <tr>
+              <td class="font-bold bg-slate-50">• ಶಾಲಾ ಡೈಸ್ ಕೋಡ್ ಸಂಖ್ಯೆ:</td>
+              <td class="font-bold">${escapeHtml(state.udiseCode)}</td>
+              <td class="font-bold bg-slate-50">• ಅಡುಗೆ ಕೇಂದ್ರ ಸಂಖ್ಯೆ:</td>
+              <td><input type="text" value="${escapeHtml(off.kitchenCenterNo)}" onchange="onOfficialMetaChange('kitchenCenterNo',this.value)" class="cell-input w-full" /><span class="cell-print-val">${escapeHtml(off.kitchenCenterNo)}</span></td>
+            </tr>
+            <tr>
+              <td class="font-bold bg-slate-50">• ತಿಂಗಳಲ್ಲಿ ಒಟ್ಟು ಶಾಲಾ ದಿನಗಳ ಸಂಖ್ಯೆ:</td>
+              <td><input type="number" value="${off.schoolDays}" onchange="onOfficialMetaChange('schoolDays',this.value)" class="cell-input w-20 font-bold" /><span class="cell-print-val">${off.schoolDays}</span></td>
+              <td class="font-bold bg-slate-50">ಬಿಸಿಊಟ ನೀಡಿದ ದಿನಗಳ ಸಂಖ್ಯೆ:</td>
+              <td><input type="number" value="${off.mealDays}" onchange="onOfficialMetaChange('mealDays',this.value)" class="cell-input w-20 font-bold" /><span class="cell-print-val">${off.mealDays}</span></td>
+            </tr>
+            <tr>
+              <td class="font-bold bg-slate-50">ಮುಖ್ಯ ಶಿಕ್ಷಕರ ಹೆಸರು & ಮೊಬೈಲ್ ಸಂಖ್ಯೆ:</td>
+              <td colspan="3"><input type="text" value="${escapeHtml(off.hmNameMobile)}" onchange="onOfficialMetaChange('hmNameMobile',this.value)" class="cell-input w-full font-bold" /><span class="cell-print-val">${escapeHtml(off.hmNameMobile)}</span></td>
+            </tr>
+            <tr>
+              <td class="font-bold bg-slate-50">ಬಿಸಿಊಟ ನೋಡಲ್ ಶಿಕ್ಷಕರ ಹೆಸರು & ಮೊಬೈಲ್ ಸಂಖ್ಯೆ:</td>
+              <td colspan="3"><input type="text" value="${escapeHtml(off.nodalNameMobile)}" onchange="onOfficialMetaChange('nodalNameMobile',this.value)" class="cell-input w-full" /><span class="cell-print-val">${escapeHtml(off.nodalNameMobile)}</span></td>
+            </tr>
+          </table>
+
+          <!-- Cook-cum-Helper Table -->
+          <table class="official-tbl">
+            <thead>
+              <tr>
+                <th>ಅ.ನಂ</th><th>ಸಿಬ್ಬಂದಿಯ ಹೆಸರು</th><th>ಜನ್ಮ ದಿನಾಂಕ</th><th>ವರ್ಗ</th>
+                <th>ಕೆಲಸಕ್ಕೆ ಹಾಜರಾದ ದಿನಗಳು</th><th>ರಜೆ/ಗೈರು ದಿನಗಳು</th><th>ಮಾಸಿಕ ಗೌರವ ಧನ ಮೊತ್ತ</th><th>ಷರಾ</th>
+              </tr>
+            </thead>
+            <tbody>${staffRows}</tbody>
+          </table>
+
+          <!-- Cooking Cost Matrix -->
+          <table class="official-tbl">
+            <thead>
+              <tr>
+                <th rowspan="2">ವರ್ಗ</th>
+                <th colspan="5">1 ರಿಂದ 5 / 8 ನೇ ತರಗತಿ (ದರ: ₹${state.rates.cookRate15.toFixed(2)})</th>
+                <th colspan="5">6–7 / 9–10 ನೇ ತರಗತಿ (ದರ: ₹${state.rates.cookRate67.toFixed(2)})</th>
+              </tr>
+              <tr>
+                <th>ಫಲಾನುಭವಿಗಳು</th><th>ಆರಂಭಿಕ ಶಿಲ್ಕು</th><th>ಸ್ವೀಕೃತಿ</th><th>ತಿಂಗಳ ಖರ್ಚು</th><th>ಅಂತಿಮ ಶಿಲ್ಕು</th>
+                <th>ಫಲಾನುಭವಿಗಳು</th><th>ಆರಂಭಿಕ ಶಿಲ್ಕು</th><th>ಸ್ವೀಕೃತಿ</th><th>ತಿಂಗಳ ಖರ್ಚು</th><th>ಅಂತಿಮ ಶಿಲ್ಕು</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="font-bold">SC</td>
+                <td class="text-right">${t.att15Sc}</td><td class="text-right">${fmtINR(ob.cook15?.sc)}</td><td class="text-right">0.00</td><td class="text-right">-</td><td class="text-right">-</td>
+                <td class="text-right">${t.att67Sc}</td><td class="text-right">${fmtINR(ob.cook67?.sc)}</td><td class="text-right">0.00</td><td class="text-right">-</td><td class="text-right">-</td>
+              </tr>
+              <tr>
+                <td class="font-bold">ST</td>
+                <td class="text-right">${t.att15St}</td><td class="text-right">${fmtINR(ob.cook15?.st)}</td><td class="text-right">0.00</td><td class="text-right">-</td><td class="text-right">-</td>
+                <td class="text-right">${t.att67St}</td><td class="text-right">${fmtINR(ob.cook67?.st)}</td><td class="text-right">0.00</td><td class="text-right">-</td><td class="text-right">-</td>
+              </tr>
+              <tr>
+                <td class="font-bold">OBC</td>
+                <td class="text-right">${t.att15Obc}</td><td class="text-right">${fmtINR(ob.cook15?.obc)}</td><td class="text-right">0.00</td><td class="text-right">-</td><td class="text-right">-</td>
+                <td class="text-right">${t.att67Obc}</td><td class="text-right">${fmtINR(ob.cook67?.obc)}</td><td class="text-right">0.00</td><td class="text-right">-</td><td class="text-right">-</td>
+              </tr>
+              <tr class="font-extrabold bg-amber-50">
+                <td>Total</td>
+                <td class="text-right">${t.att15Tot}</td><td class="text-right">${fmtINR(t.cook15OpTot)}</td><td class="text-right">${fmtINR(rec.cook15)}</td><td class="text-right">${fmtINR(t.cook15Exp)}</td><td class="text-right">${fmtINR(t.cook15Cl)}</td>
+                <td class="text-right">${t.att67Tot}</td><td class="text-right">${fmtINR(t.cook67OpTot)}</td><td class="text-right">${fmtINR(rec.cook67)}</td><td class="text-right">${fmtINR(t.cook67Exp)}</td><td class="text-right">${fmtINR(t.cook67Cl)}</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- Ksheera Bhagya -->
+          <table class="official-tbl">
+            <thead>
+              <tr><th colspan="6">ಕ್ಷೀರ ಭಾಗ್ಯ ಯೋಜನೆ ವೆಚ್ಚ (1 ರಿಂದ 10 ನೇ ತರಗತಿ) — ದರ: ₹${state.rates.ksheeraRate.toFixed(2)}</th></tr>
+              <tr><th>ವರ್ಗ</th><th>ಫಲಾನುಭವಿಗಳ ಸಂಖ್ಯೆ</th><th>ಆರಂಭಿಕ ಶಿಲ್ಕು</th><th>ತಿಂಗಳಲ್ಲಿ ಸ್ವೀಕೃತಿ</th><th>ತಿಂಗಳ ಖರ್ಚು</th><th>ಅಂತಿಮ ಶಿಲ್ಕು</th></tr>
+            </thead>
+            <tbody>
+              <tr class="font-extrabold bg-sky-50">
+                <td>Total (SC+ST+OBC)</td>
+                <td class="text-right">${t.attGrandTot}</td>
+                <td class="text-right">${fmtINR(t.ksheeraOpTot)}</td>
+                <td class="text-right">${fmtINR(t.ksheeraRecTot)}</td>
+                <td class="text-right">${fmtINR(t.ksheeraExp)}</td>
+                <td class="text-right">${fmtINR(t.ksheeraCl)}</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- Supplementary Nutrition State Govt & APF -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <table class="official-tbl">
+              <thead><tr><th colspan="5">ಪೂರಕ ಪೌಷ್ಟಿಕ — ರಾಜ್ಯ ಸರ್ಕಾರ (1–10)</th></tr><tr><th>ಮೊಟ್ಟೆ</th><th>ಬಾಳೆ</th><th>ಆರಂಭಿಕ</th><th>ಖರ್ಚು</th><th>ಅಂತಿಮ</th></tr></thead>
+              <tbody><tr class="font-extrabold"><td class="text-right">${t.eggCountTot}</td><td class="text-right">${t.bananaCountTot}</td><td class="text-right">${fmtINR(t.suppGovtOpTot)}</td><td class="text-right">${fmtINR(t.suppGovtExp)}</td><td class="text-right">${fmtINR(t.suppGovtCl)}</td></tr></tbody>
+            </table>
+            <table class="official-tbl">
+              <thead><tr><th colspan="5">ಪೂರಕ ಪೌಷ್ಟಿಕ — ಎ.ಪಿ.ಎಫ್ (1–10)</th></tr><tr><th>ಮೊಟ್ಟೆ</th><th>ಬಾಳೆ</th><th>ಆರಂಭಿಕ</th><th>ಖರ್ಚು</th><th>ಅಂತಿಮ</th></tr></thead>
+              <tbody><tr class="font-extrabold"><td class="text-right">-</td><td class="text-right">-</td><td class="text-right">${fmtINR(t.suppApfOp)}</td><td class="text-right">${fmtINR(t.suppApfExp)}</td><td class="text-right">${fmtINR(t.suppApfCl)}</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ===================== PAGE 2 ===================== -->
+        <div class="space-y-3 border border-slate-300 rounded-xl p-4 bg-white">
+          <div class="font-extrabold text-sm text-emerald-950 border-b pb-1">ಪುಟ 2: ಆಹಾರ ಧಾನ್ಯದ ವಿವರ, ಕ್ಷೀರ ಭಾಗ್ಯ, ರಾಗಿ ಮಾಲ್ಟ್, ಮಾತ್ರೆಗಳು, ಸಿಲಿಂಡರ್ ಮತ್ತು ಮಾಸಿಕ ಸಾರಾಂಶ</div>
+
+          <table class="official-tbl">
+            <thead>
+              <tr><th rowspan="2">ಆಹಾರ ಧಾನ್ಯ</th><th colspan="5">1 ರಿಂದ 5 / 8 ನೇ ತರಗತಿ (kg)</th><th colspan="5">6–7 / 9–10 ನೇ ತರಗತಿ (kg)</th></tr>
+              <tr><th>ಆರಂಭಿಕ</th><th>ಸ್ವೀಕೃತಿ</th><th>ಒಟ್ಟು</th><th>ಖರ್ಚು</th><th>ಅಂತಿಮ</th><th>ಆರಂಭಿಕ</th><th>ಸ್ವೀಕೃತಿ</th><th>ಒಟ್ಟು</th><th>ಖರ್ಚು</th><th>ಅಂತಿಮ</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="font-bold">• ಅಕ್ಕಿ (Rice)</td><td class="text-right">${(ob.grains15?.rice||0).toFixed(3)}</td><td class="text-right">${(rec.rice15||0).toFixed(3)}</td><td class="text-right">${((ob.grains15?.rice||0)+(rec.rice15||0)).toFixed(3)}</td><td class="text-right">${t.rice15Used.toFixed(3)}</td><td class="text-right font-bold">${t.rice15Cl.toFixed(3)}</td><td class="text-right">${(ob.grains67?.rice||0).toFixed(3)}</td><td class="text-right">${(rec.rice67||0).toFixed(3)}</td><td class="text-right">${((ob.grains67?.rice||0)+(rec.rice67||0)).toFixed(3)}</td><td class="text-right">${t.rice67Used.toFixed(3)}</td><td class="text-right font-bold">${t.rice67Cl.toFixed(3)}</td></tr>
+              <tr><td class="font-bold">• ಗೋಧಿ (Wheat)</td><td class="text-right">${(ob.grains15?.wheat||0).toFixed(3)}</td><td class="text-right">${(rec.wheat15||0).toFixed(3)}</td><td class="text-right">${((ob.grains15?.wheat||0)+(rec.wheat15||0)).toFixed(3)}</td><td class="text-right">${t.wheat15Used.toFixed(3)}</td><td class="text-right font-bold">${t.wheat15Cl.toFixed(3)}</td><td class="text-right">${(ob.grains67?.wheat||0).toFixed(3)}</td><td class="text-right">${(rec.wheat67||0).toFixed(3)}</td><td class="text-right">${((ob.grains67?.wheat||0)+(rec.wheat67||0)).toFixed(3)}</td><td class="text-right">${t.wheat67Used.toFixed(3)}</td><td class="text-right font-bold">${t.wheat67Cl.toFixed(3)}</td></tr>
+              <tr><td class="font-bold">• ಬೇಳೆ (Dal)</td><td class="text-right">${(ob.grains15?.dal||0).toFixed(3)}</td><td class="text-right">${(rec.dal15||0).toFixed(3)}</td><td class="text-right">${((ob.grains15?.dal||0)+(rec.dal15||0)).toFixed(3)}</td><td class="text-right">${t.dal15Used.toFixed(3)}</td><td class="text-right font-bold">${t.dal15Cl.toFixed(3)}</td><td class="text-right">${(ob.grains67?.dal||0).toFixed(3)}</td><td class="text-right">${(rec.dal67||0).toFixed(3)}</td><td class="text-right">${((ob.grains67?.dal||0)+(rec.dal67||0)).toFixed(3)}</td><td class="text-right">${t.dal67Used.toFixed(3)}</td><td class="text-right font-bold">${t.dal67Cl.toFixed(3)}</td></tr>
+              <tr><td class="font-bold">• ಅಡುಗೆ ಎಣ್ಣೆ (Oil)</td><td class="text-right">${(ob.grains15?.oil||0).toFixed(3)}</td><td class="text-right">${(rec.oil15||0).toFixed(3)}</td><td class="text-right">${((ob.grains15?.oil||0)+(rec.oil15||0)).toFixed(3)}</td><td class="text-right">${t.oil15Used.toFixed(3)}</td><td class="text-right font-bold">${t.oil15Cl.toFixed(3)}</td><td class="text-right">${(ob.grains67?.oil||0).toFixed(3)}</td><td class="text-right">${(rec.oil67||0).toFixed(3)}</td><td class="text-right">${((ob.grains67?.oil||0)+(rec.oil67||0)).toFixed(3)}</td><td class="text-right">${t.oil67Used.toFixed(3)}</td><td class="text-right font-bold">${t.oil67Cl.toFixed(3)}</td></tr>
+            </tbody>
+          </table>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <table class="official-tbl">
+              <thead><tr><th colspan="4">ಹಾಲಿನ ಪುಡಿ & ರಾಗಿ ಮಾಲ್ಟ್ (1–10) kg</th></tr><tr><th>ವಸ್ತು</th><th>ಆರಂಭಿಕ</th><th>ಸ್ವೀಕೃತಿ</th><th>ಅಂತಿಮ</th></tr></thead>
+              <tbody>
+                <tr><td class="font-bold">ಹಾಲಿನ ಪುಡಿ</td><td class="text-right">${(ob.milkOp||0).toFixed(3)}</td><td class="text-right">${(rec.milk||0).toFixed(3)}</td><td class="text-right font-bold">${t.milkCl.toFixed(3)}</td></tr>
+                <tr><td class="font-bold">ರಾಗಿ ಮಾಲ್ಟ್</td><td class="text-right">${(ob.ragiOp||0).toFixed(3)}</td><td class="text-right">${(rec.ragi||0).toFixed(3)}</td><td class="text-right font-bold">${t.ragiCl.toFixed(3)}</td></tr>
+              </tbody>
+            </table>
+            <table class="official-tbl">
+              <thead><tr><th colspan="5">ಸಿಲಿಂಡರ್ ಮಾಹಿತಿ (LPG)</th></tr><tr><th>ಮಂಜೂರಾದ</th><th>ಆರಂಭಿಕ</th><th>ಸ್ವೀಕೃತಿ</th><th>ಖರ್ಚು</th><th>ಅಂತಿಮ</th></tr></thead>
+              <tbody><tr class="font-bold">
+                <td><input type="number" value="${off.lpgSanctioned}" onchange="onOfficialMetaChange('lpgSanctioned',this.value)" class="cell-input w-12 text-center" /><span class="cell-print-val">${off.lpgSanctioned}</span></td>
+                <td class="text-center">${ob.lpgOp||0}</td><td class="text-center">${rec.lpg||0}</td><td class="text-center">${t.lpgUsed}</td><td class="text-center">${t.lpgCl}</td>
+              </tr></tbody>
+            </table>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <table class="official-tbl">
+              <thead><tr><th colspan="2">ಮಾತ್ರೆಗಳ & ಆರೋಗ್ಯ ಮಾಹಿತಿ (IFA / RBSK)</th></tr></thead>
+              <tbody>
+                <tr><td>• IFA ಮಾತ್ರೆಗಳು ಪಡೆದ ಗಂಡು ಮಕ್ಕಳು (1–8)</td><td><input type="number" value="${off.ifaBoys}" onchange="onOfficialMetaChange('ifaBoys',this.value)" class="cell-input w-20 text-right font-bold" /><span class="cell-print-val">${off.ifaBoys}</span></td></tr>
+                <tr><td>• IFA ಮಾತ್ರೆಗಳು ಪಡೆದ ಹೆಣ್ಣು ಮಕ್ಕಳು (1–8)</td><td><input type="number" value="${off.ifaGirls}" onchange="onOfficialMetaChange('ifaGirls',this.value)" class="cell-input w-20 text-right font-bold" /><span class="cell-print-val">${off.ifaGirls}</span></td></tr>
+                <tr><td>• RBSK ತಪಾಸಣೆ ಮಾಡಿದ ಮಕ್ಕಳು</td><td><input type="number" value="${off.rbskScreened}" onchange="onOfficialMetaChange('rbskScreened',this.value)" class="cell-input w-20 text-right font-bold" /><span class="cell-print-val">${off.rbskScreened}</span></td></tr>
+                <tr><td>• RBSK ಉಲ್ಲೇಖಿಸಿದ ಮಕ್ಕಳು</td><td><input type="number" value="${off.rbskReferred}" onchange="onOfficialMetaChange('rbskReferred',this.value)" class="cell-input w-20 text-right font-bold" /><span class="cell-print-val">${off.rbskReferred}</span></td></tr>
+              </tbody>
+            </table>
+            <table class="official-tbl">
+              <thead><tr><th colspan="2">ಇತರೆ (Others)</th></tr></thead>
+              <tbody>
+                <tr><td>ಶಾಲಾ ಪೌಷ್ಟಿಕ ವನ</td><td><input type="text" value="${escapeHtml(off.kitchenGarden)}" onchange="onOfficialMetaChange('kitchenGarden',this.value)" class="cell-input w-24 font-bold" /><span class="cell-print-val">${escapeHtml(off.kitchenGarden)}</span></td></tr>
+                <tr><td>ಸ್ಟೀಲ್ ಪಾತ್ರೆಗಳು</td><td><input type="text" value="${escapeHtml(off.steelUtensils)}" onchange="onOfficialMetaChange('steelUtensils',this.value)" class="cell-input w-24 font-bold" /><span class="cell-print-val">${escapeHtml(off.steelUtensils)}</span></td></tr>
+                <tr><td>ಸಾರ್ವಜನಿಕ ದೂರುಗಳು</td><td><input type="text" value="${escapeHtml(off.publicComplaints)}" onchange="onOfficialMetaChange('publicComplaints',this.value)" class="cell-input w-24 font-bold" /><span class="cell-print-val">${escapeHtml(off.publicComplaints)}</span></td></tr>
+                <tr><td>Toor Dal & Oil Purchase (1–8 / 9–10)</td><td><input type="number" value="${off.toorOilNote8}" onchange="onOfficialMetaChange('toorOilNote8',this.value)" class="cell-input w-16 text-right" /> / <input type="number" value="${off.toorOilNote910}" onchange="onOfficialMetaChange('toorOilNote910',this.value)" class="cell-input w-16 text-right" /><span class="cell-print-val">${off.toorOilNote8} / ${off.toorOilNote910}</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <table class="official-tbl">
+            <tbody>
+              <tr><td class="font-bold">Total Mid Day Meal Expenditure for this Month is:</td><td class="text-right font-extrabold w-40">${fmtINR(totalMdmExp)}</td></tr>
+              <tr><td class="font-bold">Total Egg/Banana Expenditure for this Month is:</td><td class="text-right font-extrabold">${fmtINR(totalEggBanExp)}</td></tr>
+              <tr><td class="font-bold">Vegetable Report Cost (Editable):</td><td class="text-right font-extrabold">${fmtINR(t.vegReportCost)}</td></tr>
+              <tr class="bg-amber-100"><td class="font-extrabold">Total Amount:</td><td class="text-right font-extrabold">${fmtINR(grandTotalAmt)}</td></tr>
+            </tbody>
+          </table>
+
+          <div class="grid grid-cols-2 gap-8 pt-10 text-xs font-extrabold text-center">
+            <div class="border-t border-dashed border-slate-500 pt-2">ಮುಖ್ಯಅಡುಗೆಯವರ ಸಹಿ (Chief Cook Signature)</div>
+            <div class="border-t border-dashed border-slate-500 pt-2">ಮುಖ್ಯ ಗುರುಗಳ ಸಹಿ ಮತ್ತು ಮೊಹರು (Headmaster Signature & Seal)</div>
+          </div>
+        </div>
       `;
     }
 
     function renderRegisterTable() {
-      const container = document.getElementById("registerTableContainer");
-      if (!container) return;
-      const ob = state.openingBalances;
+      const c = document.getElementById("registerTableContainer"); if (!c) return;
       const days = state.entries.days || [];
+      const rows = days.map((r, i) => `
+        <tr class="border-b border-slate-200 hover:bg-emerald-50/40">
+          <td class="px-2 py-1 font-bold text-center bg-slate-50">${r.day}</td>
+          <td><input type="number" value="${r.att15Sc}" onchange="onDayFieldChange(${i},'att15Sc',this.value,false)" class="cell-input cell-num w-14 px-1 py-0.5 text-right border rounded" /></td>
+          <td><input type="number" value="${r.att15St}" onchange="onDayFieldChange(${i},'att15St',this.value,false)" class="cell-input cell-num w-14 px-1 py-0.5 text-right border rounded" /></td>
+          <td><input type="number" value="${r.att15Obc}" onchange="onDayFieldChange(${i},'att15Obc',this.value,false)" class="cell-input cell-num w-14 px-1 py-0.5 text-right border rounded" /></td>
+          <td><input type="number" value="${r.att67Sc}" onchange="onDayFieldChange(${i},'att67Sc',this.value,false)" class="cell-input cell-num w-14 px-1 py-0.5 text-right border rounded" /></td>
+          <td><input type="number" value="${r.att67St}" onchange="onDayFieldChange(${i},'att67St',this.value,false)" class="cell-input cell-num w-14 px-1 py-0.5 text-right border rounded" /></td>
+          <td><input type="number" value="${r.att67Obc}" onchange="onDayFieldChange(${i},'att67Obc',this.value,false)" class="cell-input cell-num w-14 px-1 py-0.5 text-right border rounded" /></td>
+          <td><input type="number" value="${r.eggCount}" onchange="onDayFieldChange(${i},'eggCount',this.value,false)" class="cell-input cell-num w-14 px-1 py-0.5 text-right border rounded" /></td>
+          <td><input type="number" value="${r.bananaCount}" onchange="onDayFieldChange(${i},'bananaCount',this.value,false)" class="cell-input cell-num w-14 px-1 py-0.5 text-right border rounded" /></td>
+          <td><input type="number" step="0.01" value="${r.vegCost}" onchange="onDayFieldChange(${i},'vegCost',this.value,true)" class="cell-input cell-num w-16 px-1 py-0.5 text-right border rounded" /></td>
+          <td><input type="number" step="0.001" value="${r.rice15}" onchange="onDayFieldChange(${i},'rice15',this.value,true)" class="cell-input cell-num w-16 px-1 py-0.5 text-right border rounded" /></td>
+          <td><input type="number" step="0.001" value="${r.rice67}" onchange="onDayFieldChange(${i},'rice67',this.value,true)" class="cell-input cell-num w-16 px-1 py-0.5 text-right border rounded" /></td>
+          <td><input type="number" step="0.01" value="${r.cookExp15}" onchange="onDayFieldChange(${i},'cookExp15',this.value,true)" class="cell-input cell-num w-16 px-1 py-0.5 text-right border rounded" /></td>
+          <td><input type="number" step="0.01" value="${r.cookExp67}" onchange="onDayFieldChange(${i},'cookExp67',this.value,true)" class="cell-input cell-num w-16 px-1 py-0.5 text-right border rounded" /></td>
+          <td><input type="number" step="0.01" value="${r.ksheeraExp}" onchange="onDayFieldChange(${i},'ksheeraExp',this.value,true)" class="cell-input cell-num w-16 px-1 py-0.5 text-right border rounded" /></td>
+          <td><input type="number" step="0.01" value="${r.suppGovtExp}" onchange="onDayFieldChange(${i},'suppGovtExp',this.value,true)" class="cell-input cell-num w-16 px-1 py-0.5 text-right border rounded" /></td>
+        </tr>
+      `).join("");
+      c.innerHTML = `<table class="mis-table w-full text-xs border-collapse"><thead class="bg-emerald-900 text-white sticky top-0"><tr><th>Day</th><th>1-5 SC</th><th>1-5 ST</th><th>1-5 OBC</th><th>6-7 SC</th><th>6-7 ST</th><th>6-7 OBC</th><th>Eggs</th><th>Banana</th><th>Veg ₹</th><th>Rice 1-5</th><th>Rice 6-7</th><th>Cook 1-5 ₹</th><th>Cook 6-7 ₹</th><th>Ksheera ₹</th><th>Supp ₹</th></tr></thead><tbody>${rows}</tbody></table>`;
+    }
 
-      let runCook15 = ob.regDay1Cook15 ?? ob.cook15?.tot ?? 0;
-      let runCook67 = ob.regDay1Cook610 ?? ob.cook67?.tot ?? 0;
-      let runRice15 = ob.grains15?.rice ?? 0;
-      let runRice67 = ob.grains67?.rice ?? 0;
-
-      const rowsHtml = days.map((r, idx) => {
-        const m15 = (Number(r.att15Sc) || 0) + (Number(r.att15St) || 0) + (Number(r.att15Obc) || 0);
-        const m67 = (Number(r.att67Sc) || 0) + (Number(r.att67St) || 0) + (Number(r.att67Obc) || 0);
-
-        runCook15 = runCook15 + (Number(r.cookReceipt15) || 0) - (Number(r.cookExp15) || 0);
-        runCook67 = runCook67 + (Number(r.cookReceipt67) || 0) - (Number(r.cookExp67) || 0);
-        runRice15 = runRice15 - (Number(r.rice15) || 0);
-        runRice67 = runRice67 - (Number(r.rice67) || 0);
-
-        return `
-          <tr class="hover:bg-emerald-50/40 border-b border-slate-200">
-            <td class="px-2 py-1.5 font-extrabold text-center bg-slate-50">${r.day}</td>
-            <td class="px-1 py-1">${numCellInput(idx, "att15Sc", r.att15Sc, "1", false)}</td>
-            <td class="px-1 py-1">${numCellInput(idx, "att15St", r.att15St, "1", false)}</td>
-            <td class="px-1 py-1">${numCellInput(idx, "att15Obc", r.att15Obc, "1", false)}</td>
-            <td class="px-2 py-1.5 text-right font-extrabold text-emerald-950 bg-emerald-50/50">${m15}</td>
-            <td class="px-1 py-1">${numCellInput(idx, "att67Sc", r.att67Sc, "1", false)}</td>
-            <td class="px-1 py-1">${numCellInput(idx, "att67St", r.att67St, "1", false)}</td>
-            <td class="px-1 py-1">${numCellInput(idx, "att67Obc", r.att67Obc, "1", false)}</td>
-            <td class="px-2 py-1.5 text-right font-extrabold text-indigo-950 bg-indigo-50/50">${m67}</td>
-            <td class="px-1 py-1">${numCellInput(idx, "eggCount", r.eggCount, "1", false)}</td>
-            <td class="px-1 py-1">${numCellInput(idx, "bananaCount", r.bananaCount, "1", false)}</td>
-            <td class="px-1 py-1">${numCellInput(idx, "vegCost", r.vegCost, "0.01", true)}</td>
-            <td class="px-1 py-1">${numCellInput(idx, "rice15", r.rice15, "0.001", true)}</td>
-            <td class="px-2 py-1.5 text-right text-slate-700">${runRice15.toFixed(3)}</td>
-            <td class="px-1 py-1">${numCellInput(idx, "rice67", r.rice67, "0.001", true)}</td>
-            <td class="px-2 py-1.5 text-right text-slate-700">${runRice67.toFixed(3)}</td>
-            <td class="px-1 py-1">${numCellInput(idx, "cookExp15", r.cookExp15, "0.01", true)}</td>
-            <td class="px-2 py-1.5 text-right font-bold text-emerald-900">${runCook15.toFixed(2)}</td>
-            <td class="px-1 py-1">${numCellInput(idx, "cookExp67", r.cookExp67, "0.01", true)}</td>
-            <td class="px-2 py-1.5 text-right font-bold text-indigo-900">${runCook67.toFixed(2)}</td>
-            <td class="px-1 py-1">${numCellInput(idx, "ksheeraExp", r.ksheeraExp, "0.01", true)}</td>
-            <td class="px-1 py-1">${numCellInput(idx, "suppGovtExp", r.suppGovtExp, "0.01", true)}</td>
-          </tr>
-        `;
-      }).join("");
-
+    function renderNutritionReport() {
       const t = computeTotals();
-      container.innerHTML = `
-        <table class="mis-table w-full text-xs border-collapse">
-          <thead class="bg-emerald-900 text-white sticky top-0 z-10">
-            <tr>
-              <th class="px-2 py-2 border border-emerald-800">Day</th>
-              <th class="px-2 py-2 border border-emerald-800">1–5/8 SC</th>
-              <th class="px-2 py-2 border border-emerald-800">1–5/8 ST</th>
-              <th class="px-2 py-2 border border-emerald-800">1–5/8 OBC</th>
-              <th class="px-2 py-2 border border-emerald-800 bg-emerald-800">1–5/8 Tot</th>
-              <th class="px-2 py-2 border border-emerald-800">6–7/9–10 SC</th>
-              <th class="px-2 py-2 border border-emerald-800">6–7/9–10 ST</th>
-              <th class="px-2 py-2 border border-emerald-800">6–7/9–10 OBC</th>
-              <th class="px-2 py-2 border border-emerald-800 bg-indigo-900">6–7/9–10 Tot</th>
-              <th class="px-2 py-2 border border-emerald-800">Eggs</th>
-              <th class="px-2 py-2 border border-emerald-800">Banana</th>
-              <th class="px-2 py-2 border border-emerald-800">Veg ₹</th>
-              <th class="px-2 py-2 border border-emerald-800">Rice 1–5/8</th>
-              <th class="px-2 py-2 border border-emerald-800">Bal R 1–5</th>
-              <th class="px-2 py-2 border border-emerald-800">Rice 6–7</th>
-              <th class="px-2 py-2 border border-emerald-800">Bal R 6–7</th>
-              <th class="px-2 py-2 border border-emerald-800">Exp 1–5/8 ₹</th>
-              <th class="px-2 py-2 border border-emerald-800">Bal C 1–5 ₹</th>
-              <th class="px-2 py-2 border border-emerald-800">Exp 6–7 ₹</th>
-              <th class="px-2 py-2 border border-emerald-800">Bal C 6–7 ₹</th>
-              <th class="px-2 py-2 border border-emerald-800">Ksheera ₹</th>
-              <th class="px-2 py-2 border border-emerald-800">Supp Govt ₹</th>
-            </tr>
-          </thead>
-          <tbody>${rowsHtml}</tbody>
-          <tfoot class="bg-amber-100 font-extrabold text-slate-950 border-t-2 border-slate-400">
-            <tr>
-              <td class="px-2 py-2 text-center">TOTAL</td>
-              <td class="px-2 py-2 text-right">${t.att15Sc}</td>
-              <td class="px-2 py-2 text-right">${t.att15St}</td>
-              <td class="px-2 py-2 text-right">${t.att15Obc}</td>
-              <td class="px-2 py-2 text-right bg-emerald-200/70">${t.att15Tot}</td>
-              <td class="px-2 py-2 text-right">${t.att67Sc}</td>
-              <td class="px-2 py-2 text-right">${t.att67St}</td>
-              <td class="px-2 py-2 text-right">${t.att67Obc}</td>
-              <td class="px-2 py-2 text-right bg-indigo-200/70">${t.att67Tot}</td>
-              <td class="px-2 py-2 text-right">${t.eggCountTot}</td>
-              <td class="px-2 py-2 text-right">${t.bananaCountTot}</td>
-              <td class="px-2 py-2 text-right">${t.vegDailySum.toFixed(2)}</td>
-              <td class="px-2 py-2 text-right">${t.rice15Used.toFixed(3)}</td>
-              <td class="px-2 py-2 text-right">${t.rice15Cl.toFixed(3)}</td>
-              <td class="px-2 py-2 text-right">${t.rice67Used.toFixed(3)}</td>
-              <td class="px-2 py-2 text-right">${t.rice67Cl.toFixed(3)}</td>
-              <td class="px-2 py-2 text-right">${t.cook15Exp.toFixed(2)}</td>
-              <td class="px-2 py-2 text-right">${t.cook15Cl.toFixed(2)}</td>
-              <td class="px-2 py-2 text-right">${t.cook67Exp.toFixed(2)}</td>
-              <td class="px-2 py-2 text-right">${t.cook67Cl.toFixed(2)}</td>
-              <td class="px-2 py-2 text-right">${t.ksheeraExpTot.toFixed(2)}</td>
-              <td class="px-2 py-2 text-right">${t.suppGovtExpTot.toFixed(2)}</td>
-            </tr>
-          </tfoot>
-        </table>
+      document.getElementById("nutritionReportContainer").innerHTML = `
+        <div class="rounded-2xl border border-emerald-200 bg-emerald-50/40 p-4 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="font-extrabold text-emerald-950 text-sm">🥬 Editable Vegetable Report Cost (ಮಾಸಿಕ ತರಕಾರಿ ವೆಚ್ಚ ₹)</div>
+            <div class="text-xs text-slate-600">Sum of daily Veg ₹: ${fmtINR(t.vegDailySum)}. Edit directly below to override report total.</div>
+          </div>
+          <div class="flex items-center gap-2">
+            <input type="number" step="0.01" value="${t.vegReportCost.toFixed(2)}" onchange="onReceiptFieldChange('vegReportCostOverride',this.value,true)" class="w-32 rounded-xl border border-emerald-400 bg-white px-3 py-1.5 text-right font-extrabold" />
+            <button type="button" onclick="onReceiptFieldChange('vegReportCostOverride','',true)" class="px-3 py-1.5 rounded-xl bg-white border text-xs font-bold cursor-pointer">↺ Use Daily Sum</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+          <div class="p-3 rounded-xl border bg-white">Eggs: <strong>${t.eggCountTot}</strong> × ₹${state.rates.eggRate.toFixed(2)} = <strong>${fmtINR(t.eggCostTot)}</strong></div>
+          <div class="p-3 rounded-xl border bg-white">Bananas: <strong>${t.bananaCountTot}</strong> × ₹${state.rates.bananaRate.toFixed(2)} = <strong>${fmtINR(t.bananaCostTot)}</strong></div>
+          <div class="p-3 rounded-xl border bg-white">Veg + Egg/Banana: <strong>${fmtINR(t.vegReportCost + t.eggCostTot + t.bananaCostTot)}</strong></div>
+        </div>
       `;
     }
 
     function renderCookingReport() {
-      const container = document.getElementById("cookingReportContainer");
-      if (!container) return;
-      const ob = state.openingBalances;
-      const rec = state.entries.receipts;
       const t = computeTotals();
-
-      container.innerHTML = `
-        <div class="mb-4 flex flex-wrap items-center justify-between gap-2 bg-slate-50 p-3 rounded-xl border border-slate-200 text-xs no-print">
-          <span class="font-bold text-slate-700">Monthly Grants / Receipts (ತಿಂಗಳ ಜಮೆ ₹):</span>
-          <div class="flex flex-wrap items-center gap-3">
-            <label class="flex items-center gap-1.5 font-bold">
-              <span>1–5/8 Rec ₹:</span>
-              <input type="number" step="0.01" value="${rec.cook15}" onchange="onReceiptFieldChange('cook15', this.value, true)" class="w-28 rounded border border-slate-300 px-2 py-1 text-right font-bold bg-white" />
-            </label>
-            <label class="flex items-center gap-1.5 font-bold">
-              <span>6–7/9–10 Rec ₹:</span>
-              <input type="number" step="0.01" value="${rec.cook67}" onchange="onReceiptFieldChange('cook67', this.value, true)" class="w-28 rounded border border-slate-300 px-2 py-1 text-right font-bold bg-white" />
-            </label>
-          </div>
-        </div>
-
-        <table class="mis-table w-full text-xs border-collapse">
-          <thead class="bg-emerald-900 text-white">
-            <tr>
-              <th class="px-3 py-2 text-left border border-emerald-800">Class Group / ವರ್ಗ</th>
-              <th class="px-3 py-2 text-right border border-emerald-800">SC Op (₹)</th>
-              <th class="px-3 py-2 text-right border border-emerald-800">ST Op (₹)</th>
-              <th class="px-3 py-2 text-right border border-emerald-800">OBC Op (₹)</th>
-              <th class="px-3 py-2 text-right border border-emerald-800">Opening Total (₹)</th>
-              <th class="px-3 py-2 text-right border border-emerald-800">Receipts (₹)</th>
-              <th class="px-3 py-2 text-right border border-emerald-800">Expenditure (₹)</th>
-              <th class="px-3 py-2 text-right border border-emerald-800">Closing Balance (₹)</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr class="border-b border-slate-200">
-              <td class="px-3 py-2 font-bold">1–5 / 8 ತರಗತಿ (Class 1–5 / 8)</td>
-              <td class="px-3 py-2 text-right">${fmtINR(ob.cook15?.sc)}</td>
-              <td class="px-3 py-2 text-right">${fmtINR(ob.cook15?.st)}</td>
-              <td class="px-3 py-2 text-right">${fmtINR(ob.cook15?.obc)}</td>
-              <td class="px-3 py-2 text-right font-bold">${fmtINR(t.cook15OpTot)}</td>
-              <td class="px-3 py-2 text-right">${fmtINR(t.cook15Rec)}</td>
-              <td class="px-3 py-2 text-right text-rose-700 font-bold">${fmtINR(t.cook15Exp)}</td>
-              <td class="px-3 py-2 text-right font-extrabold text-emerald-900">${fmtINR(t.cook15Cl)}</td>
-            </tr>
-            <tr class="border-b border-slate-200">
-              <td class="px-3 py-2 font-bold">6–7 / 9–10 ತರಗತಿ (Class 6–7 / 9–10)</td>
-              <td class="px-3 py-2 text-right">${fmtINR(ob.cook67?.sc)}</td>
-              <td class="px-3 py-2 text-right">${fmtINR(ob.cook67?.st)}</td>
-              <td class="px-3 py-2 text-right">${fmtINR(ob.cook67?.obc)}</td>
-              <td class="px-3 py-2 text-right font-bold">${fmtINR(t.cook67OpTot)}</td>
-              <td class="px-3 py-2 text-right">${fmtINR(t.cook67Rec)}</td>
-              <td class="px-3 py-2 text-right text-rose-700 font-bold">${fmtINR(t.cook67Exp)}</td>
-              <td class="px-3 py-2 text-right font-extrabold text-indigo-900">${fmtINR(t.cook67Cl)}</td>
-            </tr>
-          </tbody>
-          <tfoot class="bg-amber-100 font-extrabold">
-            <tr>
-              <td class="px-3 py-2">GRAND TOTAL / ಒಟ್ಟು</td>
-              <td class="px-3 py-2 text-right">${fmtINR((ob.cook15?.sc || 0) + (ob.cook67?.sc || 0))}</td>
-              <td class="px-3 py-2 text-right">${fmtINR((ob.cook15?.st || 0) + (ob.cook67?.st || 0))}</td>
-              <td class="px-3 py-2 text-right">${fmtINR((ob.cook15?.obc || 0) + (ob.cook67?.obc || 0))}</td>
-              <td class="px-3 py-2 text-right">${fmtINR(t.cookGrandOp)}</td>
-              <td class="px-3 py-2 text-right">${fmtINR(t.cookGrandRec)}</td>
-              <td class="px-3 py-2 text-right">${fmtINR(t.cookGrandExp)}</td>
-              <td class="px-3 py-2 text-right">${fmtINR(t.cookGrandCl)}</td>
-            </tr>
-          </tfoot>
-        </table>
-      `;
+      document.getElementById("cookingReportContainer").innerHTML = `<table class="mis-table w-full text-xs border-collapse"><thead class="bg-emerald-900 text-white"><tr><th>Group</th><th>Opening</th><th>Expenditure</th><th>Closing</th></tr></thead><tbody><tr><td class="p-2 font-bold">1–5/8</td><td class="p-2 text-right">${fmtINR(t.cook15OpTot)}</td><td class="p-2 text-right">${fmtINR(t.cook15Exp)}</td><td class="p-2 text-right font-bold">${fmtINR(t.cook15Cl)}</td></tr><tr><td class="p-2 font-bold">6–7/9–10</td><td class="p-2 text-right">${fmtINR(t.cook67OpTot)}</td><td class="p-2 text-right">${fmtINR(t.cook67Exp)}</td><td class="p-2 text-right font-bold">${fmtINR(t.cook67Cl)}</td></tr></tbody></table>`;
     }
 
     function renderGrainsReport() {
-      const container = document.getElementById("grainsReportContainer");
-      if (!container) return;
-      const ob = state.openingBalances;
-      const rec = state.entries.receipts;
-      const t = computeTotals();
-
-      const items = [
-        { name: "ಅಕ್ಕಿ (Rice — 1–5/8)", op: ob.grains15?.rice || 0, rKey: "rice15", rVal: rec.rice15 || 0, used: t.rice15Used, cl: t.rice15Cl, unit: "kg" },
-        { name: "ಅಕ್ಕಿ (Rice — 6–7/9–10)", op: ob.grains67?.rice || 0, rKey: "rice67", rVal: rec.rice67 || 0, used: t.rice67Used, cl: t.rice67Cl, unit: "kg" },
-        { name: "ಗೋಧಿ (Wheat — 1–5/8)", op: ob.grains15?.wheat || 0, rKey: "wheat15", rVal: rec.wheat15 || 0, used: t.wheat15Used, cl: t.wheat15Cl, unit: "kg" },
-        { name: "ಗೋಧಿ (Wheat — 6–7/9–10)", op: ob.grains67?.wheat || 0, rKey: "wheat67", rVal: rec.wheat67 || 0, used: t.wheat67Used, cl: t.wheat67Cl, unit: "kg" },
-        { name: "ಬೇಳೆ (Dal — 1–5/8)", op: ob.grains15?.dal || 0, rKey: "dal15", rVal: rec.dal15 || 0, used: t.dal15Used, cl: t.dal15Cl, unit: "kg" },
-        { name: "ಬೇಳೆ (Dal — 6–7/9–10)", op: ob.grains67?.dal || 0, rKey: "dal67", rVal: rec.dal67 || 0, used: t.dal67Used, cl: t.dal67Cl, unit: "kg" },
-        { name: "ಎಣ್ಣೆ (Oil — 1–5/8)", op: ob.grains15?.oil || 0, rKey: "oil15", rVal: rec.oil15 || 0, used: t.oil15Used, cl: t.oil15Cl, unit: "kg" },
-        { name: "ಎಣ್ಣೆ (Oil — 6–7/9–10)", op: ob.grains67?.oil || 0, rKey: "oil67", rVal: rec.oil67 || 0, used: t.oil67Used, cl: t.oil67Cl, unit: "kg" },
-        { name: "ಹಾಲಿನ ಪುಡಿ (Milk Powder)", op: ob.milkOp || 0, rKey: "milk", rVal: rec.milk || 0, used: t.milkUsed, cl: t.milkCl, unit: "kg" },
-        { name: "ರಾಗಿ ಮಾಲ್ಟ್ (Ragi Malt)", op: ob.ragiOp || 0, rKey: "ragi", rVal: rec.ragi || 0, used: t.ragiUsed, cl: t.ragiCl, unit: "kg" },
-        { name: "ಗ್ಯಾಸ್ ಸಿಲಿಂಡರ್ (LPG)", op: ob.lpgOp || 0, rKey: "lpg", rVal: rec.lpg || 0, used: t.lpgUsed, cl: t.lpgCl, unit: "Cyl" }
-      ];
-
-      container.innerHTML = `
-        <table class="mis-table w-full text-xs border-collapse">
-          <thead class="bg-teal-900 text-white">
-            <tr>
-              <th class="px-3 py-2 text-left border border-teal-800">Commodity / ವಸ್ತು</th>
-              <th class="px-3 py-2 text-center border border-teal-800">Unit</th>
-              <th class="px-3 py-2 text-right border border-teal-800">Opening Stock</th>
-              <th class="px-3 py-2 text-right border border-teal-800">Received (ಜಮೆ)</th>
-              <th class="px-3 py-2 text-right border border-teal-800">Consumed (ಬಳಕೆ)</th>
-              <th class="px-3 py-2 text-right border border-teal-800">Closing Stock</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${items.map(it => `
-              <tr class="border-b border-slate-200">
-                <td class="px-3 py-2 font-bold">${escapeHtml(it.name)}</td>
-                <td class="px-3 py-2 text-center text-slate-500">${it.unit}</td>
-                <td class="px-3 py-2 text-right font-semibold">${it.op.toFixed(it.unit === "Cyl" ? 0 : 3)}</td>
-                <td class="px-3 py-2 text-right">
-                  <input type="number" step="${it.unit === "Cyl" ? "1" : "0.001"}" value="${it.rVal}"
-                    onchange="onReceiptFieldChange('${it.rKey}', this.value, ${it.unit !== "Cyl"})"
-                    class="cell-input w-24 rounded border border-slate-300 px-2 py-1 text-right font-bold" />
-                  <span class="cell-print-val">${it.rVal.toFixed(it.unit === "Cyl" ? 0 : 3)}</span>
-                </td>
-                <td class="px-3 py-2 text-right text-rose-700 font-bold">${it.used.toFixed(it.unit === "Cyl" ? 0 : 3)}</td>
-                <td class="px-3 py-2 text-right font-extrabold text-teal-950">${it.cl.toFixed(it.unit === "Cyl" ? 0 : 3)}</td>
-              </tr>
-            `).join("")}
-          </tbody>
-        </table>
-      `;
-    }
-
-    function renderNutritionReport() {
-      const container = document.getElementById("nutritionReportContainer");
-      if (!container) return;
-      const t = computeTotals();
-      const rec = state.entries.receipts || {};
-      const rates = state.rates || createDefaultRateConfig();
-
-      container.innerHTML = `
-        <!-- Editable Vegetable Report Cost Box -->
-        <div class="rounded-2xl border border-emerald-200 bg-emerald-50/40 p-4 space-y-3">
-          <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
-            <div>
-              <h3 class="text-sm font-extrabold text-emerald-950">
-                🥬 <span class="lang-kn">ಮಾಸಿಕ ತರಕಾರಿ ವರದಿ ವೆಚ್ಚ (Editable Vegetable Report Cost — ₹)</span>
-                <span class="lang-en">Monthly Vegetable Report Cost (Editable — ₹)</span>
-              </h3>
-              <p class="text-[11px] text-slate-600 mt-0.5">
-                <span class="lang-kn">ದಿನವಾರು ತರಕಾರಿ ಮೊತ್ತದ ಒಟ್ಟು ₹ ${t.vegDailySum.toFixed(2)}. ಬಿಳಿ ಪೆಟ್ಟಿಗೆಯಲ್ಲಿ ಮಾಸಿಕ ತರಕಾರಿ ವೆಚ್ಚವನ್ನು ನೇರವಾಗಿ ಬದಲಾಯಿಸಬಹುದು (ಖಾಲಿ ಬಿಟ್ಟರೆ ದಿನವಾರು ಮೊತ್ತ ಬಳಸಲಾಗುತ್ತದೆ).</span>
-                <span class="lang-en">Sum of daily register vegetable entries: ${fmtINR(t.vegDailySum)}. Edit the monthly vegetable report cost box directly (leave blank to track daily sum).</span>
-              </p>
-            </div>
-            <div class="flex flex-wrap items-center gap-2">
-              <label class="flex items-center gap-1.5 text-xs font-extrabold text-emerald-950">
-                <span><span class="lang-kn">ವರದಿ ತರಕಾರಿ ವೆಚ್ಚ (₹):</span><span class="lang-en">Report Veg Cost (₹):</span></span>
-                <input
-                  id="inpVegReportCost"
-                  type="number"
-                  step="0.01"
-                  value="${t.vegReportCost.toFixed(2)}"
-                  onchange="onReceiptFieldChange('vegReportCostOverride', this.value, true)"
-                  class="cell-input w-32 rounded-xl border border-emerald-400 bg-white px-3 py-1.5 text-right font-extrabold text-emerald-950 focus:outline-none focus:ring-2 focus:ring-emerald-500"
-                />
-                <span class="cell-print-val">${fmtINR(t.vegReportCost)}</span>
-              </label>
-              <button type="button" onclick="onReceiptFieldChange('vegReportCostOverride', '', true); renderNutritionReport();"
-                class="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-[11px] font-bold text-slate-700 transition cursor-pointer no-print">
-                ↺ <span class="lang-kn">ದಿನವಾರು ಮೊತ್ತಕ್ಕೆ ಮರಳಿ</span><span class="lang-en">Use Daily Sum</span>
-              </button>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
-            <div class="rounded-xl bg-white border border-slate-200 p-3">
-              <div class="text-[11px] font-bold text-slate-500">🥚 <span class="lang-kn">ಮೊಟ್ಟೆ (Eggs Served × ₹${(Number(rates.eggRate)||0).toFixed(2)})</span><span class="lang-en">Eggs Served × ₹${(Number(rates.eggRate)||0).toFixed(2)}</span></div>
-              <div class="text-sm font-extrabold text-slate-900 mt-0.5">${fmtNum(t.eggCountTot)} <span class="text-xs font-bold text-emerald-800">→ ${fmtINR(t.eggCostTot)}</span></div>
-            </div>
-            <div class="rounded-xl bg-white border border-slate-200 p-3">
-              <div class="text-[11px] font-bold text-slate-500">🍌 <span class="lang-kn">ಬಾಳೆಹಣ್ಣು (Bananas Served × ₹${(Number(rates.bananaRate)||0).toFixed(2)})</span><span class="lang-en">Bananas Served × ₹${(Number(rates.bananaRate)||0).toFixed(2)}</span></div>
-              <div class="text-sm font-extrabold text-slate-900 mt-0.5">${fmtNum(t.bananaCountTot)} <span class="text-xs font-bold text-amber-800">→ ${fmtINR(t.bananaCostTot)}</span></div>
-            </div>
-            <div class="rounded-xl bg-white border border-slate-200 p-3">
-              <div class="text-[11px] font-bold text-slate-500">🥗 <span class="lang-kn">ಒಟ್ಟು ತರಕಾರಿ + ಮೊಟ್ಟೆ/ಬಾಳೆ ವೆಚ್ಚ</span><span class="lang-en">Veg Report + Egg/Banana Cost</span></div>
-              <div class="text-sm font-extrabold text-emerald-950 mt-0.5">${fmtINR(t.vegReportCost + t.eggCostTot + t.bananaCostTot)}</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Nutrition Schemes & Receipts Table -->
-        <table class="mis-table w-full text-xs border-collapse">
-          <thead class="bg-sky-900 text-white">
-            <tr>
-              <th class="px-3 py-2 text-left border border-sky-800">Scheme / ಯೋಜನೆ</th>
-              <th class="px-3 py-2 text-right border border-sky-800">Opening (₹)</th>
-              <th class="px-3 py-2 text-right border border-sky-800">Receipts (₹)</th>
-              <th class="px-3 py-2 text-right border border-sky-800">Expenditure (₹)</th>
-              <th class="px-3 py-2 text-right border border-sky-800">Closing Balance (₹)</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr class="border-b border-slate-200">
-              <td class="px-3 py-2 font-bold">ಕ್ಷೀರ ಭಾಗ್ಯ (Ksheera Bhagya)</td>
-              <td class="px-3 py-2 text-right">${fmtINR(t.ksheeraOpTot)}</td>
-              <td class="px-3 py-2 text-right">
-                <input type="number" step="0.01" value="${(Number(rec.ksheeraSc)||0) + (Number(rec.ksheeraSt)||0) + (Number(rec.ksheeraObc)||0)}"
-                  onchange="onReceiptFieldChange('ksheeraObc', this.value, true)"
-                  class="cell-input w-28 rounded border border-slate-300 px-2 py-1 text-right font-bold" />
-                <span class="cell-print-val">${fmtINR(t.ksheeraRecTot)}</span>
-              </td>
-              <td class="px-3 py-2 text-right text-rose-700 font-bold">${fmtINR(t.ksheeraExpTot)}</td>
-              <td class="px-3 py-2 text-right font-extrabold text-sky-950">${fmtINR(t.ksheeraClTot)}</td>
-            </tr>
-            <tr class="border-b border-slate-200">
-              <td class="px-3 py-2 font-bold">ಪೂರಕ ಪೌಷ್ಟಿಕ — Govt (Supplementary Govt)</td>
-              <td class="px-3 py-2 text-right">${fmtINR(t.suppGovtOpTot)}</td>
-              <td class="px-3 py-2 text-right">
-                <input type="number" step="0.01" value="${(Number(rec.suppGovtSc)||0) + (Number(rec.suppGovtSt)||0) + (Number(rec.suppGovtObc)||0)}"
-                  onchange="onReceiptFieldChange('suppGovtObc', this.value, true)"
-                  class="cell-input w-28 rounded border border-slate-300 px-2 py-1 text-right font-bold" />
-                <span class="cell-print-val">${fmtINR(t.suppGovtRecTot)}</span>
-              </td>
-              <td class="px-3 py-2 text-right text-rose-700 font-bold">${fmtINR(t.suppGovtExpTot)}</td>
-              <td class="px-3 py-2 text-right font-extrabold text-amber-950">${fmtINR(t.suppGovtClTot)}</td>
-            </tr>
-            <tr class="border-b border-slate-200">
-              <td class="px-3 py-2 font-bold">ಪೂರಕ ಪೌಷ್ಟಿಕ — APF (Azim Premji Foundation)</td>
-              <td class="px-3 py-2 text-right">${fmtINR(t.suppApfOp)}</td>
-              <td class="px-3 py-2 text-right">
-                <input type="number" step="0.01" value="${Number(rec.suppApf) || 0}"
-                  onchange="onReceiptFieldChange('suppApf', this.value, true)"
-                  class="cell-input w-28 rounded border border-slate-300 px-2 py-1 text-right font-bold" />
-                <span class="cell-print-val">${fmtINR(t.suppApfRec)}</span>
-              </td>
-              <td class="px-3 py-2 text-right text-rose-700 font-bold">${fmtINR(t.suppApfExp)}</td>
-              <td class="px-3 py-2 text-right font-extrabold text-purple-950">${fmtINR(t.suppApfCl)}</td>
-            </tr>
-          </tbody>
-        </table>
-      `;
-    }
-
-    function renderAttendanceReport() {
-      const container = document.getElementById("attendanceReportContainer");
-      if (!container) return;
-      const t = computeTotals();
-      container.innerHTML = `
-        <table class="mis-table w-full text-xs border-collapse">
-          <thead class="bg-amber-900 text-white">
-            <tr>
-              <th class="px-3 py-2 text-left border border-amber-800">Class Group / ವರ್ಗ</th>
-              <th class="px-3 py-2 text-right border border-amber-800">SC Meals</th>
-              <th class="px-3 py-2 text-right border border-amber-800">ST Meals</th>
-              <th class="px-3 py-2 text-right border border-amber-800">OBC Meals</th>
-              <th class="px-3 py-2 text-right border border-amber-800">Total Meals</th>
-              <th class="px-3 py-2 text-right border border-amber-800">Avg / Active Day (${t.activeDays})</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr class="border-b border-slate-200">
-              <td class="px-3 py-2 font-bold">1–5 / 8 ತರಗತಿ</td>
-              <td class="px-3 py-2 text-right">${fmtNum(t.att15Sc)}</td>
-              <td class="px-3 py-2 text-right">${fmtNum(t.att15St)}</td>
-              <td class="px-3 py-2 text-right">${fmtNum(t.att15Obc)}</td>
-              <td class="px-3 py-2 text-right font-extrabold">${fmtNum(t.att15Tot)}</td>
-              <td class="px-3 py-2 text-right">${t.activeDays ? (t.att15Tot / t.activeDays).toFixed(1) : "0.0"}</td>
-            </tr>
-            <tr class="border-b border-slate-200">
-              <td class="px-3 py-2 font-bold">6–7 / 9–10 ತರಗತಿ</td>
-              <td class="px-3 py-2 text-right">${fmtNum(t.att67Sc)}</td>
-              <td class="px-3 py-2 text-right">${fmtNum(t.att67St)}</td>
-              <td class="px-3 py-2 text-right">${fmtNum(t.att67Obc)}</td>
-              <td class="px-3 py-2 text-right font-extrabold">${fmtNum(t.att67Tot)}</td>
-              <td class="px-3 py-2 text-right">${t.activeDays ? (t.att67Tot / t.activeDays).toFixed(1) : "0.0"}</td>
-            </tr>
-          </tbody>
-          <tfoot class="bg-amber-100 font-extrabold">
-            <tr>
-              <td class="px-3 py-2">TOTAL MEALS</td>
-              <td class="px-3 py-2 text-right">${fmtNum(t.att15Sc + t.att67Sc)}</td>
-              <td class="px-3 py-2 text-right">${fmtNum(t.att15St + t.att67St)}</td>
-              <td class="px-3 py-2 text-right">${fmtNum(t.att15Obc + t.att67Obc)}</td>
-              <td class="px-3 py-2 text-right">${fmtNum(t.attGrandTot)}</td>
-              <td class="px-3 py-2 text-right">${t.activeDays ? (t.attGrandTot / t.activeDays).toFixed(1) : "0.0"}</td>
-            </tr>
-          </tfoot>
-        </table>
-      `;
-    }
-
-    function renderAbstractReport() {
-      const container = document.getElementById("abstractReportContainer");
-      if (!container) return;
-      const t = computeTotals();
-      container.innerHTML = `
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
-          <div class="rounded-xl border border-slate-200 p-4 bg-emerald-50/35 space-y-1.5">
-            <div class="font-extrabold text-emerald-950 text-sm">Attendance & Days</div>
-            <div>Active Feeding Days: <strong>${t.activeDays}</strong></div>
-            <div>Total Beneficiaries Served: <strong>${fmtNum(t.attGrandTot)}</strong></div>
-            <div>Eggs / Bananas: <strong>${fmtNum(t.eggCountTot)} / ${fmtNum(t.bananaCountTot)}</strong></div>
-            <div>Rice Consumed: <strong>${(t.rice15Used + t.rice67Used).toFixed(3)} kg</strong></div>
-          </div>
-          <div class="rounded-xl border border-slate-200 p-4 bg-amber-50/35 space-y-1.5">
-            <div class="font-extrabold text-amber-950 text-sm">Cooking Cost Summary</div>
-            <div>Opening Balance: <strong>${fmtINR(t.cookGrandOp)}</strong></div>
-            <div>Expenditure: <strong>${fmtINR(t.cookGrandExp)}</strong></div>
-            <div>Closing Balance: <strong>${fmtINR(t.cookGrandCl)}</strong></div>
-          </div>
-          <div class="rounded-xl border border-slate-200 p-4 bg-sky-50/35 space-y-1.5">
-            <div class="font-extrabold text-sky-950 text-sm">Veg, Nutrition & Stock Closing</div>
-            <div>Vegetable Report Cost: <strong>${fmtINR(t.vegReportCost)}</strong></div>
-            <div>Ksheera Bhagya Cl: <strong>${fmtINR(t.ksheeraClTot)}</strong></div>
-            <div>Supp. Govt Cl: <strong>${fmtINR(t.suppGovtClTot)}</strong></div>
-            <div>Rice Closing: <strong>${(t.rice15Cl + t.rice67Cl).toFixed(3)} kg</strong></div>
-          </div>
-        </div>
-      `;
-    }
-
-    function renderPrintCopy() {
-      const container = document.getElementById("printCopyContainer");
-      if (!container) return;
-      const t = computeTotals();
-      const cert = state.entries.certifications || {};
-      container.innerHTML = `
-        <div class="space-y-4 text-xs">
-          <div class="border-b-2 border-slate-800 pb-3 flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <div class="text-base font-extrabold">${escapeHtml(state.schoolName)}</div>
-              <div class="font-semibold text-slate-600">${escapeHtml(state.udiseCode)} • PM POSHAN (ಅಕ್ಷರ ದಾಸೋಹ)</div>
-            </div>
-            <div class="text-right font-extrabold">
-              ${escapeHtml(state.month)} ${escapeHtml(state.year)}
-            </div>
-          </div>
-
-          <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 bg-slate-50 p-3 rounded-xl border border-slate-200">
-            <div><span class="text-slate-500">Total Meals:</span> <strong>${fmtNum(t.attGrandTot)}</strong></div>
-            <div><span class="text-slate-500">Eggs / Banana:</span> <strong>${fmtNum(t.eggCountTot)} / ${fmtNum(t.bananaCountTot)}</strong></div>
-            <div><span class="text-slate-500">Veg Cost:</span> <strong>${fmtINR(t.vegReportCost)}</strong></div>
-            <div><span class="text-slate-500">Cooking Exp:</span> <strong>${fmtINR(t.cookGrandExp)}</strong></div>
-            <div><span class="text-slate-500">Cooking Cl:</span> <strong>${fmtINR(t.cookGrandCl)}</strong></div>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6">
-            <div class="border border-slate-300 rounded-xl p-3 space-y-2">
-              <div class="text-[11px] font-bold text-slate-500">ಅಕ್ಷರ ದಾಸೋಹ ಸಿಬ್ಬಂದಿ / Assistant</div>
-              <input type="text" value="${escapeHtml(cert.assistantName || "")}" placeholder="Name / ಸಹಿ"
-                onchange="onCertFieldChange('assistantName', this.value)"
-                class="cell-input w-full border-b border-slate-400 py-1 font-bold focus:outline-none" />
-              <div class="pt-6 border-t border-dashed border-slate-300 text-[11px] text-center text-slate-600">Signature</div>
-            </div>
-            <div class="border border-slate-300 rounded-xl p-3 space-y-2">
-              <div class="text-[11px] font-bold text-slate-500">ಮುಖ್ಯೋಪಾಧ್ಯಾಯರು / Headmaster</div>
-              <input type="text" value="${escapeHtml(cert.headmasterName || "")}" placeholder="Name & Seal / ಸಹಿ ಮತ್ತು ಮೊಹರು"
-                onchange="onCertFieldChange('headmasterName', this.value)"
-                class="cell-input w-full border-b border-slate-400 py-1 font-bold focus:outline-none" />
-              <div class="pt-6 border-t border-dashed border-slate-300 text-[11px] text-center text-slate-600">Headmaster Signature & Seal</div>
-            </div>
-            <div class="border border-slate-300 rounded-xl p-3 space-y-2">
-              <div class="text-[11px] font-bold text-slate-500">ಸ್ಥಳ ಮತ್ತು ದಿನಾಂಕ / Place & Date</div>
-              <input type="text" value="${escapeHtml(cert.placeDate || "Badami")}" placeholder="Badami, Date"
-                onchange="onCertFieldChange('placeDate', this.value)"
-                class="cell-input w-full border-b border-slate-400 py-1 font-bold focus:outline-none" />
-              <div class="pt-6 border-t border-dashed border-slate-300 text-[11px] text-center text-slate-600">Office Verification</div>
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
-    function renderNonRegisterSheets() {
-      renderCookingReport();
-      renderGrainsReport();
-      renderNutritionReport();
-      renderAttendanceReport();
-      renderAbstractReport();
-      renderPrintCopy();
+      const t = computeTotals(), ob = state.openingBalances, rec = state.entries.receipts;
+      document.getElementById("grainsReportContainer").innerHTML = `<table class="mis-table w-full text-xs border-collapse"><thead class="bg-teal-900 text-white"><tr><th>Item</th><th>Op</th><th>Rec</th><th>Used</th><th>Closing</th></tr></thead><tbody>
+        <tr><td class="p-2 font-bold">Rice 1–5/8 (kg)</td><td class="p-2 text-right">${(ob.grains15?.rice||0).toFixed(3)}</td><td class="p-2 text-right">${(rec.rice15||0).toFixed(3)}</td><td class="p-2 text-right">${t.rice15Used.toFixed(3)}</td><td class="p-2 text-right font-bold">${t.rice15Cl.toFixed(3)}</td></tr>
+        <tr><td class="p-2 font-bold">Rice 6–7/9–10 (kg)</td><td class="p-2 text-right">${(ob.grains67?.rice||0).toFixed(3)}</td><td class="p-2 text-right">${(rec.rice67||0).toFixed(3)}</td><td class="p-2 text-right">${t.rice67Used.toFixed(3)}</td><td class="p-2 text-right font-bold">${t.rice67Cl.toFixed(3)}</td></tr>
+        <tr><td class="p-2 font-bold">Milk Powder (kg)</td><td class="p-2 text-right">${(ob.milkOp||0).toFixed(3)}</td><td class="p-2 text-right">${(rec.milk||0).toFixed(3)}</td><td class="p-2 text-right">${t.milkUsed.toFixed(3)}</td><td class="p-2 text-right font-bold">${t.milkCl.toFixed(3)}</td></tr>
+        <tr><td class="p-2 font-bold">Ragi Malt (kg)</td><td class="p-2 text-right">${(ob.ragiOp||0).toFixed(3)}</td><td class="p-2 text-right">${(rec.ragi||0).toFixed(3)}</td><td class="p-2 text-right">${t.ragiUsed.toFixed(3)}</td><td class="p-2 text-right font-bold">${t.ragiCl.toFixed(3)}</td></tr>
+      </tbody></table>`;
     }
 
     function renderAll() {
       renderKpiStrip();
+      renderOfficialMis();
       renderRegisterTable();
-      renderNonRegisterSheets();
+      renderNutritionReport();
+      renderCookingReport();
+      renderGrainsReport();
     }
 
-    // Initialize on load
     document.addEventListener("DOMContentLoaded", () => {
       switchReportTab(activeTab);
       loadPeriod(state.month, state.year);
-      if (!localStorage.getItem(getPeriodKey("November", "2026"))) {
-        saveCurrentPeriod({ showToast: false });
-      }
+      if (!localStorage.getItem(getPeriodKey("November", "2026"))) saveCurrentPeriod({ showToast: false });
     });
   </script>
 </body>
