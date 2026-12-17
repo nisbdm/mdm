@@ -3,25 +3,35 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PM POSHAN (ಅಕ್ಷರ ದಾಸೋಹ) MIS & Official 2-Page Badami Report Generator</title>
+  <title>ಪಿಎಂ ಪೋಷಣೆ (ಅಕ್ಷರ ದಾಸೋಹ) MIS — ಶಾಲಾ ಮಾಸಿಕ ವರದಿ</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --font-sans: 'Plus Jakarta Sans', 'Noto Sans Kannada', system-ui, -apple-system, sans-serif;
+      --font-sans: 'Noto Sans Kannada', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --bg-page: #f5efe6;
+      --bg-card: #fffdf9;
+      --bg-soft: #efe7da;
+      --ink-main: #1c1917;
+      --ink-muted: #57534e;
+      --border-warm: #dfd3c0;
     }
 
     body {
       font-family: var(--font-sans);
-      background-color: #f8fafc;
-      color: #0f172a;
+      background-color: var(--bg-page);
+      background-image:
+        radial-gradient(at 8% 0%, rgba(180, 83, 9, 0.08) 0px, transparent 48%),
+        radial-gradient(at 92% 12%, rgba(6, 95, 70, 0.09) 0px, transparent 50%),
+        radial-gradient(at 50% 100%, rgba(146, 64, 14, 0.07) 0px, transparent 55%);
+      color: var(--ink-main);
     }
 
     .num-tab { font-variant-numeric: tabular-nums; }
 
-    /* Bilingual Visibility Modes */
+    /* Kannada-only default with toggle support */
     body[data-lang="kn"] .lang-en { display: none !important; }
     body[data-lang="en"] .lang-kn { display: none !important; }
     body[data-lang="both"] .lang-kn + .lang-en::before {
@@ -31,22 +41,22 @@
     }
 
     .exec-card {
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      box-shadow: 0 4px 18px -2px rgba(15, 23, 42, 0.06);
+      background: var(--bg-card);
+      border: 1px solid var(--border-warm);
+      box-shadow: 0 6px 22px -6px rgba(41, 37, 36, 0.09);
     }
 
     .hero-pattern {
-      background-color: #064e3b;
+      background-color: #14532d;
       background-image:
-        radial-gradient(at 12% 18%, rgba(16, 185, 129, 0.25) 0px, transparent 50%),
-        radial-gradient(at 88% 82%, rgba(15, 118, 110, 0.42) 0px, transparent 55%),
-        linear-gradient(135deg, #064e3b 0%, #065f46 48%, #0f766e 100%);
+        radial-gradient(at 14% 20%, rgba(251, 191, 36, 0.22) 0px, transparent 48%),
+        radial-gradient(at 88% 80%, rgba(180, 83, 9, 0.34) 0px, transparent 55%),
+        linear-gradient(135deg, #14532d 0%, #166534 52%, #78350f 100%);
     }
 
     .mis-scroll::-webkit-scrollbar { height: 9px; width: 9px; }
-    .mis-scroll::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 9999px; }
-    .mis-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    .mis-scroll::-webkit-scrollbar-track { background: var(--bg-soft); border-radius: 9999px; }
+    .mis-scroll::-webkit-scrollbar-thumb { background: #c2b299; border-radius: 9999px; }
 
     input[type="number"].cell-num {
       -moz-appearance: textfield;
@@ -57,8 +67,6 @@
       -webkit-appearance: none;
       margin: 0;
     }
-    input.is-zero { color: #94a3b8 !important; font-weight: 400 !important; }
-    input.is-zero:focus { color: #0f172a !important; font-weight: 700 !important; }
 
     .cell-print-val { display: none; }
     .print-only { display: none; }
@@ -71,12 +79,12 @@
     }
     table.official-tbl th,
     table.official-tbl td {
-      border: 1px solid #334155;
+      border: 1px solid #292524;
       padding: 4px 5px;
     }
     table.official-tbl thead th {
-      background-color: #ecfdf5;
-      color: #064e3b;
+      background-color: #fef3c7;
+      color: #1c1917;
       font-weight: 800;
     }
 
@@ -84,6 +92,7 @@
       @page { size: A4 landscape; margin: 6mm 8mm; }
       body {
         background: #ffffff !important;
+        background-image: none !important;
         color: #000000 !important;
         font-size: 8pt !important;
         -webkit-print-color-adjust: exact;
@@ -92,11 +101,11 @@
       .no-print { display: none !important; }
       .print-only { display: block !important; }
       .print-container { width: 100% !important; max-width: 100% !important; margin: 0 !important; padding: 0 !important; }
-      .exec-card { box-shadow: none !important; border: none !important; border-radius: 0 !important; }
+      .exec-card { box-shadow: none !important; border: none !important; border-radius: 0 !important; background: #ffffff !important; }
       .mis-scroll { overflow: visible !important; max-height: none !important; }
       table.mis-table, table.official-tbl { width: 100% !important; border-collapse: collapse !important; font-size: 7pt !important; }
       table.mis-table th, table.mis-table td, table.official-tbl th, table.official-tbl td {
-        border: 1px solid #1e293b !important;
+        border: 1px solid #1c1917 !important;
         padding: 2px 3px !important;
       }
       .cell-input, .cell-select { display: none !important; }
@@ -116,7 +125,7 @@
     }
   </style>
 </head>
-<body data-lang="both" data-print-scope="single" class="min-h-screen antialiased selection:bg-emerald-200 selection:text-emerald-950">
+<body data-lang="kn" data-print-scope="single" class="min-h-screen antialiased selection:bg-amber-200 selection:text-stone-950">
 
   <div id="toastBox" aria-live="polite" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm no-print"></div>
 
@@ -127,9 +136,9 @@
         <div class="flex items-start gap-3">
           <div class="hidden sm:flex w-11 h-11 rounded-2xl bg-amber-400/20 border border-amber-300/40 items-center justify-center text-xl shrink-0">🍽️</div>
           <div>
-            <div class="flex flex-wrap items-center gap-2 text-[11px] sm:text-xs font-semibold text-emerald-100/95">
+            <div class="flex flex-wrap items-center gap-2 text-[11px] sm:text-xs font-semibold text-amber-100">
               <span>ಜಿಲ್ಲಾ ಪಂಚಾಯತ ಬಾಗಲಕೋಟೆ • ಶಾಲಾ ಶಿಕ್ಷಣ ಇಲಾಖೆ, ಪಿಎಂ ಪೋಷಣೆ ನಿರ್ಮಾಣ್ ಯೋಜನೆ (ಅಕ್ಷರ ದಾಸೋಹ), ತಾಲ್ಲೂಕು ಪಂಚಾಯತ ಬಾದಾಮಿ</span>
-              <span class="px-2 py-0.5 rounded-full bg-amber-400 text-emerald-950 font-extrabold text-[10px] tracking-wide uppercase">2-Page Official MIS</span>
+              <span class="px-2 py-0.5 rounded-full bg-amber-400 text-stone-950 font-extrabold text-[10px] tracking-wide">೨-ಪುಟ ಅಧಿಕೃತ MIS</span>
             </div>
             <h1 class="text-lg sm:text-2xl font-extrabold tracking-tight text-white mt-0.5">
               <span class="lang-kn">ಶಾಲಾ ಮಾಸಿಕ (ಎಂ.ಐ.ಎಸ್) ಮಾಹಿತಿ ತಯಾರಿಕೆ ವೆಬ್‌ಸೈಟ್</span>
@@ -138,69 +147,69 @@
           </div>
         </div>
 
-        <div class="inline-flex items-center rounded-full bg-emerald-950/60 p-1 border border-emerald-400/30 self-start xl:self-center">
-          <button type="button" data-lang-btn="kn" onclick="setLangMode('kn')" class="px-3 py-1 rounded-full text-xs font-bold text-emerald-100 hover:text-white cursor-pointer">ಕನ್ನಡ</button>
-          <button type="button" data-lang-btn="en" onclick="setLangMode('en')" class="px-3 py-1 rounded-full text-xs font-bold text-emerald-100 hover:text-white cursor-pointer">English</button>
-          <button type="button" data-lang-btn="both" onclick="setLangMode('both')" class="px-3 py-1 rounded-full text-xs font-bold bg-amber-400 text-emerald-950 shadow cursor-pointer">Both</button>
+        <div class="inline-flex items-center rounded-full bg-stone-950/55 p-1 border border-amber-300/30 self-start xl:self-center">
+          <button type="button" data-lang-btn="kn" onclick="setLangMode('kn')" class="px-3 py-1 rounded-full text-xs font-extrabold bg-amber-400 text-stone-950 shadow cursor-pointer">ಕನ್ನಡ</button>
+          <button type="button" data-lang-btn="en" onclick="setLangMode('en')" class="px-3 py-1 rounded-full text-xs font-bold text-amber-100 hover:text-white cursor-pointer">English</button>
+          <button type="button" data-lang-btn="both" onclick="setLangMode('both')" class="px-3 py-1 rounded-full text-xs font-bold text-amber-100 hover:text-white cursor-pointer">ಎರಡೂ</button>
         </div>
       </div>
 
-      <div class="bg-emerald-950/45 border border-emerald-400/25 rounded-2xl p-3 flex flex-col gap-3">
+      <div class="bg-stone-950/35 border border-amber-300/25 rounded-2xl p-3 flex flex-col gap-3">
         <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
           <div class="flex flex-wrap items-center gap-2 flex-1 min-w-0">
             <input id="inpSchoolName" type="text" value="ಜಿ.ಎಂ.ಕೆ ಪ್ರೌಢಶಾಲೆ ಬಾದಾಮಿ ತಾ:ಬಾದಾಮಿ ಜಿ:ಬಾಗಲಕೋಟೆ" onchange="updateHeaderMeta()"
-              class="bg-white/10 hover:bg-white/15 focus:bg-white focus:text-slate-950 text-white font-bold text-xs sm:text-sm rounded-xl px-3 py-1.5 border border-white/25 w-full sm:w-[390px] transition" />
-            <input id="inpUdiseCode" type="text" value="29020105503" onchange="updateHeaderMeta()" placeholder="UDISE"
-              class="bg-white/10 hover:bg-white/15 focus:bg-white focus:text-slate-950 text-amber-200 font-bold text-xs rounded-xl px-3 py-1.5 border border-white/20 w-40 transition" />
-            <span id="headerPeriodTag" class="inline-flex items-center px-3 py-1 rounded-full bg-amber-400/20 text-amber-200 border border-amber-300/30 text-xs font-extrabold">ನವೆಂಬರ್ / November 2026</span>
+              class="bg-white/10 hover:bg-white/15 focus:bg-white focus:text-stone-950 text-white font-bold text-xs sm:text-sm rounded-xl px-3 py-1.5 border border-white/25 w-full sm:w-[390px] transition" />
+            <input id="inpUdiseCode" type="text" value="29020105503" onchange="updateHeaderMeta()" placeholder="ಡೈಸ್ ಕೋಡ್"
+              class="bg-white/10 hover:bg-white/15 focus:bg-white focus:text-stone-950 text-amber-200 font-bold text-xs rounded-xl px-3 py-1.5 border border-white/20 w-40 transition" />
+            <span id="headerPeriodTag" class="inline-flex items-center px-3 py-1 rounded-full bg-amber-400/20 text-amber-200 border border-amber-300/30 text-xs font-extrabold">ನವೆಂಬರ್ 2026</span>
           </div>
 
           <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
-            <div class="inline-flex items-center bg-emerald-950/75 border border-emerald-400/30 rounded-full p-0.5">
-              <button type="button" onclick="stepPeriod(-1)" class="px-2.5 py-1 rounded-full text-xs font-extrabold text-emerald-100 hover:bg-white/15 cursor-pointer">◀ Prev</button>
+            <div class="inline-flex items-center bg-stone-950/60 border border-amber-300/30 rounded-full p-0.5">
+              <button type="button" onclick="stepPeriod(-1)" class="px-2.5 py-1 rounded-full text-xs font-extrabold text-amber-100 hover:bg-white/15 cursor-pointer">◀ ಹಿಂದಿನ</button>
               <select id="selMonth" onchange="switchPeriod()" class="bg-transparent text-white font-extrabold text-xs px-2 py-1 focus:outline-none cursor-pointer">
-                <option value="January" class="text-slate-900">January (ಜನವರಿ)</option>
-                <option value="February" class="text-slate-900">February (ಫೆಬ್ರವರಿ)</option>
-                <option value="March" class="text-slate-900">March (ಮಾರ್ಚ್)</option>
-                <option value="April" class="text-slate-900">April (ಏಪ್ರಿಲ್)</option>
-                <option value="May" class="text-slate-900">May (ಮೇ)</option>
-                <option value="June" class="text-slate-900">June (ಜೂನ್)</option>
-                <option value="July" class="text-slate-900">July (ಜುಲೈ)</option>
-                <option value="August" class="text-slate-900">August (ಆಗಸ್ಟ್)</option>
-                <option value="September" class="text-slate-900">September (ಸೆಪ್ಟೆಂಬರ್)</option>
-                <option value="October" class="text-slate-900">October (ಅಕ್ಟೋಬರ್)</option>
-                <option value="November" selected class="text-slate-900">November (ನವೆಂಬರ್)</option>
-                <option value="December" class="text-slate-900">December (ಡಿಸೆಂಬರ್)</option>
+                <option value="January" class="text-stone-900">ಜನವರಿ (January)</option>
+                <option value="February" class="text-stone-900">ಫೆಬ್ರವರಿ (February)</option>
+                <option value="March" class="text-stone-900">ಮಾರ್ಚ್ (March)</option>
+                <option value="April" class="text-stone-900">ಏಪ್ರಿಲ್ (April)</option>
+                <option value="May" class="text-stone-900">ಮೇ (May)</option>
+                <option value="June" class="text-stone-900">ಜೂನ್ (June)</option>
+                <option value="July" class="text-stone-900">ಜುಲೈ (July)</option>
+                <option value="August" class="text-stone-900">ಆಗಸ್ಟ್ (August)</option>
+                <option value="September" class="text-stone-900">ಸೆಪ್ಟೆಂಬರ್ (September)</option>
+                <option value="October" class="text-stone-900">ಅಕ್ಟೋಬರ್ (October)</option>
+                <option value="November" selected class="text-stone-900">ನವೆಂಬರ್ (November)</option>
+                <option value="December" class="text-stone-900">ಡಿಸೆಂಬರ್ (December)</option>
               </select>
-              <select id="selYear" onchange="switchPeriod()" class="bg-transparent text-amber-300 font-extrabold text-xs px-2 py-1 border-l border-emerald-500/30 focus:outline-none cursor-pointer">
-                <option value="2025" class="text-slate-900">2025</option>
-                <option value="2026" selected class="text-slate-900">2026</option>
-                <option value="2027" class="text-slate-900">2027</option>
-                <option value="2028" class="text-slate-900">2028</option>
+              <select id="selYear" onchange="switchPeriod()" class="bg-transparent text-amber-300 font-extrabold text-xs px-2 py-1 border-l border-amber-300/30 focus:outline-none cursor-pointer">
+                <option value="2025" class="text-stone-900">2025</option>
+                <option value="2026" selected class="text-stone-900">2026</option>
+                <option value="2027" class="text-stone-900">2027</option>
+                <option value="2028" class="text-stone-900">2028</option>
               </select>
-              <button type="button" onclick="stepPeriod(1)" class="px-2.5 py-1 rounded-full text-xs font-extrabold text-emerald-100 hover:bg-white/15 cursor-pointer">Next ▶</button>
+              <button type="button" onclick="stepPeriod(1)" class="px-2.5 py-1 rounded-full text-xs font-extrabold text-amber-100 hover:bg-white/15 cursor-pointer">ಮುಂದಿನ ▶</button>
             </div>
 
-            <button type="button" onclick="saveCurrentPeriod({ showToast: true })" class="px-3.5 py-1.5 rounded-full bg-emerald-400 hover:bg-emerald-300 text-emerald-950 font-extrabold text-xs shadow cursor-pointer">💾 <span class="lang-kn">ಉಳಿಸಿ</span><span class="lang-en">Save</span></button>
-            <button type="button" onclick="printCurrentTab()" class="px-3 py-1.5 rounded-full bg-white hover:bg-amber-50 text-emerald-950 font-extrabold text-xs shadow cursor-pointer">🖨️ <span class="lang-kn">ಮುದ್ರಿಸಿ</span><span class="lang-en">Print Active</span></button>
-            <button type="button" onclick="printAllReportsPacket()" class="px-3 py-1.5 rounded-full bg-amber-400 hover:bg-amber-300 text-emerald-950 font-extrabold text-xs shadow cursor-pointer">📚 <span class="lang-kn">ಎಲ್ಲಾ ವರದಿಗಳು</span><span class="lang-en">Print All</span></button>
-            <button type="button" onclick="exportCSV()" class="px-3 py-1.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs cursor-pointer">📊 CSV</button>
-            <button type="button" onclick="exportJSON()" class="px-3 py-1.5 rounded-full bg-teal-700 hover:bg-teal-600 text-white font-bold text-xs cursor-pointer">💾 Backup</button>
-            <button type="button" onclick="triggerJsonRestore()" class="px-3 py-1.5 rounded-full bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs cursor-pointer">📂 Restore</button>
+            <button type="button" onclick="saveCurrentPeriod({ showToast: true })" class="px-3.5 py-1.5 rounded-full bg-amber-400 hover:bg-amber-300 text-stone-950 font-extrabold text-xs shadow cursor-pointer">💾 <span class="lang-kn">ಉಳಿಸಿ</span><span class="lang-en">Save</span></button>
+            <button type="button" onclick="printCurrentTab()" class="px-3 py-1.5 rounded-full bg-white hover:bg-amber-50 text-stone-950 font-extrabold text-xs shadow cursor-pointer">🖨️ <span class="lang-kn">ಮುದ್ರಿಸಿ</span><span class="lang-en">Print Active</span></button>
+            <button type="button" onclick="printAllReportsPacket()" class="px-3 py-1.5 rounded-full bg-amber-300 hover:bg-amber-200 text-stone-950 font-extrabold text-xs shadow cursor-pointer">📚 <span class="lang-kn">ಎಲ್ಲಾ ವರದಿಗಳು</span><span class="lang-en">Print All</span></button>
+            <button type="button" onclick="exportCSV()" class="px-3 py-1.5 rounded-full bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs cursor-pointer">📊 <span class="lang-kn">ಸಿಎಸ್‌ವಿ</span><span class="lang-en">CSV</span></button>
+            <button type="button" onclick="exportJSON()" class="px-3 py-1.5 rounded-full bg-amber-700 hover:bg-amber-600 text-white font-bold text-xs cursor-pointer">💾 <span class="lang-kn">ಬ್ಯಾಕಪ್</span><span class="lang-en">Backup</span></button>
+            <button type="button" onclick="triggerJsonRestore()" class="px-3 py-1.5 rounded-full bg-stone-700 hover:bg-stone-600 text-white font-bold text-xs cursor-pointer">📂 <span class="lang-kn">ಮರುಸ್ಥಾಪಿಸಿ</span><span class="lang-en">Restore</span></button>
             <input id="jsonRestoreInput" type="file" accept=".json,application/json" onchange="handleJsonRestoreFile(event)" class="hidden" />
-            <button type="button" onclick="handleResetNov2026()" class="px-3 py-1.5 rounded-full bg-rose-500/85 hover:bg-rose-500 text-white font-bold text-xs cursor-pointer">↺ <span id="lblResetNov2026">Reset Nov 2026</span></button>
+            <button type="button" onclick="handleResetNov2026()" class="px-3 py-1.5 rounded-full bg-rose-700 hover:bg-rose-600 text-white font-bold text-xs cursor-pointer">↺ <span id="lblResetNov2026">ನವೆಂಬರ್ 2026 ಮರುಹೊಂದಿಸಿ</span></button>
           </div>
         </div>
 
-        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-emerald-400/20 text-xs">
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-amber-300/20 text-xs">
           <div class="flex flex-wrap items-center gap-2">
-            <span class="text-emerald-200 font-semibold text-[11px]"><span class="lang-kn">ಉಳಿಸಿದ ತಿಂಗಳುಗಳು:</span><span class="lang-en">Saved Periods:</span></span>
+            <span class="text-amber-200 font-semibold text-[11px]"><span class="lang-kn">ಉಳಿಸಿದ ತಿಂಗಳುಗಳು:</span><span class="lang-en">Saved Periods:</span></span>
             <div id="savedPeriodsChips" class="flex flex-wrap items-center gap-1.5"></div>
             <span id="lastSavedBadge" class="text-[11px] text-amber-200/90 font-semibold num-tab"></span>
           </div>
           <div class="flex flex-wrap items-center gap-2">
-            <button type="button" onclick="carryForwardFromPrevMonth()" class="px-3 py-1 rounded-full bg-emerald-500/30 hover:bg-emerald-500/45 text-amber-200 border border-amber-300/35 font-bold cursor-pointer">↪️ <span class="lang-kn">ಹಿಂದಿನ ತಿಂಗಳ ಅಂತಿಮ ಶಿಲ್ಕು ಮುಂದುವರಿಸಿ</span><span class="lang-en">Carry Forward Prev. Closing</span></button>
-            <button type="button" onclick="openOpeningBalanceModal()" class="px-3.5 py-1 rounded-full bg-amber-400 hover:bg-amber-300 text-emerald-950 font-extrabold shadow-sm cursor-pointer">⚖️ <span class="lang-kn">ಆರಂಭಿಕ ಶಿಲ್ಕು</span><span class="lang-en">Opening Balances</span></button>
+            <button type="button" onclick="carryForwardFromPrevMonth()" class="px-3 py-1 rounded-full bg-amber-400/20 hover:bg-amber-400/30 text-amber-200 border border-amber-300/35 font-bold cursor-pointer">↪️ <span class="lang-kn">ಹಿಂದಿನ ತಿಂಗಳ ಅಂತಿಮ ಶಿಲ್ಕು ಮುಂದುವರಿಸಿ</span><span class="lang-en">Carry Forward Prev. Closing</span></button>
+            <button type="button" onclick="openOpeningBalanceModal()" class="px-3.5 py-1 rounded-full bg-amber-400 hover:bg-amber-300 text-stone-950 font-extrabold shadow-sm cursor-pointer">⚖️ <span class="lang-kn">ಆರಂಭಿಕ ಶಿಲ್ಕು</span><span class="lang-en">Opening Balances</span></button>
           </div>
         </div>
       </div>
@@ -208,66 +217,66 @@
   </header>
 
   <!-- OPENING BALANCE MODAL -->
-  <div id="openingBalanceModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/65 p-3 sm:p-5 no-print" role="dialog" aria-modal="true">
-    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-5xl max-h-[92vh] flex flex-col overflow-hidden">
+  <div id="openingBalanceModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-950/70 p-3 sm:p-5 no-print" role="dialog" aria-modal="true">
+    <div class="bg-[#fffdf9] rounded-2xl border border-[#dfd3c0] shadow-2xl w-full max-w-5xl max-h-[92vh] flex flex-col overflow-hidden">
       <div class="hero-pattern text-white px-5 py-4 flex flex-wrap items-center justify-between gap-2 border-b-4 border-amber-400">
         <h2 class="text-base sm:text-xl font-extrabold">
           <span class="lang-kn">ಆರಂಭಿಕ ಶಿಲ್ಕು ಸಂಪಾದಕ</span><span class="lang-en">Opening Balance Editor</span>
-          <span id="obModalPeriodBadge" class="ml-2 px-2.5 py-0.5 rounded-full bg-amber-400 text-emerald-950 text-xs font-extrabold">November 2026</span>
+          <span id="obModalPeriodBadge" class="ml-2 px-2.5 py-0.5 rounded-full bg-amber-400 text-stone-950 text-xs font-extrabold">ನವೆಂಬರ್ 2026</span>
         </h2>
         <div class="flex items-center gap-2">
-          <button type="button" onclick="carryForwardFromPrevMonth(); populateOpeningBalanceModal();" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-extrabold text-amber-200 cursor-pointer">◀ Copy Prev Closing</button>
-          <button type="button" onclick="closeOpeningBalanceModal()" class="px-3 py-1.5 rounded-xl bg-emerald-950/70 text-white text-xs font-extrabold cursor-pointer">✕</button>
+          <button type="button" onclick="carryForwardFromPrevMonth(); populateOpeningBalanceModal();" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-extrabold text-amber-200 cursor-pointer">◀ ಹಿಂದಿನ ಅಂತಿಮ ಶಿಲ್ಕು ನಕಲಿಸಿ</button>
+          <button type="button" onclick="closeOpeningBalanceModal()" class="px-3 py-1.5 rounded-xl bg-stone-950/70 text-white text-xs font-extrabold cursor-pointer">✕</button>
         </div>
       </div>
-      <div class="p-4 overflow-y-auto space-y-4 text-xs num-tab bg-slate-50/60">
-        <div class="bg-white rounded-xl border border-emerald-200 p-4 space-y-3">
-          <div class="flex items-center justify-between"><h3 class="font-extrabold text-emerald-950">1. Cooking Cost Opening (₹)</h3><button type="button" onclick="syncCookCasteToTotals()" class="px-2.5 py-1 rounded bg-emerald-100 text-emerald-950 font-bold cursor-pointer">⇄ Sync SC+ST+OBC → Totals</button></div>
+      <div class="p-4 overflow-y-auto space-y-4 text-xs num-tab bg-[#f5efe6]/70">
+        <div class="bg-white rounded-xl border border-[#dfd3c0] p-4 space-y-3">
+          <div class="flex items-center justify-between"><h3 class="font-extrabold text-stone-900">೧. ಅಡುಗೆ ತಯಾರಿಕ ವೆಚ್ಚ ಆರಂಭಿಕ ಶಿಲ್ಕು (₹)</h3><button type="button" onclick="syncCookCasteToTotals()" class="px-2.5 py-1 rounded bg-amber-100 text-stone-900 font-bold cursor-pointer">⇄ ಪ.ಜಾ+ಪ.ಪಂ+ಓಬಿಸಿ → ಒಟ್ಟು</button></div>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div class="grid grid-cols-4 gap-2">
-              <label class="font-bold">1–5 SC<input id="obCook15Sc" type="number" step="0.01" oninput="onOpeningBalanceFormInput()" class="w-full rounded border px-2 py-1 text-right" /></label>
-              <label class="font-bold">1–5 ST<input id="obCook15St" type="number" step="0.01" oninput="onOpeningBalanceFormInput()" class="w-full rounded border px-2 py-1 text-right" /></label>
-              <label class="font-bold">1–5 OBC<input id="obCook15Obc" type="number" step="0.01" oninput="onOpeningBalanceFormInput()" class="w-full rounded border px-2 py-1 text-right" /></label>
-              <label class="font-extrabold text-emerald-950">1–5 Tot<input id="obCook15Tot" type="number" step="0.01" oninput="onOpeningBalanceFormInput()" class="w-full rounded border border-emerald-400 px-2 py-1 text-right" /></label>
+              <label class="font-bold">೧–೫ ಪ.ಜಾ<input id="obCook15Sc" type="number" step="0.01" oninput="onOpeningBalanceFormInput()" class="w-full rounded border px-2 py-1 text-right" /></label>
+              <label class="font-bold">೧–೫ ಪ.ಪಂ<input id="obCook15St" type="number" step="0.01" oninput="onOpeningBalanceFormInput()" class="w-full rounded border px-2 py-1 text-right" /></label>
+              <label class="font-bold">೧–೫ ಓಬಿಸಿ<input id="obCook15Obc" type="number" step="0.01" oninput="onOpeningBalanceFormInput()" class="w-full rounded border px-2 py-1 text-right" /></label>
+              <label class="font-extrabold text-emerald-950">೧–೫ ಒಟ್ಟು<input id="obCook15Tot" type="number" step="0.01" oninput="onOpeningBalanceFormInput()" class="w-full rounded border border-emerald-500 px-2 py-1 text-right" /></label>
             </div>
             <div class="grid grid-cols-4 gap-2">
-              <label class="font-bold">6–7/9–10 SC<input id="obCook67Sc" type="number" step="0.01" oninput="onOpeningBalanceFormInput()" class="w-full rounded border px-2 py-1 text-right" /></label>
-              <label class="font-bold">6–7/9–10 ST<input id="obCook67St" type="number" step="0.01" oninput="onOpeningBalanceFormInput()" class="w-full rounded border px-2 py-1 text-right" /></label>
-              <label class="font-bold">6–7/9–10 OBC<input id="obCook67Obc" type="number" step="0.01" oninput="onOpeningBalanceFormInput()" class="w-full rounded border px-2 py-1 text-right" /></label>
-              <label class="font-extrabold text-indigo-950">6–7/9–10 Tot<input id="obCook67Tot" type="number" step="0.01" oninput="onOpeningBalanceFormInput()" class="w-full rounded border border-indigo-400 px-2 py-1 text-right" /></label>
+              <label class="font-bold">೬–೭/೯–೧೦ ಪ.ಜಾ<input id="obCook67Sc" type="number" step="0.01" oninput="onOpeningBalanceFormInput()" class="w-full rounded border px-2 py-1 text-right" /></label>
+              <label class="font-bold">೬–೭/೯–೧೦ ಪ.ಪಂ<input id="obCook67St" type="number" step="0.01" oninput="onOpeningBalanceFormInput()" class="w-full rounded border px-2 py-1 text-right" /></label>
+              <label class="font-bold">೬–೭/೯–೧೦ ಓಬಿಸಿ<input id="obCook67Obc" type="number" step="0.01" oninput="onOpeningBalanceFormInput()" class="w-full rounded border px-2 py-1 text-right" /></label>
+              <label class="font-extrabold text-amber-950">೬–೭/೯–೧೦ ಒಟ್ಟು<input id="obCook67Tot" type="number" step="0.01" oninput="onOpeningBalanceFormInput()" class="w-full rounded border border-amber-500 px-2 py-1 text-right" /></label>
             </div>
           </div>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div class="bg-white rounded-xl border border-sky-200 p-4 grid grid-cols-3 gap-2">
-            <label class="font-bold">Ksheera SC ₹<input id="obKsheeraSc" type="number" step="0.01" oninput="onOpeningBalanceFormInput()" class="w-full rounded border px-2 py-1 text-right" /></label>
-            <label class="font-bold">Ksheera ST ₹<input id="obKsheeraSt" type="number" step="0.01" oninput="onOpeningBalanceFormInput()" class="w-full rounded border px-2 py-1 text-right" /></label>
-            <label class="font-bold">Ksheera OBC ₹<input id="obKsheeraObc" type="number" step="0.01" oninput="onOpeningBalanceFormInput()" class="w-full rounded border px-2 py-1 text-right" /></label>
+          <div class="bg-white rounded-xl border border-[#dfd3c0] p-4 grid grid-cols-3 gap-2">
+            <label class="font-bold">ಕ್ಷೀರ ಭಾಗ್ಯ ಪ.ಜಾ ₹<input id="obKsheeraSc" type="number" step="0.01" oninput="onOpeningBalanceFormInput()" class="w-full rounded border px-2 py-1 text-right" /></label>
+            <label class="font-bold">ಕ್ಷೀರ ಭಾಗ್ಯ ಪ.ಪಂ ₹<input id="obKsheeraSt" type="number" step="0.01" oninput="onOpeningBalanceFormInput()" class="w-full rounded border px-2 py-1 text-right" /></label>
+            <label class="font-bold">ಕ್ಷೀರ ಭಾಗ್ಯ ಓಬಿಸಿ ₹<input id="obKsheeraObc" type="number" step="0.01" oninput="onOpeningBalanceFormInput()" class="w-full rounded border px-2 py-1 text-right" /></label>
           </div>
-          <div class="bg-white rounded-xl border border-amber-200 p-4 grid grid-cols-4 gap-2">
-            <label class="font-bold">Govt SC ₹<input id="obSuppGovtSc" type="number" step="0.01" oninput="onOpeningBalanceFormInput()" class="w-full rounded border px-2 py-1 text-right" /></label>
-            <label class="font-bold">Govt ST ₹<input id="obSuppGovtSt" type="number" step="0.01" oninput="onOpeningBalanceFormInput()" class="w-full rounded border px-2 py-1 text-right" /></label>
-            <label class="font-bold">Govt OBC ₹<input id="obSuppGovtObc" type="number" step="0.01" oninput="onOpeningBalanceFormInput()" class="w-full rounded border px-2 py-1 text-right" /></label>
-            <label class="font-extrabold text-purple-950">APF Op ₹<input id="obSuppApfOp" type="number" step="0.01" oninput="onOpeningBalanceFormInput()" class="w-full rounded border border-purple-400 px-2 py-1 text-right" /></label>
+          <div class="bg-white rounded-xl border border-[#dfd3c0] p-4 grid grid-cols-4 gap-2">
+            <label class="font-bold">ಸರ್ಕಾರ ಪ.ಜಾ ₹<input id="obSuppGovtSc" type="number" step="0.01" oninput="onOpeningBalanceFormInput()" class="w-full rounded border px-2 py-1 text-right" /></label>
+            <label class="font-bold">ಸರ್ಕಾರ ಪ.ಪಂ ₹<input id="obSuppGovtSt" type="number" step="0.01" oninput="onOpeningBalanceFormInput()" class="w-full rounded border px-2 py-1 text-right" /></label>
+            <label class="font-bold">ಸರ್ಕಾರ ಓಬಿಸಿ ₹<input id="obSuppGovtObc" type="number" step="0.01" oninput="onOpeningBalanceFormInput()" class="w-full rounded border px-2 py-1 text-right" /></label>
+            <label class="font-extrabold text-stone-900">ಎ.ಪಿ.ಎಫ್ ಆರಂಭಿಕ ₹<input id="obSuppApfOp" type="number" step="0.01" oninput="onOpeningBalanceFormInput()" class="w-full rounded border border-amber-500 px-2 py-1 text-right" /></label>
           </div>
         </div>
-        <div class="bg-white rounded-xl border border-slate-200 p-4 grid grid-cols-2 sm:grid-cols-6 gap-2">
-          <label class="font-bold">1–5 Rice kg<input id="obG15Rice" type="number" step="0.001" oninput="onOpeningBalanceFormInput()" class="w-full rounded border px-2 py-1 text-right" /></label>
-          <label class="font-bold">1–5 Wheat kg<input id="obG15Wheat" type="number" step="0.001" oninput="onOpeningBalanceFormInput()" class="w-full rounded border px-2 py-1 text-right" /></label>
-          <label class="font-bold">1–5 Dal kg<input id="obG15Dal" type="number" step="0.001" oninput="onOpeningBalanceFormInput()" class="w-full rounded border px-2 py-1 text-right" /></label>
-          <label class="font-bold">1–5 Oil kg<input id="obG15Oil" type="number" step="0.001" oninput="onOpeningBalanceFormInput()" class="w-full rounded border px-2 py-1 text-right" /></label>
-          <label class="font-bold">Milk Powder kg<input id="obMilkOp" type="number" step="0.001" oninput="onOpeningBalanceFormInput()" class="w-full rounded border px-2 py-1 text-right" /></label>
-          <label class="font-bold">Ragi Malt kg<input id="obRagiOp" type="number" step="0.001" oninput="onOpeningBalanceFormInput()" class="w-full rounded border px-2 py-1 text-right" /></label>
-          <label class="font-bold">6–7 Rice kg<input id="obG67Rice" type="number" step="0.001" oninput="onOpeningBalanceFormInput()" class="w-full rounded border px-2 py-1 text-right" /></label>
-          <label class="font-bold">6–7 Wheat kg<input id="obG67Wheat" type="number" step="0.001" oninput="onOpeningBalanceFormInput()" class="w-full rounded border px-2 py-1 text-right" /></label>
-          <label class="font-bold">6–7 Dal kg<input id="obG67Dal" type="number" step="0.001" oninput="onOpeningBalanceFormInput()" class="w-full rounded border px-2 py-1 text-right" /></label>
-          <label class="font-bold">6–7 Oil kg<input id="obG67Oil" type="number" step="0.001" oninput="onOpeningBalanceFormInput()" class="w-full rounded border px-2 py-1 text-right" /></label>
-          <label class="font-bold">LPG Cylinders<input id="obLpgOp" type="number" step="1" oninput="onOpeningBalanceFormInput()" class="w-full rounded border px-2 py-1 text-right" /></label>
+        <div class="bg-white rounded-xl border border-[#dfd3c0] p-4 grid grid-cols-2 sm:grid-cols-6 gap-2">
+          <label class="font-bold">೧–೫ ಅಕ್ಕಿ (ಕೆ.ಜಿ)<input id="obG15Rice" type="number" step="0.001" oninput="onOpeningBalanceFormInput()" class="w-full rounded border px-2 py-1 text-right" /></label>
+          <label class="font-bold">೧–೫ ಗೋಧಿ (ಕೆ.ಜಿ)<input id="obG15Wheat" type="number" step="0.001" oninput="onOpeningBalanceFormInput()" class="w-full rounded border px-2 py-1 text-right" /></label>
+          <label class="font-bold">೧–೫ ಬೇಳೆ (ಕೆ.ಜಿ)<input id="obG15Dal" type="number" step="0.001" oninput="onOpeningBalanceFormInput()" class="w-full rounded border px-2 py-1 text-right" /></label>
+          <label class="font-bold">೧–೫ ಎಣ್ಣೆ (ಕೆ.ಜಿ)<input id="obG15Oil" type="number" step="0.001" oninput="onOpeningBalanceFormInput()" class="w-full rounded border px-2 py-1 text-right" /></label>
+          <label class="font-bold">ಹಾಲಿನ ಪುಡಿ (ಕೆ.ಜಿ)<input id="obMilkOp" type="number" step="0.001" oninput="onOpeningBalanceFormInput()" class="w-full rounded border px-2 py-1 text-right" /></label>
+          <label class="font-bold">ರಾಗಿ ಮಾಲ್ಟ್ (ಕೆ.ಜಿ)<input id="obRagiOp" type="number" step="0.001" oninput="onOpeningBalanceFormInput()" class="w-full rounded border px-2 py-1 text-right" /></label>
+          <label class="font-bold">೬–೭ ಅಕ್ಕಿ (ಕೆ.ಜಿ)<input id="obG67Rice" type="number" step="0.001" oninput="onOpeningBalanceFormInput()" class="w-full rounded border px-2 py-1 text-right" /></label>
+          <label class="font-bold">೬–೭ ಗೋಧಿ (ಕೆ.ಜಿ)<input id="obG67Wheat" type="number" step="0.001" oninput="onOpeningBalanceFormInput()" class="w-full rounded border px-2 py-1 text-right" /></label>
+          <label class="font-bold">೬–೭ ಬೇಳೆ (ಕೆ.ಜಿ)<input id="obG67Dal" type="number" step="0.001" oninput="onOpeningBalanceFormInput()" class="w-full rounded border px-2 py-1 text-right" /></label>
+          <label class="font-bold">೬–೭ ಎಣ್ಣೆ (ಕೆ.ಜಿ)<input id="obG67Oil" type="number" step="0.001" oninput="onOpeningBalanceFormInput()" class="w-full rounded border px-2 py-1 text-right" /></label>
+          <label class="font-bold">ಸಿಲಿಂಡರ್ ಸಂಖ್ಯೆ<input id="obLpgOp" type="number" step="1" oninput="onOpeningBalanceFormInput()" class="w-full rounded border px-2 py-1 text-right" /></label>
         </div>
       </div>
-      <div class="px-5 py-3 bg-slate-100 border-t flex items-center justify-end gap-2">
-        <button type="button" onclick="closeOpeningBalanceModal()" class="px-4 py-1.5 rounded-xl bg-slate-200 font-bold text-xs cursor-pointer">Cancel</button>
-        <button type="button" onclick="saveCurrentPeriod({ showToast: true }); closeOpeningBalanceModal();" class="px-5 py-1.5 rounded-xl bg-emerald-700 text-white font-extrabold text-xs cursor-pointer">✓ Save & Apply</button>
+      <div class="px-5 py-3 bg-[#efe7da] border-t border-[#dfd3c0] flex items-center justify-end gap-2">
+        <button type="button" onclick="closeOpeningBalanceModal()" class="px-4 py-1.5 rounded-xl bg-white border border-[#cbbba2] font-bold text-xs cursor-pointer">ರದ್ದುಮಾಡಿ</button>
+        <button type="button" onclick="saveCurrentPeriod({ showToast: true }); closeOpeningBalanceModal();" class="px-5 py-1.5 rounded-xl bg-emerald-800 text-white font-extrabold text-xs cursor-pointer">✓ ಉಳಿಸಿ ಮತ್ತು ಅನ್ವಯಿಸಿ</button>
       </div>
     </div>
   </div>
@@ -275,20 +284,20 @@
   <!-- MAIN WORKSPACE -->
   <main class="print-container max-w-[1780px] mx-auto px-4 sm:px-6 py-5 space-y-4">
 
-    <!-- Editable Egg, Banana & Cooking Rate Rules Bar -->
-    <section class="exec-card rounded-2xl p-3 bg-gradient-to-r from-amber-50/70 via-white to-emerald-50/70 border border-amber-200/80 num-tab no-print">
+    <!-- Editable Rates Bar -->
+    <section class="exec-card rounded-2xl p-3 bg-[#fffaf0] border border-[#e5d5b5] num-tab no-print">
       <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-2.5 text-xs">
         <div class="flex flex-wrap items-center gap-3">
-          <span class="px-2.5 py-1 rounded-full bg-amber-400 text-emerald-950 font-extrabold text-[11px]">🥚🍌 Editable Rates</span>
-          <label class="font-extrabold">Egg ₹: <input id="rateEgg" type="number" step="0.01" onchange="onRateConfigChange('eggRate', this.value)" class="w-16 rounded border border-amber-300 bg-white px-1.5 py-0.5 text-right" /></label>
-          <label class="font-extrabold">Banana ₹: <input id="rateBanana" type="number" step="0.01" onchange="onRateConfigChange('bananaRate', this.value)" class="w-16 rounded border border-amber-300 bg-white px-1.5 py-0.5 text-right" /></label>
-          <label class="font-extrabold">1–5/8 ₹: <input id="rateCook15" type="number" step="0.01" onchange="onRateConfigChange('cookRate15', this.value)" class="w-16 rounded border border-emerald-300 bg-white px-1.5 py-0.5 text-right" /></label>
-          <label class="font-extrabold">6–7/9–10 ₹: <input id="rateCook67" type="number" step="0.01" onchange="onRateConfigChange('cookRate67', this.value)" class="w-16 rounded border border-indigo-300 bg-white px-1.5 py-0.5 text-right" /></label>
-          <label class="font-extrabold">Ksheera ₹: <input id="rateKsheera" type="number" step="0.01" onchange="onRateConfigChange('ksheeraRate', this.value)" class="w-16 rounded border border-sky-300 bg-white px-1.5 py-0.5 text-right" /></label>
+          <span class="px-2.5 py-1 rounded-full bg-amber-400 text-stone-950 font-extrabold text-[11px]">🥚🍌 ದರಗಳು</span>
+          <label class="font-extrabold">ಮೊಟ್ಟೆ ₹: <input id="rateEgg" type="number" step="0.01" onchange="onRateConfigChange('eggRate', this.value)" class="w-16 rounded border border-amber-300 bg-white px-1.5 py-0.5 text-right" /></label>
+          <label class="font-extrabold">ಬಾಳೆಹಣ್ಣು ₹: <input id="rateBanana" type="number" step="0.01" onchange="onRateConfigChange('bananaRate', this.value)" class="w-16 rounded border border-amber-300 bg-white px-1.5 py-0.5 text-right" /></label>
+          <label class="font-extrabold">೧–೫/೮ ₹: <input id="rateCook15" type="number" step="0.01" onchange="onRateConfigChange('cookRate15', this.value)" class="w-16 rounded border border-emerald-300 bg-white px-1.5 py-0.5 text-right" /></label>
+          <label class="font-extrabold">೬–೭/೯–೧೦ ₹: <input id="rateCook67" type="number" step="0.01" onchange="onRateConfigChange('cookRate67', this.value)" class="w-16 rounded border border-amber-400 bg-white px-1.5 py-0.5 text-right" /></label>
+          <label class="font-extrabold">ಕ್ಷೀರ ಭಾಗ್ಯ ₹: <input id="rateKsheera" type="number" step="0.01" onchange="onRateConfigChange('ksheeraRate', this.value)" class="w-16 rounded border border-stone-300 bg-white px-1.5 py-0.5 text-right" /></label>
         </div>
         <div class="flex flex-wrap items-center gap-2">
-          <button type="button" onclick="applyRatesToAllDays()" class="px-3 py-1 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold cursor-pointer">⚡ Apply Rates to All Days</button>
-          <button type="button" onclick="saveCurrentPeriod({ showToast: true })" class="px-3 py-1 rounded-xl bg-amber-400 hover:bg-amber-300 text-emerald-950 font-extrabold cursor-pointer">💾 Save</button>
+          <button type="button" onclick="applyRatesToAllDays()" class="px-3 py-1 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-extrabold cursor-pointer">⚡ ಎಲ್ಲಾ ದಿನಗಳಿಗೆ ದರ ಅನ್ವಯಿಸಿ</button>
+          <button type="button" onclick="saveCurrentPeriod({ showToast: true })" class="px-3 py-1 rounded-xl bg-amber-400 hover:bg-amber-300 text-stone-950 font-extrabold cursor-pointer">💾 ಉಳಿಸಿ</button>
         </div>
       </div>
     </section>
@@ -299,38 +308,36 @@
     <!-- Report Tabs -->
     <nav id="reportTabsNav" class="flex items-center gap-1.5 overflow-x-auto pb-1 no-print">
       <button type="button" data-tab="officialmis" onclick="switchReportTab('officialmis')" class="report-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap cursor-pointer">
-        1. <span class="lang-kn">ಅಧಿಕೃತ 2-ಪುಟ MIS</span> <span class="lang-en">Official 2-Page Badami MIS</span>
+        ೧. <span class="lang-kn">ಅಧಿಕೃತ ೨-ಪುಟ MIS</span> <span class="lang-en">Official 2-Page Badami MIS</span>
       </button>
       <button type="button" data-tab="register" onclick="switchReportTab('register')" class="report-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap cursor-pointer">
-        2. <span class="lang-kn">ದೈನಂದಿನ MIS ವಹಿ</span> <span class="lang-en">Daily Register</span>
+        ೨. <span class="lang-kn">ದೈನಂದಿನ MIS ವಹಿ</span> <span class="lang-en">Daily Register</span>
       </button>
       <button type="button" data-tab="nutrition" onclick="switchReportTab('nutrition')" class="report-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap cursor-pointer">
-        3. <span class="lang-kn">ತರಕಾರಿ & ಪೌಷ್ಟಿಕ ವೆಚ್ಚ</span> <span class="lang-en">Veg & Nutrition Cost</span>
+        ೩. <span class="lang-kn">ತರಕಾರಿ & ಪೌಷ್ಟಿಕ ವೆಚ್ಚ</span> <span class="lang-en">Veg & Nutrition Cost</span>
       </button>
       <button type="button" data-tab="cooking" onclick="switchReportTab('cooking')" class="report-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap cursor-pointer">
-        4. <span class="lang-kn">ಅಡುಗೆ ವೆಚ್ಚ</span> <span class="lang-en">Cooking Cost</span>
+        ೪. <span class="lang-kn">ಅಡುಗೆ ವೆಚ್ಚ</span> <span class="lang-en">Cooking Cost</span>
       </button>
       <button type="button" data-tab="grains" onclick="switchReportTab('grains')" class="report-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap cursor-pointer">
-        5. <span class="lang-kn">ಧಾನ್ಯ & ದಾಸ್ತಾನು</span> <span class="lang-en">Grains & Stock</span>
+        ೫. <span class="lang-kn">ಧಾನ್ಯ & ದಾಸ್ತಾನು</span> <span class="lang-en">Grains & Stock</span>
       </button>
     </nav>
 
-    <!-- =================================================================== -->
-    <!-- TAB 1: EXACT 2-PAGE OFFICIAL BADAMI MIS REPORT SHEET                -->
-    <!-- =================================================================== -->
+    <!-- TAB 1: OFFICIAL 2-PAGE MIS -->
     <section data-report-sheet="officialmis" class="report-sheet-section exec-card rounded-2xl overflow-hidden">
-      <div class="p-3 sm:p-4 border-b border-slate-200 bg-emerald-50/50 flex flex-wrap items-center justify-between gap-2 no-print">
+      <div class="p-3 sm:p-4 border-b border-[#dfd3c0] bg-[#faf4e8] flex flex-wrap items-center justify-between gap-2 no-print">
         <div>
-          <h2 class="text-sm sm:text-base font-extrabold text-emerald-950">
-            <span class="lang-kn">ಅಧಿಕೃತ 2-ಪುಟ ಶಾಲಾ ಮಾಸಿಕ (ಎಂ.ಐ.ಎಸ್) ಮಾಹಿತಿ — ಬಾದಾಮಿ ತಾಲ್ಲೂಕು ಮಾದರಿ</span>
+          <h2 class="text-sm sm:text-base font-extrabold text-stone-900">
+            <span class="lang-kn">ಅಧಿಕೃತ ೨-ಪುಟ ಶಾಲಾ ಮಾಸಿಕ (ಎಂ.ಐ.ಎಸ್) ಮಾಹಿತಿ — ಬಾದಾಮಿ ತಾಲ್ಲೂಕು ಮಾದರಿ</span>
             <span class="lang-en">Official 2-Page Badami Taluk PM POSHAN MIS Format</span>
           </h2>
-          <p class="text-[11px] text-slate-600">All fields are editable and save automatically with the 💾 Save button. Prints cleanly across 2 A4 pages.</p>
+          <p class="text-[11px] text-stone-600">ಎಲ್ಲಾ ವಿವರಗಳನ್ನು ತಿದ್ದುಪಡಿ ಮಾಡಿ ಉಳಿಸಬಹುದು (💾). ಎ-೪ (A4) ಎರಡು ಪುಟಗಳಲ್ಲಿ ಮುದ್ರಣವಾಗುತ್ತದೆ.</p>
         </div>
         <div class="flex items-center gap-2">
-          <button type="button" onclick="syncOfficialFromTotals()" class="px-3 py-1.5 rounded-xl bg-white hover:bg-emerald-50 border border-emerald-300 text-emerald-950 text-xs font-extrabold cursor-pointer">↻ Sync Totals from Register</button>
-          <button type="button" onclick="saveCurrentPeriod({ showToast: true })" class="px-3.5 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-extrabold cursor-pointer">💾 Save MIS</button>
-          <button type="button" onclick="printCurrentTab()" class="px-3.5 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-emerald-950 text-xs font-extrabold cursor-pointer">🖨️ Print 2-Page A4</button>
+          <button type="button" onclick="syncOfficialFromTotals()" class="px-3 py-1.5 rounded-xl bg-white hover:bg-amber-50 border border-[#cbbba2] text-stone-900 text-xs font-extrabold cursor-pointer">↻ ವಹಿಯಿಂದ ಒಟ್ಟು ಸಿಂಕ್ ಮಾಡಿ</button>
+          <button type="button" onclick="saveCurrentPeriod({ showToast: true })" class="px-3.5 py-1.5 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-extrabold cursor-pointer">💾 MIS ಉಳಿಸಿ</button>
+          <button type="button" onclick="printCurrentTab()" class="px-3.5 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-stone-950 text-xs font-extrabold cursor-pointer">🖨️ ೨-ಪುಟ ಮುದ್ರಿಸಿ</button>
         </div>
       </div>
       <div id="officialMisContainer" class="p-3 sm:p-5 space-y-6 num-tab"></div>
@@ -338,38 +345,38 @@
 
     <!-- TAB 2: DAILY MIS REGISTER -->
     <section data-report-sheet="register" class="report-sheet-section exec-card rounded-2xl overflow-hidden hidden">
-      <div class="p-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 bg-emerald-50/40 no-print">
-        <h2 class="text-base font-extrabold text-emerald-950">ದೈನಂದಿನ ಪಿಎಂ ಪೋಷಣೆ (ಅಕ್ಷರ ದಾಸೋಹ) MIS ನೋಂದಣಿ ವಹಿ / Daily MIS Register</h2>
+      <div class="p-4 border-b border-[#dfd3c0] bg-[#faf4e8] flex flex-wrap items-center justify-between gap-2 no-print">
+        <h2 class="text-base font-extrabold text-stone-900">ದೈನಂದಿನ ಪಿಎಂ ಪೋಷಣೆ (ಅಕ್ಷರ ದಾಸೋಹ) MIS ನೋಂದಣಿ ವಹಿ</h2>
         <div class="flex items-center gap-2 text-xs">
-          <button type="button" onclick="addRegisterDay()" class="px-3 py-1.5 rounded-xl bg-emerald-700 text-white font-extrabold cursor-pointer">+ Add Day</button>
-          <button type="button" onclick="removeLastRegisterDay()" class="px-3 py-1.5 rounded-xl bg-slate-200 text-slate-800 font-extrabold cursor-pointer">− Remove Last</button>
-          <button type="button" onclick="saveCurrentPeriod({ showToast: true })" class="px-3 py-1.5 rounded-xl bg-amber-400 text-emerald-950 font-extrabold cursor-pointer">💾 Save</button>
+          <button type="button" onclick="addRegisterDay()" class="px-3 py-1.5 rounded-xl bg-emerald-800 text-white font-extrabold cursor-pointer">+ ದಿನ ಸೇರಿಸಿ</button>
+          <button type="button" onclick="removeLastRegisterDay()" class="px-3 py-1.5 rounded-xl bg-white border border-[#cbbba2] text-stone-800 font-extrabold cursor-pointer">− ಕೊನೆಯ ದಿನ ತೆಗೆಯಿರಿ</button>
+          <button type="button" onclick="saveCurrentPeriod({ showToast: true })" class="px-3 py-1.5 rounded-xl bg-amber-400 text-stone-950 font-extrabold cursor-pointer">💾 ಉಳಿಸಿ</button>
         </div>
       </div>
       <div id="registerTableContainer" class="mis-scroll overflow-x-auto max-h-[70vh] num-tab"></div>
     </section>
 
-    <!-- TAB 3: VEGETABLE & NUTRITION REPORT -->
+    <!-- TAB 3: NUTRITION & VEG REPORT -->
     <section data-report-sheet="nutrition" class="report-sheet-section exec-card rounded-2xl overflow-hidden hidden">
-      <div class="p-4 border-b border-slate-200 bg-sky-50/40 flex flex-wrap items-center justify-between gap-2">
-        <h2 class="text-base font-extrabold text-sky-950">ತರಕಾರಿ ವೆಚ್ಚ (Editable Vegetable Report Cost), ಮೊಟ್ಟೆ/ಬಾಳೆಹಣ್ಣು & ಪೌಷ್ಟಿಕ ವರದಿ</h2>
-        <button type="button" onclick="saveCurrentPeriod({ showToast: true })" class="px-3.5 py-1.5 rounded-xl bg-emerald-700 text-white text-xs font-extrabold cursor-pointer no-print">💾 Save</button>
+      <div class="p-4 border-b border-[#dfd3c0] bg-[#faf4e8] flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-base font-extrabold text-stone-900">ತರಕಾರಿ ವೆಚ್ಚ, ಮೊಟ್ಟೆ / ಬಾಳೆಹಣ್ಣು & ಪೌಷ್ಟಿಕ ವರದಿ</h2>
+        <button type="button" onclick="saveCurrentPeriod({ showToast: true })" class="px-3.5 py-1.5 rounded-xl bg-emerald-800 text-white text-xs font-extrabold cursor-pointer no-print">💾 ಉಳಿಸಿ</button>
       </div>
       <div id="nutritionReportContainer" class="p-4 sm:p-5 space-y-5 overflow-x-auto num-tab"></div>
     </section>
 
     <!-- TAB 4: COOKING COST -->
     <section data-report-sheet="cooking" class="report-sheet-section exec-card rounded-2xl overflow-hidden hidden">
-      <div class="p-4 border-b border-slate-200 bg-emerald-50/40">
-        <h2 class="text-base font-extrabold text-emerald-950">ಅಡುಗೆ ತಯಾರಿಕ ವೆಚ್ಚ (Cooking Cost) ಮಾಸಿಕ ವಿವರ</h2>
+      <div class="p-4 border-b border-[#dfd3c0] bg-[#faf4e8]">
+        <h2 class="text-base font-extrabold text-stone-900">ಅಡುಗೆ ತಯಾರಿಕ ವೆಚ್ಚ ಮಾಸಿಕ ವಿವರ</h2>
       </div>
       <div id="cookingReportContainer" class="p-4 sm:p-5 overflow-x-auto num-tab"></div>
     </section>
 
     <!-- TAB 5: GRAINS & STOCK -->
     <section data-report-sheet="grains" class="report-sheet-section exec-card rounded-2xl overflow-hidden hidden">
-      <div class="p-4 border-b border-slate-200 bg-teal-50/40">
-        <h2 class="text-base font-extrabold text-teal-950">ಆಹಾರ ಧಾನ್ಯ, ಹಾಲಿನ ಪುಡಿ, ರಾಗಿ ಮಾಲ್ಟ್ ಮತ್ತು ಸಿಲಿಂಡರ್ ದಾಸ್ತಾನು ವಹಿ</h2>
+      <div class="p-4 border-b border-[#dfd3c0] bg-[#faf4e8]">
+        <h2 class="text-base font-extrabold text-stone-900">ಆಹಾರ ಧಾನ್ಯ, ಹಾಲಿನ ಪುಡಿ, ರಾಗಿ ಮಾಲ್ಟ್ ಮತ್ತು ಸಿಲಿಂಡರ್ ದಾಸ್ತಾನು ವಹಿ</h2>
       </div>
       <div id="grainsReportContainer" class="p-4 sm:p-5 overflow-x-auto num-tab"></div>
     </section>
@@ -377,7 +384,7 @@
   </main>
 
   <script>
-    const STORAGE_KEY_PREFIX = "pm_poshan_badami_official_v2_";
+    const STORAGE_KEY_PREFIX = "pm_poshan_badami_official_kn_v3_";
     const MONTHS_ORDER = ["January","February","March","April","May","June","July","August","September","October","November","December"];
     const MONTH_KN = { January:"ಜನವರಿ",February:"ಫೆಬ್ರವರಿ",March:"ಮಾರ್ಚ್",April:"ಏಪ್ರಿಲ್",May:"ಮೇ",June:"ಜೂನ್",July:"ಜುಲೈ",August:"ಆಗಸ್ಟ್",September:"ಸೆಪ್ಟೆಂಬರ್",October:"ಅಕ್ಟೋಬರ್",November:"ನವೆಂಬರ್",December:"ಡಿಸೆಂಬರ್" };
 
@@ -481,7 +488,7 @@
       const box = document.getElementById("toastBox");
       if (!box) return;
       const t = document.createElement("div");
-      t.className = "bg-emerald-950 text-white border border-amber-400/50 rounded-xl px-4 py-2.5 text-xs font-bold shadow-xl flex items-center gap-2";
+      t.className = "bg-stone-950 text-white border border-amber-400/60 rounded-xl px-4 py-2.5 text-xs font-bold shadow-xl flex items-center gap-2";
       t.innerHTML = `<span class="text-amber-300">✓</span><span>${escapeHtml(message)}</span>`;
       box.appendChild(t);
       setTimeout(() => { t.style.opacity = "0"; setTimeout(() => t.remove(), 250); }, 2500);
@@ -492,8 +499,8 @@
       document.querySelectorAll("[data-lang-btn]").forEach(btn => {
         const active = btn.getAttribute("data-lang-btn") === mode;
         btn.className = active
-          ? "px-3 py-1 rounded-full text-xs font-bold bg-amber-400 text-emerald-950 shadow cursor-pointer"
-          : "px-3 py-1 rounded-full text-xs font-bold text-emerald-100 hover:text-white cursor-pointer";
+          ? "px-3 py-1 rounded-full text-xs font-extrabold bg-amber-400 text-stone-950 shadow cursor-pointer"
+          : "px-3 py-1 rounded-full text-xs font-bold text-amber-100 hover:text-white cursor-pointer";
       });
     }
 
@@ -502,9 +509,9 @@
       state.udiseCode = document.getElementById("inpUdiseCode")?.value.trim() || state.udiseCode;
       const m = getSelectedMonth(), y = getSelectedYear();
       const tag = document.getElementById("headerPeriodTag");
-      if (tag) tag.textContent = `${MONTH_KN[m] || m} / ${m} ${y}`;
+      if (tag) tag.textContent = `${MONTH_KN[m] || m} ${y}`;
       const rl = document.getElementById("lblResetNov2026");
-      if (rl) rl.textContent = (m === "November" && y === "2026") ? "Reset Nov 2026" : `Reset ${m.slice(0,3)} ${y}`;
+      if (rl) rl.textContent = (m === "November" && y === "2026") ? "ನವೆಂಬರ್ 2026 ಮರುಹೊಂದಿಸಿ" : `${MONTH_KN[m]} ${y} ಮರುಹೊಂದಿಸಿ`;
       scheduleAutoSave();
     }
 
@@ -536,7 +543,7 @@
 
     function collectCurrentPeriodSnapshot() {
       return {
-        version: 2, savedAt: new Date().toISOString(),
+        version: 3, savedAt: new Date().toISOString(),
         month: getSelectedMonth(), year: getSelectedYear(),
         schoolName: document.getElementById("inpSchoolName")?.value || state.schoolName,
         udiseCode: document.getElementById("inpUdiseCode")?.value || state.udiseCode,
@@ -555,11 +562,11 @@
         localStorage.setItem(getPeriodKey(m, y), JSON.stringify(payload));
         renderSavedPeriodsChips();
         const el = document.getElementById("lastSavedBadge");
-        if (el) el.textContent = "• Saved " + new Date(payload.savedAt).toLocaleTimeString("en-IN", { hour:"2-digit", minute:"2-digit", second:"2-digit" });
-        if (showToast) showToastMsg(`Saved ${MONTH_KN[m]} (${m}) ${y}`);
+        if (el) el.textContent = "• ಉಳಿಸಲಾಗಿದೆ " + new Date(payload.savedAt).toLocaleTimeString("kn-IN", { hour:"2-digit", minute:"2-digit", second:"2-digit" });
+        if (showToast) showToastMsg(`${MONTH_KN[m]} ${y} ಮಾಹಿತಿ ಉಳಿಸಲಾಗಿದೆ`);
         return true;
       } catch (err) {
-        showToastMsg("Storage full or unavailable. Use Backup (JSON).");
+        showToastMsg("ಸಂಗ್ರಹಣೆ ಮಿತಿ ಮೀರಿದೆ. ಬ್ಯಾಕಪ್ (JSON) ಬಳಸಿ.");
         return false;
       }
     }
@@ -592,9 +599,9 @@
       box.innerHTML = list.length
         ? list.map(p => {
             const isCur = p.month === curM && p.year === curY;
-            return `<button type="button" onclick="loadPeriod('${p.month}','${p.year}')" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold cursor-pointer ${isCur ? "bg-amber-400 text-emerald-950 font-extrabold" : "bg-emerald-900/75 text-emerald-100 border border-emerald-400/25"}">${p.month.slice(0,3)} ${p.year}</button>`;
+            return `<button type="button" onclick="loadPeriod('${p.month}','${p.year}')" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold cursor-pointer ${isCur ? "bg-amber-400 text-stone-950 font-extrabold" : "bg-stone-900/75 text-amber-100 border border-amber-300/25"}">${MONTH_KN[p.month]} ${p.year}</button>`;
           }).join("")
-        : `<span class="text-[11px] text-emerald-100/70 italic">No saved months yet</span>`;
+        : `<span class="text-[11px] text-amber-100/70 italic">ಉಳಿಸಿದ ತಿಂಗಳುಗಳಿಲ್ಲ</span>`;
     }
 
     function loadPeriod(month, year) {
@@ -700,7 +707,7 @@
       let yr = Number(getSelectedYear());
       if (idx < 0) { idx = 11; yr--; }
       const raw = localStorage.getItem(getPeriodKey(MONTHS_ORDER[idx], String(yr)));
-      if (!raw) { showToastMsg(`No saved data for ${MONTHS_ORDER[idx]} ${yr}`); return; }
+      if (!raw) { showToastMsg(`${MONTH_KN[MONTHS_ORDER[idx]]} ${yr} ಉಳಿಸಿದ ದತ್ತಾಂಶವಿಲ್ಲ`); return; }
       const prev = JSON.parse(raw);
       const saved = { ...state };
       state.openingBalances = prev.openingBalances; state.entries = prev.entries;
@@ -729,7 +736,7 @@
     function populateOpeningBalanceModal() {
       const ob = state.openingBalances;
       const s = (id, v) => { const el = document.getElementById(id); if (el) el.value = Number(v)||0; };
-      document.getElementById("obModalPeriodBadge").textContent = `${getSelectedMonth()} ${getSelectedYear()}`;
+      document.getElementById("obModalPeriodBadge").textContent = `${MONTH_KN[getSelectedMonth()]} ${getSelectedYear()}`;
       s("obCook15Sc",ob.cook15?.sc); s("obCook15St",ob.cook15?.st); s("obCook15Obc",ob.cook15?.obc); s("obCook15Tot",ob.cook15?.tot);
       s("obCook67Sc",ob.cook67?.sc); s("obCook67St",ob.cook67?.st); s("obCook67Obc",ob.cook67?.obc); s("obCook67Tot",ob.cook67?.tot);
       s("obKsheeraSc",ob.ksheera?.sc); s("obKsheeraSt",ob.ksheera?.st); s("obKsheeraObc",ob.ksheera?.obc);
@@ -769,19 +776,12 @@
       renderAll();
     }
 
-    function onOfficialMetaChange(field, val) {
-      state.entries.official[field] = val;
-      scheduleAutoSave();
-    }
+    function onOfficialMetaChange(field, val) { state.entries.official[field] = val; scheduleAutoSave(); }
     function onStaffChange(idx, field, val) {
       state.entries.official.staff[idx][field] = (field === "present" || field === "absent" || field === "honorarium") ? (parseFloat(val) || 0) : val;
       scheduleAutoSave();
     }
-    function syncOfficialFromTotals() {
-      saveCurrentPeriod({ showToast: true });
-      renderOfficialMis();
-      showToastMsg("Synced 2-Page Official MIS from Register & Opening Balances");
-    }
+    function syncOfficialFromTotals() { saveCurrentPeriod({ showToast: true }); renderOfficialMis(); showToastMsg("ವಹಿಯಿಂದ ಒಟ್ಟು ವಿವರಗಳನ್ನು ಸಿಂಕ್ ಮಾಡಲಾಗಿದೆ"); }
 
     function addRegisterDay() { state.entries.days.push(createDefaultDayRow(state.entries.days.length + 1)); scheduleAutoSave(); renderAll(); }
     function removeLastRegisterDay() { if (state.entries.days.length > 1) { state.entries.days.pop(); scheduleAutoSave(); renderAll(); } }
@@ -803,7 +803,7 @@
         const a = btn.getAttribute("data-tab") === tab;
         btn.className = a
           ? "report-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap cursor-pointer bg-emerald-800 text-white shadow"
-          : "report-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap cursor-pointer bg-white text-slate-700 border border-slate-200 hover:bg-emerald-50";
+          : "report-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap cursor-pointer bg-[#fffdf9] text-stone-800 border border-[#dfd3c0] hover:bg-amber-50";
       });
       document.querySelectorAll("[data-report-sheet]").forEach(sec => {
         const m = sec.getAttribute("data-report-sheet") === tab;
@@ -817,13 +817,13 @@
 
     function exportCSV() {
       const t = computeTotals();
-      const lines = [["School", state.schoolName], ["UDISE", state.udiseCode], ["Period", `${state.month} ${state.year}`], ["Veg Report Cost", t.vegReportCost.toFixed(2)], ["Cooking Exp", t.cookGrandExp.toFixed(2)], ["Egg+Banana Cost", (t.eggCostTot+t.bananaCostTot).toFixed(2)]];
+      const lines = [["ಶಾಲೆ", state.schoolName], ["ಡೈಸ್ ಕೋಡ್", state.udiseCode], ["ತಿಂಗಳು", `${MONTH_KN[state.month]} ${state.year}`], ["ತರಕಾರಿ ವೆಚ್ಚ", t.vegReportCost.toFixed(2)], ["ಅಡುಗೆ ಖರ್ಚು", t.cookGrandExp.toFixed(2)], ["ಮೊಟ್ಟೆ+ಬಾಳೆಹಣ್ಣು ಖರ್ಚು", (t.eggCostTot+t.bananaCostTot).toFixed(2)]];
       const csv = lines.map(r => r.map(v => `"${String(v).replace(/"/g,'""')}"`).join(",")).join("\n");
       const a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob(["\ufeff"+csv], { type:"text/csv;charset=utf-8;" }));
       a.download = `PM_POSHAN_MIS_${state.month}_${state.year}.csv`;
       a.click();
-      showToastMsg("Exported CSV");
+      showToastMsg("CSV ಫೈಲ್ ಡೌನ್‌ಲೋಡ್ ಆಗಿದೆ");
     }
     function exportJSON() {
       const backup = { exportedAt: new Date().toISOString(), periods: {} };
@@ -833,7 +833,7 @@
       a.href = URL.createObjectURL(new Blob([JSON.stringify(backup, null, 2)], { type:"application/json" }));
       a.download = `pm_poshan_mis_backup_${new Date().toISOString().slice(0,10)}.json`;
       a.click();
-      showToastMsg("Downloaded JSON Backup");
+      showToastMsg("ಬ್ಯಾಕಪ್ JSON ಡೌನ್‌ಲೋಡ್ ಆಗಿದೆ");
     }
     function triggerJsonRestore() { document.getElementById("jsonRestoreInput")?.click(); }
     function handleJsonRestoreFile(ev) {
@@ -844,8 +844,8 @@
           const d = JSON.parse(String(rd.result));
           if (d.periods) Object.entries(d.periods).forEach(([k, v]) => { if (k.startsWith(STORAGE_KEY_PREFIX)) localStorage.setItem(k, JSON.stringify(v)); });
           loadPeriod(getSelectedMonth(), getSelectedYear());
-          showToastMsg("Backup restored");
-        } catch (_) { showToastMsg("Invalid JSON file"); }
+          showToastMsg("ಬ್ಯಾಕಪ್ ಮರುಸ್ಥಾಪಿಸಲಾಗಿದೆ");
+        } catch (_) { showToastMsg("ಅಮಾನ್ಯ JSON ಫೈಲ್"); }
       };
       rd.readAsText(f); ev.target.value = "";
     }
@@ -853,14 +853,14 @@
     function renderKpiStrip() {
       const t = computeTotals();
       const cards = [
-        { l: "Total Meals / ಒಟ್ಟು", v: fmtNum(t.attGrandTot), s: `1–5/8: ${t.att15Tot} | 6–7/9–10: ${t.att67Tot}` },
-        { l: "Egg / Banana", v: `${t.eggCountTot} / ${t.bananaCountTot}`, s: fmtINR(t.eggCostTot + t.bananaCostTot) },
-        { l: "Veg Report Cost", v: fmtINR(t.vegReportCost), s: t.hasVegOverride ? "Manual override" : "Sum of daily veg" },
-        { l: "Cooking Exp / ವೆಚ್ಚ", v: fmtINR(t.cookGrandExp), s: `Cl: ${fmtINR(t.cookGrandCl)}` },
-        { l: "Ksheera Exp / ಕ್ಷೀರ", v: fmtINR(t.ksheeraExp), s: `Cl: ${fmtINR(t.ksheeraCl)}` },
-        { l: "Total MDM + Egg/Ban", v: fmtINR(t.cookGrandExp + t.ksheeraExp + t.suppGovtExp + t.suppApfExp), s: "Monthly expenditure" }
+        { l: "ಒಟ್ಟು ಫಲಾನುಭವಿಗಳು", v: fmtNum(t.attGrandTot), s: `೧–೫/೮: ${t.att15Tot} | ೬–೭/೯–೧೦: ${t.att67Tot}` },
+        { l: "ಮೊಟ್ಟೆ / ಬಾಳೆಹಣ್ಣು", v: `${t.eggCountTot} / ${t.bananaCountTot}`, s: fmtINR(t.eggCostTot + t.bananaCostTot) },
+        { l: "ತರಕಾರಿ ವೆಚ್ಚ", v: fmtINR(t.vegReportCost), s: t.hasVegOverride ? "ಹಸ್ತಚಾಲಿತ ಮೊತ್ತ" : "ದೈನಂದಿನ ಒಟ್ಟು" },
+        { l: "ಅಡುಗೆ ಖರ್ಚು", v: fmtINR(t.cookGrandExp), s: `ಅಂತಿಮ: ${fmtINR(t.cookGrandCl)}` },
+        { l: "ಕ್ಷೀರ ಭಾಗ್ಯ ಖರ್ಚು", v: fmtINR(t.ksheeraExp), s: `ಅಂತಿಮ: ${fmtINR(t.ksheeraCl)}` },
+        { l: "ಒಟ್ಟು ಮಾಸಿಕ ವೆಚ್ಚ", v: fmtINR(t.cookGrandExp + t.ksheeraExp + t.suppGovtExp + t.suppApfExp), s: "ಬಿಸಿಊಟ + ಪೌಷ್ಟಿಕ" }
       ];
-      document.getElementById("kpiStrip").innerHTML = cards.map(c => `<div class="exec-card rounded-2xl p-3 border-l-4 border-emerald-600"><div class="text-[11px] font-bold text-slate-500 truncate">${c.l}</div><div class="text-base font-extrabold mt-0.5">${c.v}</div><div class="text-[11px] text-slate-500 truncate">${c.s}</div></div>`).join("");
+      document.getElementById("kpiStrip").innerHTML = cards.map(c => `<div class="exec-card rounded-2xl p-3 border-l-4 border-amber-600"><div class="text-[11px] font-bold text-stone-600 truncate">${c.l}</div><div class="text-base font-extrabold mt-0.5">${c.v}</div><div class="text-[11px] text-stone-500 truncate">${c.s}</div></div>`).join("");
     }
 
     function renderOfficialMis() {
@@ -875,7 +875,7 @@
       const staffRows = off.staff.map((s, i) => `
         <tr>
           <td class="text-center font-bold">${i + 1}</td>
-          <td><input type="text" value="${escapeHtml(s.name)}" onchange="onStaffChange(${i},'name',this.value)" class="cell-input w-full px-1 py-0.5 border border-transparent focus:border-emerald-500 rounded" /><span class="cell-print-val">${escapeHtml(s.name)}</span></td>
+          <td><input type="text" value="${escapeHtml(s.name)}" onchange="onStaffChange(${i},'name',this.value)" class="cell-input w-full px-1 py-0.5" /><span class="cell-print-val">${escapeHtml(s.name)}</span></td>
           <td class="text-center"><input type="text" value="${escapeHtml(s.dob)}" onchange="onStaffChange(${i},'dob',this.value)" class="cell-input w-20 text-center" /><span class="cell-print-val">${escapeHtml(s.dob)}</span></td>
           <td class="text-center"><input type="text" value="${escapeHtml(s.cat)}" onchange="onStaffChange(${i},'cat',this.value)" class="cell-input w-16 text-center" /><span class="cell-print-val">${escapeHtml(s.cat)}</span></td>
           <td class="text-right"><input type="number" value="${s.present}" onchange="onStaffChange(${i},'present',this.value)" class="cell-input w-12 text-right" /><span class="cell-print-val">${s.present}</span></td>
@@ -886,45 +886,43 @@
       `).join("");
 
       document.getElementById("officialMisContainer").innerHTML = `
-        <!-- ===================== PAGE 1 ===================== -->
-        <div class="official-page-break space-y-3 border border-slate-300 rounded-xl p-4 bg-white">
-          <div class="text-center space-y-0.5 pb-2 border-b-2 border-slate-800">
+        <div class="official-page-break space-y-3 border border-[#cbbba2] rounded-xl p-4 bg-white">
+          <div class="text-center space-y-0.5 pb-2 border-b-2 border-stone-800">
             <div class="font-bold text-xs">ಜಿಲ್ಲಾ ಪಂಚಾಯತ ಬಾಗಲಕೋಟೆ</div>
             <div class="font-bold text-xs">ಶಾಲಾ ಶಿಕ್ಷಣ ಇಲಾಖೆ, ಪಿಎಂ ಪೋಷಣೆ ನಿರ್ಮಾಣ್ ಯೋಜನೆ (ಅಕ್ಷರ ದಾಸೋಹ)</div>
             <div class="font-bold text-xs">ಅಕ್ಷರ ದಾಸೋಹ ಯೋಜನೆ ತಾಲ್ಲೂಕು ಪಂಚಾಯತ ಬಾದಾಮಿ</div>
-            <div class="font-extrabold text-sm sm:text-base text-emerald-950">ಶಾಲಾ ಮಾಸಿಕ (ಎಂ.ಐ.ಎಸ್) ಮಾಹಿತಿ</div>
+            <div class="font-extrabold text-sm sm:text-base text-stone-950">ಶಾಲಾ ಮಾಸಿಕ (ಎಂ.ಐ.ಎಸ್) ಮಾಹಿತಿ</div>
           </div>
 
           <table class="official-tbl">
             <tr>
-              <td class="font-bold bg-slate-50 w-1/4">• ಶಾಲೆ/ಅಡುಗೆ ಕೇಂದ್ರ ಹೆಸರು:</td>
+              <td class="font-bold bg-[#faf4e8] w-1/4">• ಶಾಲೆ/ಅಡುಗೆ ಕೇಂದ್ರ ಹೆಸರು:</td>
               <td class="font-extrabold w-2/4">${escapeHtml(state.schoolName)}</td>
-              <td class="font-bold bg-slate-50">ತಿಂಗಳು:</td>
-              <td class="font-extrabold">${escapeHtml(state.month)} ${escapeHtml(state.year)}</td>
+              <td class="font-bold bg-[#faf4e8]">ತಿಂಗಳು:</td>
+              <td class="font-extrabold">${MONTH_KN[state.month]} ${escapeHtml(state.year)}</td>
             </tr>
             <tr>
-              <td class="font-bold bg-slate-50">• ಶಾಲಾ ಡೈಸ್ ಕೋಡ್ ಸಂಖ್ಯೆ:</td>
+              <td class="font-bold bg-[#faf4e8]">• ಶಾಲಾ ಡೈಸ್ ಕೋಡ್ ಸಂಖ್ಯೆ:</td>
               <td class="font-bold">${escapeHtml(state.udiseCode)}</td>
-              <td class="font-bold bg-slate-50">• ಅಡುಗೆ ಕೇಂದ್ರ ಸಂಖ್ಯೆ:</td>
+              <td class="font-bold bg-[#faf4e8]">• ಅಡುಗೆ ಕೇಂದ್ರ ಸಂಖ್ಯೆ:</td>
               <td><input type="text" value="${escapeHtml(off.kitchenCenterNo)}" onchange="onOfficialMetaChange('kitchenCenterNo',this.value)" class="cell-input w-full" /><span class="cell-print-val">${escapeHtml(off.kitchenCenterNo)}</span></td>
             </tr>
             <tr>
-              <td class="font-bold bg-slate-50">• ತಿಂಗಳಲ್ಲಿ ಒಟ್ಟು ಶಾಲಾ ದಿನಗಳ ಸಂಖ್ಯೆ:</td>
+              <td class="font-bold bg-[#faf4e8]">• ತಿಂಗಳಲ್ಲಿ ಒಟ್ಟು ಶಾಲಾ ದಿನಗಳ ಸಂಖ್ಯೆ:</td>
               <td><input type="number" value="${off.schoolDays}" onchange="onOfficialMetaChange('schoolDays',this.value)" class="cell-input w-20 font-bold" /><span class="cell-print-val">${off.schoolDays}</span></td>
-              <td class="font-bold bg-slate-50">ಬಿಸಿಊಟ ನೀಡಿದ ದಿನಗಳ ಸಂಖ್ಯೆ:</td>
+              <td class="font-bold bg-[#faf4e8]">ಬಿಸಿಊಟ ನೀಡಿದ ದಿನಗಳ ಸಂಖ್ಯೆ:</td>
               <td><input type="number" value="${off.mealDays}" onchange="onOfficialMetaChange('mealDays',this.value)" class="cell-input w-20 font-bold" /><span class="cell-print-val">${off.mealDays}</span></td>
             </tr>
             <tr>
-              <td class="font-bold bg-slate-50">ಮುಖ್ಯ ಶಿಕ್ಷಕರ ಹೆಸರು & ಮೊಬೈಲ್ ಸಂಖ್ಯೆ:</td>
+              <td class="font-bold bg-[#faf4e8]">ಮುಖ್ಯ ಶಿಕ್ಷಕರ ಹೆಸರು & ಮೊಬೈಲ್ ಸಂಖ್ಯೆ:</td>
               <td colspan="3"><input type="text" value="${escapeHtml(off.hmNameMobile)}" onchange="onOfficialMetaChange('hmNameMobile',this.value)" class="cell-input w-full font-bold" /><span class="cell-print-val">${escapeHtml(off.hmNameMobile)}</span></td>
             </tr>
             <tr>
-              <td class="font-bold bg-slate-50">ಬಿಸಿಊಟ ನೋಡಲ್ ಶಿಕ್ಷಕರ ಹೆಸರು & ಮೊಬೈಲ್ ಸಂಖ್ಯೆ:</td>
+              <td class="font-bold bg-[#faf4e8]">ಬಿಸಿಊಟ ನೋಡಲ್ ಶಿಕ್ಷಕರ ಹೆಸರು & ಮೊಬೈಲ್ ಸಂಖ್ಯೆ:</td>
               <td colspan="3"><input type="text" value="${escapeHtml(off.nodalNameMobile)}" onchange="onOfficialMetaChange('nodalNameMobile',this.value)" class="cell-input w-full" /><span class="cell-print-val">${escapeHtml(off.nodalNameMobile)}</span></td>
             </tr>
           </table>
 
-          <!-- Cook-cum-Helper Table -->
           <table class="official-tbl">
             <thead>
               <tr>
@@ -935,13 +933,12 @@
             <tbody>${staffRows}</tbody>
           </table>
 
-          <!-- Cooking Cost Matrix -->
           <table class="official-tbl">
             <thead>
               <tr>
                 <th rowspan="2">ವರ್ಗ</th>
-                <th colspan="5">1 ರಿಂದ 5 / 8 ನೇ ತರಗತಿ (ದರ: ₹${state.rates.cookRate15.toFixed(2)})</th>
-                <th colspan="5">6–7 / 9–10 ನೇ ತರಗತಿ (ದರ: ₹${state.rates.cookRate67.toFixed(2)})</th>
+                <th colspan="5">೧ ರಿಂದ ೫ / ೮ ನೇ ತರಗತಿ (ದರ: ₹${state.rates.cookRate15.toFixed(2)})</th>
+                <th colspan="5">೬–೭ / ೯–೧೦ ನೇ ತರಗತಿ (ದರ: ₹${state.rates.cookRate67.toFixed(2)})</th>
               </tr>
               <tr>
                 <th>ಫಲಾನುಭವಿಗಳು</th><th>ಆರಂಭಿಕ ಶಿಲ್ಕು</th><th>ಸ್ವೀಕೃತಿ</th><th>ತಿಂಗಳ ಖರ್ಚು</th><th>ಅಂತಿಮ ಶಿಲ್ಕು</th>
@@ -950,37 +947,36 @@
             </thead>
             <tbody>
               <tr>
-                <td class="font-bold">SC</td>
+                <td class="font-bold">ಪ.ಜಾ</td>
                 <td class="text-right">${t.att15Sc}</td><td class="text-right">${fmtINR(ob.cook15?.sc)}</td><td class="text-right">0.00</td><td class="text-right">-</td><td class="text-right">-</td>
                 <td class="text-right">${t.att67Sc}</td><td class="text-right">${fmtINR(ob.cook67?.sc)}</td><td class="text-right">0.00</td><td class="text-right">-</td><td class="text-right">-</td>
               </tr>
               <tr>
-                <td class="font-bold">ST</td>
+                <td class="font-bold">ಪ.ಪಂ</td>
                 <td class="text-right">${t.att15St}</td><td class="text-right">${fmtINR(ob.cook15?.st)}</td><td class="text-right">0.00</td><td class="text-right">-</td><td class="text-right">-</td>
                 <td class="text-right">${t.att67St}</td><td class="text-right">${fmtINR(ob.cook67?.st)}</td><td class="text-right">0.00</td><td class="text-right">-</td><td class="text-right">-</td>
               </tr>
               <tr>
-                <td class="font-bold">OBC</td>
+                <td class="font-bold">ಓಬಿಸಿ</td>
                 <td class="text-right">${t.att15Obc}</td><td class="text-right">${fmtINR(ob.cook15?.obc)}</td><td class="text-right">0.00</td><td class="text-right">-</td><td class="text-right">-</td>
                 <td class="text-right">${t.att67Obc}</td><td class="text-right">${fmtINR(ob.cook67?.obc)}</td><td class="text-right">0.00</td><td class="text-right">-</td><td class="text-right">-</td>
               </tr>
               <tr class="font-extrabold bg-amber-50">
-                <td>Total</td>
+                <td>ಒಟ್ಟು</td>
                 <td class="text-right">${t.att15Tot}</td><td class="text-right">${fmtINR(t.cook15OpTot)}</td><td class="text-right">${fmtINR(rec.cook15)}</td><td class="text-right">${fmtINR(t.cook15Exp)}</td><td class="text-right">${fmtINR(t.cook15Cl)}</td>
                 <td class="text-right">${t.att67Tot}</td><td class="text-right">${fmtINR(t.cook67OpTot)}</td><td class="text-right">${fmtINR(rec.cook67)}</td><td class="text-right">${fmtINR(t.cook67Exp)}</td><td class="text-right">${fmtINR(t.cook67Cl)}</td>
               </tr>
             </tbody>
           </table>
 
-          <!-- Ksheera Bhagya -->
           <table class="official-tbl">
             <thead>
-              <tr><th colspan="6">ಕ್ಷೀರ ಭಾಗ್ಯ ಯೋಜನೆ ವೆಚ್ಚ (1 ರಿಂದ 10 ನೇ ತರಗತಿ) — ದರ: ₹${state.rates.ksheeraRate.toFixed(2)}</th></tr>
+              <tr><th colspan="6">ಕ್ಷೀರ ಭಾಗ್ಯ ಯೋಜನೆ ವೆಚ್ಚ (೧ ರಿಂದ ೧೦ ನೇ ತರಗತಿ) — ದರ: ₹${state.rates.ksheeraRate.toFixed(2)}</th></tr>
               <tr><th>ವರ್ಗ</th><th>ಫಲಾನುಭವಿಗಳ ಸಂಖ್ಯೆ</th><th>ಆರಂಭಿಕ ಶಿಲ್ಕು</th><th>ತಿಂಗಳಲ್ಲಿ ಸ್ವೀಕೃತಿ</th><th>ತಿಂಗಳ ಖರ್ಚು</th><th>ಅಂತಿಮ ಶಿಲ್ಕು</th></tr>
             </thead>
             <tbody>
-              <tr class="font-extrabold bg-sky-50">
-                <td>Total (SC+ST+OBC)</td>
+              <tr class="font-extrabold bg-[#faf4e8]">
+                <td>ಒಟ್ಟು (ಪ.ಜಾ + ಪ.ಪಂ + ಓಬಿಸಿ)</td>
                 <td class="text-right">${t.attGrandTot}</td>
                 <td class="text-right">${fmtINR(t.ksheeraOpTot)}</td>
                 <td class="text-right">${fmtINR(t.ksheeraRecTot)}</td>
@@ -990,46 +986,44 @@
             </tbody>
           </table>
 
-          <!-- Supplementary Nutrition State Govt & APF -->
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
             <table class="official-tbl">
-              <thead><tr><th colspan="5">ಪೂರಕ ಪೌಷ್ಟಿಕ — ರಾಜ್ಯ ಸರ್ಕಾರ (1–10)</th></tr><tr><th>ಮೊಟ್ಟೆ</th><th>ಬಾಳೆ</th><th>ಆರಂಭಿಕ</th><th>ಖರ್ಚು</th><th>ಅಂತಿಮ</th></tr></thead>
+              <thead><tr><th colspan="5">ಪೂರಕ ಪೌಷ್ಟಿಕ — ರಾಜ್ಯ ಸರ್ಕಾರ (೧–೧೦)</th></tr><tr><th>ಮೊಟ್ಟೆ</th><th>ಬಾಳೆಹಣ್ಣು</th><th>ಆರಂಭಿಕ</th><th>ಖರ್ಚು</th><th>ಅಂತಿಮ</th></tr></thead>
               <tbody><tr class="font-extrabold"><td class="text-right">${t.eggCountTot}</td><td class="text-right">${t.bananaCountTot}</td><td class="text-right">${fmtINR(t.suppGovtOpTot)}</td><td class="text-right">${fmtINR(t.suppGovtExp)}</td><td class="text-right">${fmtINR(t.suppGovtCl)}</td></tr></tbody>
             </table>
             <table class="official-tbl">
-              <thead><tr><th colspan="5">ಪೂರಕ ಪೌಷ್ಟಿಕ — ಎ.ಪಿ.ಎಫ್ (1–10)</th></tr><tr><th>ಮೊಟ್ಟೆ</th><th>ಬಾಳೆ</th><th>ಆರಂಭಿಕ</th><th>ಖರ್ಚು</th><th>ಅಂತಿಮ</th></tr></thead>
+              <thead><tr><th colspan="5">ಪೂರಕ ಪೌಷ್ಟಿಕ — ಎ.ಪಿ.ಎಫ್ (೧–೧೦)</th></tr><tr><th>ಮೊಟ್ಟೆ</th><th>ಬಾಳೆಹಣ್ಣು</th><th>ಆರಂಭಿಕ</th><th>ಖರ್ಚು</th><th>ಅಂತಿಮ</th></tr></thead>
               <tbody><tr class="font-extrabold"><td class="text-right">-</td><td class="text-right">-</td><td class="text-right">${fmtINR(t.suppApfOp)}</td><td class="text-right">${fmtINR(t.suppApfExp)}</td><td class="text-right">${fmtINR(t.suppApfCl)}</td></tr></tbody>
             </table>
           </div>
         </div>
 
-        <!-- ===================== PAGE 2 ===================== -->
-        <div class="space-y-3 border border-slate-300 rounded-xl p-4 bg-white">
-          <div class="font-extrabold text-sm text-emerald-950 border-b pb-1">ಪುಟ 2: ಆಹಾರ ಧಾನ್ಯದ ವಿವರ, ಕ್ಷೀರ ಭಾಗ್ಯ, ರಾಗಿ ಮಾಲ್ಟ್, ಮಾತ್ರೆಗಳು, ಸಿಲಿಂಡರ್ ಮತ್ತು ಮಾಸಿಕ ಸಾರಾಂಶ</div>
+        <div class="space-y-3 border border-[#cbbba2] rounded-xl p-4 bg-white">
+          <div class="font-extrabold text-sm text-stone-950 border-b border-[#dfd3c0] pb-1">ಪುಟ ೨: ಆಹಾರ ಧಾನ್ಯದ ವಿವರ, ಕ್ಷೀರ ಭಾಗ್ಯ, ರಾಗಿ ಮಾಲ್ಟ್, ಮಾತ್ರೆಗಳು, ಸಿಲಿಂಡರ್ ಮತ್ತು ಮಾಸಿಕ ಸಾರಾಂಶ</div>
 
           <table class="official-tbl">
             <thead>
-              <tr><th rowspan="2">ಆಹಾರ ಧಾನ್ಯ</th><th colspan="5">1 ರಿಂದ 5 / 8 ನೇ ತರಗತಿ (kg)</th><th colspan="5">6–7 / 9–10 ನೇ ತರಗತಿ (kg)</th></tr>
+              <tr><th rowspan="2">ಆಹಾರ ಧಾನ್ಯ</th><th colspan="5">೧ ರಿಂದ ೫ / ೮ ನೇ ತರಗತಿ (ಕೆ.ಜಿ)</th><th colspan="5">೬–೭ / ೯–೧೦ ನೇ ತರಗತಿ (ಕೆ.ಜಿ)</th></tr>
               <tr><th>ಆರಂಭಿಕ</th><th>ಸ್ವೀಕೃತಿ</th><th>ಒಟ್ಟು</th><th>ಖರ್ಚು</th><th>ಅಂತಿಮ</th><th>ಆರಂಭಿಕ</th><th>ಸ್ವೀಕೃತಿ</th><th>ಒಟ್ಟು</th><th>ಖರ್ಚು</th><th>ಅಂತಿಮ</th></tr>
             </thead>
             <tbody>
-              <tr><td class="font-bold">• ಅಕ್ಕಿ (Rice)</td><td class="text-right">${(ob.grains15?.rice||0).toFixed(3)}</td><td class="text-right">${(rec.rice15||0).toFixed(3)}</td><td class="text-right">${((ob.grains15?.rice||0)+(rec.rice15||0)).toFixed(3)}</td><td class="text-right">${t.rice15Used.toFixed(3)}</td><td class="text-right font-bold">${t.rice15Cl.toFixed(3)}</td><td class="text-right">${(ob.grains67?.rice||0).toFixed(3)}</td><td class="text-right">${(rec.rice67||0).toFixed(3)}</td><td class="text-right">${((ob.grains67?.rice||0)+(rec.rice67||0)).toFixed(3)}</td><td class="text-right">${t.rice67Used.toFixed(3)}</td><td class="text-right font-bold">${t.rice67Cl.toFixed(3)}</td></tr>
-              <tr><td class="font-bold">• ಗೋಧಿ (Wheat)</td><td class="text-right">${(ob.grains15?.wheat||0).toFixed(3)}</td><td class="text-right">${(rec.wheat15||0).toFixed(3)}</td><td class="text-right">${((ob.grains15?.wheat||0)+(rec.wheat15||0)).toFixed(3)}</td><td class="text-right">${t.wheat15Used.toFixed(3)}</td><td class="text-right font-bold">${t.wheat15Cl.toFixed(3)}</td><td class="text-right">${(ob.grains67?.wheat||0).toFixed(3)}</td><td class="text-right">${(rec.wheat67||0).toFixed(3)}</td><td class="text-right">${((ob.grains67?.wheat||0)+(rec.wheat67||0)).toFixed(3)}</td><td class="text-right">${t.wheat67Used.toFixed(3)}</td><td class="text-right font-bold">${t.wheat67Cl.toFixed(3)}</td></tr>
-              <tr><td class="font-bold">• ಬೇಳೆ (Dal)</td><td class="text-right">${(ob.grains15?.dal||0).toFixed(3)}</td><td class="text-right">${(rec.dal15||0).toFixed(3)}</td><td class="text-right">${((ob.grains15?.dal||0)+(rec.dal15||0)).toFixed(3)}</td><td class="text-right">${t.dal15Used.toFixed(3)}</td><td class="text-right font-bold">${t.dal15Cl.toFixed(3)}</td><td class="text-right">${(ob.grains67?.dal||0).toFixed(3)}</td><td class="text-right">${(rec.dal67||0).toFixed(3)}</td><td class="text-right">${((ob.grains67?.dal||0)+(rec.dal67||0)).toFixed(3)}</td><td class="text-right">${t.dal67Used.toFixed(3)}</td><td class="text-right font-bold">${t.dal67Cl.toFixed(3)}</td></tr>
-              <tr><td class="font-bold">• ಅಡುಗೆ ಎಣ್ಣೆ (Oil)</td><td class="text-right">${(ob.grains15?.oil||0).toFixed(3)}</td><td class="text-right">${(rec.oil15||0).toFixed(3)}</td><td class="text-right">${((ob.grains15?.oil||0)+(rec.oil15||0)).toFixed(3)}</td><td class="text-right">${t.oil15Used.toFixed(3)}</td><td class="text-right font-bold">${t.oil15Cl.toFixed(3)}</td><td class="text-right">${(ob.grains67?.oil||0).toFixed(3)}</td><td class="text-right">${(rec.oil67||0).toFixed(3)}</td><td class="text-right">${((ob.grains67?.oil||0)+(rec.oil67||0)).toFixed(3)}</td><td class="text-right">${t.oil67Used.toFixed(3)}</td><td class="text-right font-bold">${t.oil67Cl.toFixed(3)}</td></tr>
+              <tr><td class="font-bold">• ಅಕ್ಕಿ</td><td class="text-right">${(ob.grains15?.rice||0).toFixed(3)}</td><td class="text-right">${(rec.rice15||0).toFixed(3)}</td><td class="text-right">${((ob.grains15?.rice||0)+(rec.rice15||0)).toFixed(3)}</td><td class="text-right">${t.rice15Used.toFixed(3)}</td><td class="text-right font-bold">${t.rice15Cl.toFixed(3)}</td><td class="text-right">${(ob.grains67?.rice||0).toFixed(3)}</td><td class="text-right">${(rec.rice67||0).toFixed(3)}</td><td class="text-right">${((ob.grains67?.rice||0)+(rec.rice67||0)).toFixed(3)}</td><td class="text-right">${t.rice67Used.toFixed(3)}</td><td class="text-right font-bold">${t.rice67Cl.toFixed(3)}</td></tr>
+              <tr><td class="font-bold">• ಗೋಧಿ</td><td class="text-right">${(ob.grains15?.wheat||0).toFixed(3)}</td><td class="text-right">${(rec.wheat15||0).toFixed(3)}</td><td class="text-right">${((ob.grains15?.wheat||0)+(rec.wheat15||0)).toFixed(3)}</td><td class="text-right">${t.wheat15Used.toFixed(3)}</td><td class="text-right font-bold">${t.wheat15Cl.toFixed(3)}</td><td class="text-right">${(ob.grains67?.wheat||0).toFixed(3)}</td><td class="text-right">${(rec.wheat67||0).toFixed(3)}</td><td class="text-right">${((ob.grains67?.wheat||0)+(rec.wheat67||0)).toFixed(3)}</td><td class="text-right">${t.wheat67Used.toFixed(3)}</td><td class="text-right font-bold">${t.wheat67Cl.toFixed(3)}</td></tr>
+              <tr><td class="font-bold">• ಬೇಳೆ</td><td class="text-right">${(ob.grains15?.dal||0).toFixed(3)}</td><td class="text-right">${(rec.dal15||0).toFixed(3)}</td><td class="text-right">${((ob.grains15?.dal||0)+(rec.dal15||0)).toFixed(3)}</td><td class="text-right">${t.dal15Used.toFixed(3)}</td><td class="text-right font-bold">${t.dal15Cl.toFixed(3)}</td><td class="text-right">${(ob.grains67?.dal||0).toFixed(3)}</td><td class="text-right">${(rec.dal67||0).toFixed(3)}</td><td class="text-right">${((ob.grains67?.dal||0)+(rec.dal67||0)).toFixed(3)}</td><td class="text-right">${t.dal67Used.toFixed(3)}</td><td class="text-right font-bold">${t.dal67Cl.toFixed(3)}</td></tr>
+              <tr><td class="font-bold">• ಅಡುಗೆ ಎಣ್ಣೆ</td><td class="text-right">${(ob.grains15?.oil||0).toFixed(3)}</td><td class="text-right">${(rec.oil15||0).toFixed(3)}</td><td class="text-right">${((ob.grains15?.oil||0)+(rec.oil15||0)).toFixed(3)}</td><td class="text-right">${t.oil15Used.toFixed(3)}</td><td class="text-right font-bold">${t.oil15Cl.toFixed(3)}</td><td class="text-right">${(ob.grains67?.oil||0).toFixed(3)}</td><td class="text-right">${(rec.oil67||0).toFixed(3)}</td><td class="text-right">${((ob.grains67?.oil||0)+(rec.oil67||0)).toFixed(3)}</td><td class="text-right">${t.oil67Used.toFixed(3)}</td><td class="text-right font-bold">${t.oil67Cl.toFixed(3)}</td></tr>
             </tbody>
           </table>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
             <table class="official-tbl">
-              <thead><tr><th colspan="4">ಹಾಲಿನ ಪುಡಿ & ರಾಗಿ ಮಾಲ್ಟ್ (1–10) kg</th></tr><tr><th>ವಸ್ತು</th><th>ಆರಂಭಿಕ</th><th>ಸ್ವೀಕೃತಿ</th><th>ಅಂತಿಮ</th></tr></thead>
+              <thead><tr><th colspan="4">ಹಾಲಿನ ಪುಡಿ & ರಾಗಿ ಮಾಲ್ಟ್ (೧–೧೦) ಕೆ.ಜಿ</th></tr><tr><th>ವಸ್ತು</th><th>ಆರಂಭಿಕ</th><th>ಸ್ವೀಕೃತಿ</th><th>ಅಂತಿಮ</th></tr></thead>
               <tbody>
                 <tr><td class="font-bold">ಹಾಲಿನ ಪುಡಿ</td><td class="text-right">${(ob.milkOp||0).toFixed(3)}</td><td class="text-right">${(rec.milk||0).toFixed(3)}</td><td class="text-right font-bold">${t.milkCl.toFixed(3)}</td></tr>
                 <tr><td class="font-bold">ರಾಗಿ ಮಾಲ್ಟ್</td><td class="text-right">${(ob.ragiOp||0).toFixed(3)}</td><td class="text-right">${(rec.ragi||0).toFixed(3)}</td><td class="text-right font-bold">${t.ragiCl.toFixed(3)}</td></tr>
               </tbody>
             </table>
             <table class="official-tbl">
-              <thead><tr><th colspan="5">ಸಿಲಿಂಡರ್ ಮಾಹಿತಿ (LPG)</th></tr><tr><th>ಮಂಜೂರಾದ</th><th>ಆರಂಭಿಕ</th><th>ಸ್ವೀಕೃತಿ</th><th>ಖರ್ಚು</th><th>ಅಂತಿಮ</th></tr></thead>
+              <thead><tr><th colspan="5">ಸಿಲಿಂಡರ್ ಮಾಹಿತಿ</th></tr><tr><th>ಮಂಜೂರಾದ</th><th>ಆರಂಭಿಕ</th><th>ಸ್ವೀಕೃತಿ</th><th>ಖರ್ಚು</th><th>ಅಂತಿಮ</th></tr></thead>
               <tbody><tr class="font-bold">
                 <td><input type="number" value="${off.lpgSanctioned}" onchange="onOfficialMetaChange('lpgSanctioned',this.value)" class="cell-input w-12 text-center" /><span class="cell-print-val">${off.lpgSanctioned}</span></td>
                 <td class="text-center">${ob.lpgOp||0}</td><td class="text-center">${rec.lpg||0}</td><td class="text-center">${t.lpgUsed}</td><td class="text-center">${t.lpgCl}</td>
@@ -1039,37 +1033,37 @@
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
             <table class="official-tbl">
-              <thead><tr><th colspan="2">ಮಾತ್ರೆಗಳ & ಆರೋಗ್ಯ ಮಾಹಿತಿ (IFA / RBSK)</th></tr></thead>
+              <thead><tr><th colspan="2">ಮಾತ್ರೆಗಳ & ಆರೋಗ್ಯ ಮಾಹಿತಿ</th></tr></thead>
               <tbody>
-                <tr><td>• IFA ಮಾತ್ರೆಗಳು ಪಡೆದ ಗಂಡು ಮಕ್ಕಳು (1–8)</td><td><input type="number" value="${off.ifaBoys}" onchange="onOfficialMetaChange('ifaBoys',this.value)" class="cell-input w-20 text-right font-bold" /><span class="cell-print-val">${off.ifaBoys}</span></td></tr>
-                <tr><td>• IFA ಮಾತ್ರೆಗಳು ಪಡೆದ ಹೆಣ್ಣು ಮಕ್ಕಳು (1–8)</td><td><input type="number" value="${off.ifaGirls}" onchange="onOfficialMetaChange('ifaGirls',this.value)" class="cell-input w-20 text-right font-bold" /><span class="cell-print-val">${off.ifaGirls}</span></td></tr>
+                <tr><td>• IFA ಮಾತ್ರೆಗಳು ಪಡೆದ ಗಂಡು ಮಕ್ಕಳು (೧–೮)</td><td><input type="number" value="${off.ifaBoys}" onchange="onOfficialMetaChange('ifaBoys',this.value)" class="cell-input w-20 text-right font-bold" /><span class="cell-print-val">${off.ifaBoys}</span></td></tr>
+                <tr><td>• IFA ಮಾತ್ರೆಗಳು ಪಡೆದ ಹೆಣ್ಣು ಮಕ್ಕಳು (೧–೮)</td><td><input type="number" value="${off.ifaGirls}" onchange="onOfficialMetaChange('ifaGirls',this.value)" class="cell-input w-20 text-right font-bold" /><span class="cell-print-val">${off.ifaGirls}</span></td></tr>
                 <tr><td>• RBSK ತಪಾಸಣೆ ಮಾಡಿದ ಮಕ್ಕಳು</td><td><input type="number" value="${off.rbskScreened}" onchange="onOfficialMetaChange('rbskScreened',this.value)" class="cell-input w-20 text-right font-bold" /><span class="cell-print-val">${off.rbskScreened}</span></td></tr>
                 <tr><td>• RBSK ಉಲ್ಲೇಖಿಸಿದ ಮಕ್ಕಳು</td><td><input type="number" value="${off.rbskReferred}" onchange="onOfficialMetaChange('rbskReferred',this.value)" class="cell-input w-20 text-right font-bold" /><span class="cell-print-val">${off.rbskReferred}</span></td></tr>
               </tbody>
             </table>
             <table class="official-tbl">
-              <thead><tr><th colspan="2">ಇತರೆ (Others)</th></tr></thead>
+              <thead><tr><th colspan="2">ಇತರೆ</th></tr></thead>
               <tbody>
                 <tr><td>ಶಾಲಾ ಪೌಷ್ಟಿಕ ವನ</td><td><input type="text" value="${escapeHtml(off.kitchenGarden)}" onchange="onOfficialMetaChange('kitchenGarden',this.value)" class="cell-input w-24 font-bold" /><span class="cell-print-val">${escapeHtml(off.kitchenGarden)}</span></td></tr>
                 <tr><td>ಸ್ಟೀಲ್ ಪಾತ್ರೆಗಳು</td><td><input type="text" value="${escapeHtml(off.steelUtensils)}" onchange="onOfficialMetaChange('steelUtensils',this.value)" class="cell-input w-24 font-bold" /><span class="cell-print-val">${escapeHtml(off.steelUtensils)}</span></td></tr>
                 <tr><td>ಸಾರ್ವಜನಿಕ ದೂರುಗಳು</td><td><input type="text" value="${escapeHtml(off.publicComplaints)}" onchange="onOfficialMetaChange('publicComplaints',this.value)" class="cell-input w-24 font-bold" /><span class="cell-print-val">${escapeHtml(off.publicComplaints)}</span></td></tr>
-                <tr><td>Toor Dal & Oil Purchase (1–8 / 9–10)</td><td><input type="number" value="${off.toorOilNote8}" onchange="onOfficialMetaChange('toorOilNote8',this.value)" class="cell-input w-16 text-right" /> / <input type="number" value="${off.toorOilNote910}" onchange="onOfficialMetaChange('toorOilNote910',this.value)" class="cell-input w-16 text-right" /><span class="cell-print-val">${off.toorOilNote8} / ${off.toorOilNote910}</span></td></tr>
+                <tr><td>ತೊಗರಿ ಬೇಳೆ & ಎಣ್ಣೆ ಖರೀದಿ (೧–೮ / ೯–೧೦)</td><td><input type="number" value="${off.toorOilNote8}" onchange="onOfficialMetaChange('toorOilNote8',this.value)" class="cell-input w-16 text-right" /> / <input type="number" value="${off.toorOilNote910}" onchange="onOfficialMetaChange('toorOilNote910',this.value)" class="cell-input w-16 text-right" /><span class="cell-print-val">${off.toorOilNote8} / ${off.toorOilNote910}</span></td></tr>
               </tbody>
             </table>
           </div>
 
           <table class="official-tbl">
             <tbody>
-              <tr><td class="font-bold">Total Mid Day Meal Expenditure for this Month is:</td><td class="text-right font-extrabold w-40">${fmtINR(totalMdmExp)}</td></tr>
-              <tr><td class="font-bold">Total Egg/Banana Expenditure for this Month is:</td><td class="text-right font-extrabold">${fmtINR(totalEggBanExp)}</td></tr>
-              <tr><td class="font-bold">Vegetable Report Cost (Editable):</td><td class="text-right font-extrabold">${fmtINR(t.vegReportCost)}</td></tr>
-              <tr class="bg-amber-100"><td class="font-extrabold">Total Amount:</td><td class="text-right font-extrabold">${fmtINR(grandTotalAmt)}</td></tr>
+              <tr><td class="font-bold">ಈ ತಿಂಗಳ ಒಟ್ಟು ಬಿಸಿಊಟ ವೆಚ್ಚ:</td><td class="text-right font-extrabold w-40">${fmtINR(totalMdmExp)}</td></tr>
+              <tr><td class="font-bold">ಈ ತಿಂಗಳ ಒಟ್ಟು ಮೊಟ್ಟೆ / ಬಾಳೆಹಣ್ಣು ವೆಚ್ಚ:</td><td class="text-right font-extrabold">${fmtINR(totalEggBanExp)}</td></tr>
+              <tr><td class="font-bold">ತರಕಾರಿ ವೆಚ್ಚ:</td><td class="text-right font-extrabold">${fmtINR(t.vegReportCost)}</td></tr>
+              <tr class="bg-amber-100"><td class="font-extrabold">ಒಟ್ಟು ಮೊತ್ತ:</td><td class="text-right font-extrabold">${fmtINR(grandTotalAmt)}</td></tr>
             </tbody>
           </table>
 
           <div class="grid grid-cols-2 gap-8 pt-10 text-xs font-extrabold text-center">
-            <div class="border-t border-dashed border-slate-500 pt-2">ಮುಖ್ಯಅಡುಗೆಯವರ ಸಹಿ (Chief Cook Signature)</div>
-            <div class="border-t border-dashed border-slate-500 pt-2">ಮುಖ್ಯ ಗುರುಗಳ ಸಹಿ ಮತ್ತು ಮೊಹರು (Headmaster Signature & Seal)</div>
+            <div class="border-t border-dashed border-stone-500 pt-2">ಮುಖ್ಯಅಡುಗೆಯವರ ಸಹಿ</div>
+            <div class="border-t border-dashed border-stone-500 pt-2">ಮುಖ್ಯ ಗುರುಗಳ ಸಹಿ</div>
           </div>
         </div>
       `;
@@ -1079,8 +1073,8 @@
       const c = document.getElementById("registerTableContainer"); if (!c) return;
       const days = state.entries.days || [];
       const rows = days.map((r, i) => `
-        <tr class="border-b border-slate-200 hover:bg-emerald-50/40">
-          <td class="px-2 py-1 font-bold text-center bg-slate-50">${r.day}</td>
+        <tr class="border-b border-[#dfd3c0] hover:bg-amber-50/50">
+          <td class="px-2 py-1 font-bold text-center bg-[#faf4e8]">${r.day}</td>
           <td><input type="number" value="${r.att15Sc}" onchange="onDayFieldChange(${i},'att15Sc',this.value,false)" class="cell-input cell-num w-14 px-1 py-0.5 text-right border rounded" /></td>
           <td><input type="number" value="${r.att15St}" onchange="onDayFieldChange(${i},'att15St',this.value,false)" class="cell-input cell-num w-14 px-1 py-0.5 text-right border rounded" /></td>
           <td><input type="number" value="${r.att15Obc}" onchange="onDayFieldChange(${i},'att15Obc',this.value,false)" class="cell-input cell-num w-14 px-1 py-0.5 text-right border rounded" /></td>
@@ -1098,42 +1092,42 @@
           <td><input type="number" step="0.01" value="${r.suppGovtExp}" onchange="onDayFieldChange(${i},'suppGovtExp',this.value,true)" class="cell-input cell-num w-16 px-1 py-0.5 text-right border rounded" /></td>
         </tr>
       `).join("");
-      c.innerHTML = `<table class="mis-table w-full text-xs border-collapse"><thead class="bg-emerald-900 text-white sticky top-0"><tr><th>Day</th><th>1-5 SC</th><th>1-5 ST</th><th>1-5 OBC</th><th>6-7 SC</th><th>6-7 ST</th><th>6-7 OBC</th><th>Eggs</th><th>Banana</th><th>Veg ₹</th><th>Rice 1-5</th><th>Rice 6-7</th><th>Cook 1-5 ₹</th><th>Cook 6-7 ₹</th><th>Ksheera ₹</th><th>Supp ₹</th></tr></thead><tbody>${rows}</tbody></table>`;
+      c.innerHTML = `<table class="mis-table w-full text-xs border-collapse"><thead class="bg-emerald-900 text-white sticky top-0"><tr><th>ದಿನ</th><th>೧-೫ ಪ.ಜಾ</th><th>೧-೫ ಪ.ಪಂ</th><th>೧-೫ ಓಬಿಸಿ</th><th>೬-೭ ಪ.ಜಾ</th><th>೬-೭ ಪ.ಪಂ</th><th>೬-೭ ಓಬಿಸಿ</th><th>ಮೊಟ್ಟೆ</th><th>ಬಾಳೆಹಣ್ಣು</th><th>ತರಕಾರಿ ₹</th><th>ಅಕ್ಕಿ ೧-೫</th><th>ಅಕ್ಕಿ ೬-೭</th><th>ಅಡುಗೆ ೧-೫ ₹</th><th>ಅಡುಗೆ ೬-೭ ₹</th><th>ಕ್ಷೀರ ₹</th><th>ಪೌಷ್ಟಿಕ ₹</th></tr></thead><tbody>${rows}</tbody></table>`;
     }
 
     function renderNutritionReport() {
       const t = computeTotals();
       document.getElementById("nutritionReportContainer").innerHTML = `
-        <div class="rounded-2xl border border-emerald-200 bg-emerald-50/40 p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="rounded-2xl border border-[#dfd3c0] bg-[#faf4e8] p-4 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <div class="font-extrabold text-emerald-950 text-sm">🥬 Editable Vegetable Report Cost (ಮಾಸಿಕ ತರಕಾರಿ ವೆಚ್ಚ ₹)</div>
-            <div class="text-xs text-slate-600">Sum of daily Veg ₹: ${fmtINR(t.vegDailySum)}. Edit directly below to override report total.</div>
+            <div class="font-extrabold text-stone-950 text-sm">🥬 ಮಾಸಿಕ ತರಕಾರಿ ವೆಚ್ಚ (₹)</div>
+            <div class="text-xs text-stone-600">ದೈನಂದಿನ ತರಕಾರಿ ಮೊತ್ತ: ${fmtINR(t.vegDailySum)}. ವರದಿಯ ಮೊತ್ತವನ್ನು ನೇರವಾಗಿ ಬದಲಾಯಿಸಬಹುದು.</div>
           </div>
           <div class="flex items-center gap-2">
-            <input type="number" step="0.01" value="${t.vegReportCost.toFixed(2)}" onchange="onReceiptFieldChange('vegReportCostOverride',this.value,true)" class="w-32 rounded-xl border border-emerald-400 bg-white px-3 py-1.5 text-right font-extrabold" />
-            <button type="button" onclick="onReceiptFieldChange('vegReportCostOverride','',true)" class="px-3 py-1.5 rounded-xl bg-white border text-xs font-bold cursor-pointer">↺ Use Daily Sum</button>
+            <input type="number" step="0.01" value="${t.vegReportCost.toFixed(2)}" onchange="onReceiptFieldChange('vegReportCostOverride',this.value,true)" class="w-32 rounded-xl border border-amber-400 bg-white px-3 py-1.5 text-right font-extrabold" />
+            <button type="button" onclick="onReceiptFieldChange('vegReportCostOverride','',true)" class="px-3 py-1.5 rounded-xl bg-white border border-[#cbbba2] text-xs font-bold cursor-pointer">↺ ದೈನಂದಿನ ಮೊತ್ತ ಬಳಸಿ</button>
           </div>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-          <div class="p-3 rounded-xl border bg-white">Eggs: <strong>${t.eggCountTot}</strong> × ₹${state.rates.eggRate.toFixed(2)} = <strong>${fmtINR(t.eggCostTot)}</strong></div>
-          <div class="p-3 rounded-xl border bg-white">Bananas: <strong>${t.bananaCountTot}</strong> × ₹${state.rates.bananaRate.toFixed(2)} = <strong>${fmtINR(t.bananaCostTot)}</strong></div>
-          <div class="p-3 rounded-xl border bg-white">Veg + Egg/Banana: <strong>${fmtINR(t.vegReportCost + t.eggCostTot + t.bananaCostTot)}</strong></div>
+          <div class="p-3 rounded-xl border border-[#dfd3c0] bg-white">ಮೊಟ್ಟೆ: <strong>${t.eggCountTot}</strong> × ₹${state.rates.eggRate.toFixed(2)} = <strong>${fmtINR(t.eggCostTot)}</strong></div>
+          <div class="p-3 rounded-xl border border-[#dfd3c0] bg-white">ಬಾಳೆಹಣ್ಣು: <strong>${t.bananaCountTot}</strong> × ₹${state.rates.bananaRate.toFixed(2)} = <strong>${fmtINR(t.bananaCostTot)}</strong></div>
+          <div class="p-3 rounded-xl border border-[#dfd3c0] bg-white">ತರಕಾರಿ + ಮೊಟ್ಟೆ/ಬಾಳೆಹಣ್ಣು: <strong>${fmtINR(t.vegReportCost + t.eggCostTot + t.bananaCostTot)}</strong></div>
         </div>
       `;
     }
 
     function renderCookingReport() {
       const t = computeTotals();
-      document.getElementById("cookingReportContainer").innerHTML = `<table class="mis-table w-full text-xs border-collapse"><thead class="bg-emerald-900 text-white"><tr><th>Group</th><th>Opening</th><th>Expenditure</th><th>Closing</th></tr></thead><tbody><tr><td class="p-2 font-bold">1–5/8</td><td class="p-2 text-right">${fmtINR(t.cook15OpTot)}</td><td class="p-2 text-right">${fmtINR(t.cook15Exp)}</td><td class="p-2 text-right font-bold">${fmtINR(t.cook15Cl)}</td></tr><tr><td class="p-2 font-bold">6–7/9–10</td><td class="p-2 text-right">${fmtINR(t.cook67OpTot)}</td><td class="p-2 text-right">${fmtINR(t.cook67Exp)}</td><td class="p-2 text-right font-bold">${fmtINR(t.cook67Cl)}</td></tr></tbody></table>`;
+      document.getElementById("cookingReportContainer").innerHTML = `<table class="mis-table w-full text-xs border-collapse"><thead class="bg-emerald-900 text-white"><tr><th>ಗುಂಪು</th><th>ಆರಂಭಿಕ ಶಿಲ್ಕು</th><th>ತಿಂಗಳ ಖರ್ಚು</th><th>ಅಂತಿಮ ಶಿಲ್ಕು</th></tr></thead><tbody><tr><td class="p-2 font-bold">೧–೫ / ೮</td><td class="p-2 text-right">${fmtINR(t.cook15OpTot)}</td><td class="p-2 text-right">${fmtINR(t.cook15Exp)}</td><td class="p-2 text-right font-bold">${fmtINR(t.cook15Cl)}</td></tr><tr><td class="p-2 font-bold">೬–೭ / ೯–೧೦</td><td class="p-2 text-right">${fmtINR(t.cook67OpTot)}</td><td class="p-2 text-right">${fmtINR(t.cook67Exp)}</td><td class="p-2 text-right font-bold">${fmtINR(t.cook67Cl)}</td></tr></tbody></table>`;
     }
 
     function renderGrainsReport() {
       const t = computeTotals(), ob = state.openingBalances, rec = state.entries.receipts;
-      document.getElementById("grainsReportContainer").innerHTML = `<table class="mis-table w-full text-xs border-collapse"><thead class="bg-teal-900 text-white"><tr><th>Item</th><th>Op</th><th>Rec</th><th>Used</th><th>Closing</th></tr></thead><tbody>
-        <tr><td class="p-2 font-bold">Rice 1–5/8 (kg)</td><td class="p-2 text-right">${(ob.grains15?.rice||0).toFixed(3)}</td><td class="p-2 text-right">${(rec.rice15||0).toFixed(3)}</td><td class="p-2 text-right">${t.rice15Used.toFixed(3)}</td><td class="p-2 text-right font-bold">${t.rice15Cl.toFixed(3)}</td></tr>
-        <tr><td class="p-2 font-bold">Rice 6–7/9–10 (kg)</td><td class="p-2 text-right">${(ob.grains67?.rice||0).toFixed(3)}</td><td class="p-2 text-right">${(rec.rice67||0).toFixed(3)}</td><td class="p-2 text-right">${t.rice67Used.toFixed(3)}</td><td class="p-2 text-right font-bold">${t.rice67Cl.toFixed(3)}</td></tr>
-        <tr><td class="p-2 font-bold">Milk Powder (kg)</td><td class="p-2 text-right">${(ob.milkOp||0).toFixed(3)}</td><td class="p-2 text-right">${(rec.milk||0).toFixed(3)}</td><td class="p-2 text-right">${t.milkUsed.toFixed(3)}</td><td class="p-2 text-right font-bold">${t.milkCl.toFixed(3)}</td></tr>
-        <tr><td class="p-2 font-bold">Ragi Malt (kg)</td><td class="p-2 text-right">${(ob.ragiOp||0).toFixed(3)}</td><td class="p-2 text-right">${(rec.ragi||0).toFixed(3)}</td><td class="p-2 text-right">${t.ragiUsed.toFixed(3)}</td><td class="p-2 text-right font-bold">${t.ragiCl.toFixed(3)}</td></tr>
+      document.getElementById("grainsReportContainer").innerHTML = `<table class="mis-table w-full text-xs border-collapse"><thead class="bg-emerald-900 text-white"><tr><th>ವಸ್ತು</th><th>ಆರಂಭಿಕ</th><th>ಸ್ವೀಕೃತಿ</th><th>ಖರ್ಚು</th><th>ಅಂತಿಮ</th></tr></thead><tbody>
+        <tr><td class="p-2 font-bold">ಅಕ್ಕಿ ೧–೫/೮ (ಕೆ.ಜಿ)</td><td class="p-2 text-right">${(ob.grains15?.rice||0).toFixed(3)}</td><td class="p-2 text-right">${(rec.rice15||0).toFixed(3)}</td><td class="p-2 text-right">${t.rice15Used.toFixed(3)}</td><td class="p-2 text-right font-bold">${t.rice15Cl.toFixed(3)}</td></tr>
+        <tr><td class="p-2 font-bold">ಅಕ್ಕಿ ೬–೭/೯–೧೦ (ಕೆ.ಜಿ)</td><td class="p-2 text-right">${(ob.grains67?.rice||0).toFixed(3)}</td><td class="p-2 text-right">${(rec.rice67||0).toFixed(3)}</td><td class="p-2 text-right">${t.rice67Used.toFixed(3)}</td><td class="p-2 text-right font-bold">${t.rice67Cl.toFixed(3)}</td></tr>
+        <tr><td class="p-2 font-bold">ಹಾಲಿನ ಪುಡಿ (ಕೆ.ಜಿ)</td><td class="p-2 text-right">${(ob.milkOp||0).toFixed(3)}</td><td class="p-2 text-right">${(rec.milk||0).toFixed(3)}</td><td class="p-2 text-right">${t.milkUsed.toFixed(3)}</td><td class="p-2 text-right font-bold">${t.milkCl.toFixed(3)}</td></tr>
+        <tr><td class="p-2 font-bold">ರಾಗಿ ಮಾಲ್ಟ್ (ಕೆ.ಜಿ)</td><td class="p-2 text-right">${(ob.ragiOp||0).toFixed(3)}</td><td class="p-2 text-right">${(rec.ragi||0).toFixed(3)}</td><td class="p-2 text-right">${t.ragiUsed.toFixed(3)}</td><td class="p-2 text-right font-bold">${t.ragiCl.toFixed(3)}</td></tr>
       </tbody></table>`;
     }
 
